@@ -57,6 +57,7 @@ Track every change, collaborate without stepping on each other
 - [T41: Your GitHub Account](lessons/t41.md) - The key to the shared workshop: sign up, pick a username, turn on two-factor, public vs private.
 - [T42: Connect Your Computer to GitHub](lessons/t42.md) - The key for the door: the GitHub CLI, your name and email in git, SSH keys, fixing 'Permission denied'.
 - [T43: Your First Repository](lessons/t43.md) - From a folder on your computer to GitHub: .gitignore first, one command to publish, secrets kept out, a README.
+- [T48: Your First Website on GitHub Pages](lessons/t48.md) - Five steps from an empty folder to a live web address: create the repository, push a page, switch on Pages, check it, put the link in the description.
 
 ## Phase 6: The Kitchen (Backend)
 

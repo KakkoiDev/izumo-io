@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt" data-page="t48.html" data-lang-paths='{"en":"../../lessons/","ja":"../../ja/lessons/","pt":"./"}'>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <title>Your First Website on GitHub Pages - KakkoiSchool</title>
+  <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../../static/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="../index.html" class="logo">KakkoiSchool</a>
+    <div class="nav-links" id="nav-links">
+      <a href="../tech-lessons.html">Aulas Técnicas</a>
+      <a href="../theory-lessons.html">Teoria</a>
+      <a href="../ai-lessons.html">Aulas de IA</a>
+      <a href="../workbench-lessons.html">A Bancada</a>
+      <a href="../videos.html">Vídeos</a>
+      <a href="../resources.html">Recursos</a>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle theme">
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <select class="lang-switch" aria-label="Language" onchange="switchLang(this.value)">
+      <option value="en">English</option><option value="ja">日本語</option><option value="pt" selected>Português</option>
+    </select>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <main>
+
+
+    <article class="lesson">
+      <nav class="lesson-breadcrumb">
+        <a href="../tech-lessons.html">Voltar para as Aulas Técnicas</a>
+        <div class="lesson-pager">
+          <a href="t46.html">Anterior</a>
+          
+        </div>
+      </nav>
+      <h1 id="t48-your-first-website-on-github-pages"><a class="heading-anchor" href="#t48-your-first-website-on-github-pages">T48: Your First Website on GitHub Pages</a></h1>
+<p class="lesson-intro">A website is a pile of files that a computer hands to anyone who asks. Usually you rent that computer. GitHub Pages is the free version: you keep your files in a GitHub repository, flip one switch, and GitHub hands them out for you at <code>https://your-username.github.io/your-repo/</code>. Think of a shop window: you arrange the display once, and everyone who walks past sees it. This lesson does it five times over, one small step at a time, and every step is shown twice: on screen in the browser, and in the terminal.</p>
+<p>You need a GitHub account (<a href="t41.html">T41</a>), the GitHub CLI logged in and connected to git (<a href="t42.html">T42</a>), and a folder you can turn into a repository (<a href="t43.html">T43</a>). The lesson uses a real demo that exists today: the repository <a href="https://github.com/KakkoiDev/gh-pages-demo" target="_blank" rel="noopener">KakkoiDev/gh-pages-demo</a> and its live page at <a href="https://kakkoidev.github.io/gh-pages-demo/" target="_blank" rel="noopener">kakkoidev.github.io/gh-pages-demo</a>. Wherever you see <code>KakkoiDev</code>, type your own username. Your hashes, times and file sizes will differ from the videos.</p>
+<h2 id="the-plan"><a class="heading-anchor" href="#the-plan">The Plan</a></h2>
+<div class="mermaid">
+flowchart LR
+    A[1. Create<br/>the repository] --> B[2. Push<br/>your page]
+    B --> C[3. Switch on<br/>GitHub Pages]
+    C --> D[4. Check<br/>the page]
+    D --> E[5. Put the link<br/>in the description]
+
+</div>
+<p>Each step has two ways to do it. The <strong>terminal</strong> way is a command you can copy, repeat and one day automate. The <strong>screen</strong> way is what you click in the browser. Both end in the same place. Watch the one you prefer, and try the other once.</p>
+<h2 id="the-page-you-will-publish"><a class="heading-anchor" href="#the-page-you-will-publish">The Page You Will Publish</a></h2>
+<p>Make a folder called <code>gh-pages-demo</code> with two files. The first is <code>index.html</code>. The name matters: when someone opens your address, GitHub Pages looks for a file called exactly <code>index.html</code> at the top of the repository and shows it.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Hello, GitHub Pages&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; background: #fff8e7; color: #222; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    main { text-align: center; padding: 2rem; }
+    h1 { font-size: 3rem; margin: 0 0 .5rem; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Hello, GitHub Pages!&lt;/h1&gt;
+    &lt;p&gt;This page is hosted for free by GitHub. A KakkoiSchool demo.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>The second is <code>README.md</code>, the note GitHub shows on the repository page (<a href="t43.html">T43</a>):</p>
+<pre><code># gh-pages-demo
+
+A one-page demo site for the KakkoiSchool GitHub Pages lesson.
+</code></pre>
+<p>Open <code>index.html</code> in your browser first. If it looks right on your own computer, it will look the same online.</p>
+<h2 id="step-1-create-the-repository"><a class="heading-anchor" href="#step-1-create-the-repository">Step 1: Create the Repository</a></h2>
+<p>A <strong>repository</strong> is a project folder that lives on GitHub. Pages publishes one repository at a time, so the page gets its own.</p>
+<p><strong>Terminal.</strong> Open a terminal and run:</p>
+<pre><code>gh repo create gh-pages-demo --public
+</code></pre>
+<ul>
+<li><code>gh-pages-demo</code> is the name. It becomes part of your web address, so use lowercase letters, numbers and hyphens.</li>
+<li><code>--public</code> lets everyone see it. On the free plan, GitHub Pages only works for public repositories, so do not use <code>--private</code> here.</li>
+</ul>
+<p>gh prints the new repository's address. To double-check that it really is public, ask GitHub:</p>
+<pre><code>gh api repos/KakkoiDev/gh-pages-demo --jq .private
+</code></pre>
+<p><code>false</code> means not private, so public.</p>
+<video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step1-terminal.mp4#t=0.1"></video>
+
+<p><strong>Screen.</strong> In the browser, click the <strong>+</strong> at the top right of github.com, then <strong>New repository</strong>. Type the name, choose <strong>Public</strong>, and click <strong>Create repository</strong>. The video below shows the page you end up on: the repository name with a <strong>Public</strong> badge, and the <strong>Code</strong> menu, which holds the address of the repository.</p>
+<video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step1-screen.mp4#t=0.1"></video>
+
+<h2 id="step-2-push-your-project"><a class="heading-anchor" href="#step-2-push-your-project">Step 2: Push Your Project</a></h2>
+<p>The repository exists but is empty. Now you send your folder to it. In the terminal, inside the <code>gh-pages-demo</code> folder with your two files:</p>
+<pre><code>git init -b main
+git add .
+git commit -m &quot;My first page&quot;
+git remote add origin https://github.com/KakkoiDev/gh-pages-demo.git
+git push -u origin main
+</code></pre>
+<ol>
+<li><code>git init -b main</code> turns the folder into a repository whose first branch is called <code>main</code>.</li>
+<li><code>git add .</code> and <code>git commit</code> save a snapshot of both files (<a href="t19.html">T19</a>).</li>
+<li><code>git remote add origin</code> tells git where the copy on GitHub lives.</li>
+<li><code>git push -u origin main</code> sends the snapshot up. The last line of the output, <code>branch 'main' set up to track 'origin/main'</code>, means git now knows where <code>main</code> goes.</li>
+</ol>
+<p>If the push says <code>Authentication failed</code> or <code>Permission denied</code>, your computer is not connected to GitHub yet. Go back to <a href="t42.html">T42</a>.</p>
+<video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step2-terminal.mp4#t=0.1"></video>
+
+<p><strong>Screen.</strong> Refresh the repository page. Both files are there, and each shows your commit message, <code>My first page</code>. Click <code>index.html</code> to read it on GitHub.</p>
+<video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step2-screen.mp4#t=0.1"></video>
+
+<h2 id="step-3-switch-on-github-pages"><a class="heading-anchor" href="#step-3-switch-on-github-pages">Step 3: Switch On GitHub Pages</a></h2>
+<p>Your files are on GitHub, but a repository is a folder you can read, not a website. Pages is the switch that turns one into the other. You tell it which branch and which folder to publish.</p>
+<p><strong>Screen.</strong> On the repository page:</p>
+<ol>
+<li>Click <strong>Settings</strong> (the last tab).</li>
+<li>In the left sidebar, under <strong>Code, planning, and automation</strong>, click <strong>Pages</strong>.</li>
+<li>Under <strong>Build and deployment</strong>, leave <strong>Source</strong> on <strong>Deploy from a branch</strong>.</li>
+<li>Under <strong>Branch</strong>, open the menu that says <strong>None</strong> and choose <strong>main</strong>. The folder next to it stays on <strong>/ (root)</strong>, which means "the top of the repository".</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p>GitHub starts building. Reload the Pages settings after a minute. A box at the top says <strong>Your site is live at</strong> followed by your address. The video skips the long pauses while it waits.</p>
+<video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step3-screen.mp4#t=0.1"></video>
+
+<p><strong>Terminal.</strong> The same switch is one call to the GitHub API:</p>
+<pre><code>gh api repos/KakkoiDev/gh-pages-demo/pages \
+  -f &quot;source[branch]=main&quot; -f &quot;source[path]=/&quot; \
+  --jq .html_url
+</code></pre>
+<p><code>gh api</code> talks to GitHub directly. The two <code>-f</code> options are the branch and folder you picked in the menu, and <code>--jq .html_url</code> picks the address out of GitHub's answer, so the only thing printed is your new web address. Do either the screen way or the terminal way. If you do both, the second one stops with <code>GitHub Pages is already enabled. (HTTP 409)</code>, which is harmless: it is already on.</p>
+<video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step3-terminal.mp4#t=0.1"></video>
+
+<h2 id="step-4-check-the-page"><a class="heading-anchor" href="#step-4-check-the-page">Step 4: Check the Page</a></h2>
+<p>Never assume a publish worked. Check it at three levels, from GitHub's side to a visitor's side.</p>
+<ol>
+<li><strong>Did the build run?</strong> On the repository, click the <strong>Actions</strong> tab. A workflow called <strong>pages build and deployment</strong> appears with a green tick when the build finished.</li>
+<li><strong>What does Settings say?</strong> On <strong>Settings</strong>, <strong>Pages</strong>, the box <strong>Your site is live at</strong> shows the address. The <strong>Visit site</strong> button opens it.</li>
+<li><strong>What does a visitor see?</strong> Open the address. You should see your page.</li>
+</ol>
+<video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step4-screen.mp4#t=0.1"></video>
+
+<p>The terminal can do the same three checks:</p>
+<pre><code>gh api repos/KakkoiDev/gh-pages-demo/pages --jq .status
+curl -sI https://kakkoidev.github.io/gh-pages-demo/ | head -n 1
+curl -s https://kakkoidev.github.io/gh-pages-demo/ | grep &quot;&lt;h1&gt;&quot;
+</code></pre>
+<ul>
+<li>The first asks GitHub for the build status. <code>built</code> means done. <code>building</code> means wait a moment. <code>errored</code> means the build failed, so open the <strong>Actions</strong> tab to see why.</li>
+<li>The second asks the website for just its first header line. <code>HTTP/2 200</code> means "found it, here it is". <code>404</code> means the page is not there.</li>
+<li>The third downloads the page and keeps the line with your heading, proof that visitors get your words and not a placeholder.</li>
+</ul>
+<video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step4-terminal.mp4#t=0.1"></video>
+
+<p>Notice that the address is all lowercase, <code>kakkoidev.github.io</code>, even though the account is <code>KakkoiDev</code>. GitHub lowercases it.</p>
+<h2 id="step-5-put-the-link-in-the-repository-description"><a class="heading-anchor" href="#step-5-put-the-link-in-the-repository-description">Step 5: Put the Link in the Repository Description</a></h2>
+<p>Open the repository page and look at the top right. The <strong>About</strong> box is the first place a visitor looks, and right now it says "No description, website, or topics provided". Put the address there, so nobody has to hunt for it.</p>
+<p><strong>Screen.</strong></p>
+<ol>
+<li>Click the <strong>gear</strong> icon next to <strong>About</strong>.</li>
+<li>In <strong>Description</strong>, paste your address. In <strong>Website</strong>, paste it again. The <strong>Website</strong> field turns it into a clickable link under the description.</li>
+<li>Click <strong>Save changes</strong>.</li>
+</ol>
+<video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step5-screen.mp4#t=0.1"></video>
+
+<p><strong>Terminal.</strong> One command sets both fields, and a second reads the description back:</p>
+<pre><code>gh repo edit KakkoiDev/gh-pages-demo \
+  --description &quot;https://kakkoidev.github.io/gh-pages-demo/&quot; \
+  --homepage &quot;https://kakkoidev.github.io/gh-pages-demo/&quot;
+
+gh api repos/KakkoiDev/gh-pages-demo --jq .description
+</code></pre>
+<video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step5-terminal.mp4#t=0.1"></video>
+
+<h2 id="from-now-on-pushing-publishes"><a class="heading-anchor" href="#from-now-on-pushing-publishes">From Now On, Pushing Publishes</a></h2>
+<p>You are done with the setup, and you only do it once. After this, the loop is the one from <a href="t20.html">T20</a>: edit <code>index.html</code>, then</p>
+<pre><code>git add .
+git commit -m &quot;Change the heading&quot;
+git push
+</code></pre>
+<p>GitHub rebuilds on every push. Give it a minute, then refresh your address. Nothing else to do.</p>
+<h2 id="when-it-goes-wrong"><a class="heading-anchor" href="#when-it-goes-wrong">When It Goes Wrong</a></h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Likely cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The address shows <strong>404</strong> right after Save</td>
+<td>The build is still running</td>
+<td>Wait one or two minutes, reload. Check <strong>Actions</strong> for the green tick</td>
+</tr>
+<tr>
+<td>The address shows 404 and the build is green</td>
+<td>There is no <code>index.html</code> at the top of the repository, or it is spelled <code>Index.html</code></td>
+<td>Rename it to exactly <code>index.html</code> and push again</td>
+</tr>
+<tr>
+<td>No <strong>Pages</strong> entry in Settings, or it asks you to upgrade</td>
+<td>The repository is private and your plan is Free</td>
+<td>Make the repository public in <strong>Settings</strong>, <strong>General</strong>, at the bottom</td>
+</tr>
+<tr>
+<td><code>gh: Not Found (HTTP 404)</code> when you read <code>.../pages</code></td>
+<td>Pages has never been switched on for that repository, or the name in the command is wrong</td>
+<td>Do step 3, and check the owner and repository name in the command</td>
+</tr>
+<tr>
+<td><code>GitHub Pages is already enabled. (HTTP 409)</code></td>
+<td>You ran step 3 twice</td>
+<td>Nothing. It is already on</td>
+</tr>
+<tr>
+<td>Your page loads but has no style</td>
+<td>A stylesheet link points to <code>/style.css</code>, which is the top of the whole domain, not your repository</td>
+<td>Link files with a path that has no leading slash: <code>style.css</code></td>
+</tr>
+<tr>
+<td>The old version still shows after a push</td>
+<td>The build is not finished, or a copy is cached</td>
+<td>Check <strong>Actions</strong> for the green tick, then force-reload with <code>Ctrl+Shift+R</code> (<code>Cmd+Shift+R</code> on a Mac)</td>
+</tr>
+</tbody>
+</table>
+<p>The missing-style row catches nearly everyone. A project page lives at <code>/your-repo/</code>, not at <code>/</code>, so a link that starts with <code>/</code> leaves your folder. <a href="t40.html">T40</a> meets the same problem in a bigger site, where the <code>basePath</code> setting exists for exactly this reason.</p>
+<h2 id="where-this-fits"><a class="heading-anchor" href="#where-this-fits">Where This Fits</a></h2>
+<p>This was a <strong>project page</strong>: it lives under your repository's name, <code>your-username.github.io/your-repo/</code>. GitHub Pages also has a <strong>user page</strong>, which is a repository named exactly <code>your-username.github.io</code> and is served at <code>https://your-username.github.io/</code>. It works the same way, one per account. To see how Pages compares with hosting that can run a server, read <a href="t44.html">T44</a>.</p>
+<div class="takeaways">
+<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<ul>
+<li>GitHub Pages serves the files of a public repository as a website, for free</li>
+<li>Five steps: create the repository, push the files, switch on Pages (Settings, Pages, Deploy from a branch, main, / (root)), check it, put the address in the description</li>
+<li>The page GitHub shows is the file named exactly index.html at the top of the repository</li>
+<li>The address is https://your-username.github.io/your-repo/, all lowercase</li>
+<li>Check three levels: the Actions build, the Pages settings box, and what a visitor sees (status built, HTTP 200)</li>
+<li>After the first setup, every git push publishes the new version</li>
+<li>Do not start a link with a slash: a project page lives under /your-repo/, not at the root</li>
+</ul>
+</div>
+      <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">
+        <a href="../tech-lessons.html">Voltar para as Aulas Técnicas</a>
+        <div class="lesson-pager">
+          <a href="t46.html">Anterior</a>
+          
+        </div>
+      </nav>
+    </article>
+
+  </main>
+  
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'default',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
+    });
+    // Render after fonts are ready so node boxes are measured with the
+    // same font they render in (otherwise the last glyph can clip).
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { mermaid.run(); });
+    } else {
+      window.addEventListener('load', function () { mermaid.run(); });
+    }
+  </script>
+  
+  <footer>
+    <div class="footer-links">
+      <a href="https://discord.gg/YrtdssGUJa">Discord</a>
+      <a href="https://github.com/KakkoiDev/izumo-io">GitHub</a>
+    </div>
+    <p>2026 KakkoiSchool · <a href="https://github.com/KakkoiDev/izumo-io/blob/master/LICENSE">CC BY 4.0</a> · <a href="https://github.com/KakkoiDev/izumo-io/blob/master/LICENSE-CODE">MIT</a></p>
+  </footer>
+  <script src="../../static/script.js"></script>
+</body>
+</html>
+
