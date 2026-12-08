@@ -48,10 +48,10 @@
           <a href="w04.html">次へ</a>
         </div>
       </nav>
-      <h1 id="w03-reading-what-pi-did"><a class="heading-anchor" href="#w03-reading-what-pi-did">W03: Reading What Pi Did</a></h1>
-<p class="lesson-intro">When a builder says "the wiring is done", a good inspector does not take their word for it. They switch the lights on. Then they check the logbook: what was changed, when, and who signed it off. Pi Workbench keeps that logbook for you. Pi does the work, and the harness writes down what happened and only signs off when a test proves it. This lesson teaches you to read the logbook in two minutes, and to roll back when something is wrong.</p>
-<h2 id="the-task-file"><a class="heading-anchor" href="#the-task-file">The Task File</a></h2>
-<p>The moment Pi changes its first file, the harness makes a <strong>task</strong> for your request: a new file in <code>tasks/</code>, and a line for it in <code>ROADMAP.md</code>. Pi does not write these. The harness does, so they cannot be faked. A finished one looks like this:</p>
+      <h1 id="w03-piの作業内容を読み解く"><a class="heading-anchor" href="#w03-piの作業内容を読み解く">W03: Piの作業内容を読み解く</a></h1>
+<p class="lesson-intro">職人が「配線は終わった」と言ったとき、優秀な検査官はその言葉をうのみにしません。実際にスイッチを入れてみるのです。そして作業日誌を確認します。何が変更され、いつ、誰が承認したのか。Pi Workbenchは、まさにその作業日誌をあなたのために記録してくれます。Piが作業を行い、ハーネスが何が起きたかを記録し、テストで証明されたとき初めて承認を行います。このレッスンでは、その作業日誌を2分で読み解く方法と、何か問題があったときにロールバックする方法を学びます。</p>
+<h2 id="タスクファイル"><a class="heading-anchor" href="#タスクファイル">タスクファイル</a></h2>
+<p>Piが最初のファイルを変更した瞬間、ハーネスはあなたのリクエストに対して<strong>タスク</strong>を作成します。<code>tasks/</code>ディレクトリ内の新しいファイルと、<code>ROADMAP.md</code>内の1行です。これらはPi自身が書くのではなく、ハーネスが作成するため、偽造することはできません。完了したタスクは次のように表示されます：</p>
 <pre><code># 003: Show each note's date under its title
 
 Kind: code
@@ -64,22 +64,22 @@ Request 2026-10-15: “Show each note's date under its title”
 - [x] Green: `uv run pytest` passed at 14:07
 - [x] Done at 14:07: verified and committed
 </code></pre>
-<p>Read it top to bottom:</p>
+<p>上から順に読んでいきましょう：</p>
 <ul>
-<li><strong>Kind</strong> says what sort of job it is. <code>code</code> needs a failing and a passing test run. <code>docs</code> is only words and needs no runs.</li>
-<li><strong>Request</strong> quotes what you asked, word for word.</li>
-<li><strong>Started</strong> lists the files the request changed.</li>
-<li><strong>Red</strong> and <strong>Green</strong> are the proof. More on them below.</li>
-<li><strong>Done</strong> means the harness committed it.</li>
+<li><strong>Kind</strong>は、どのような種類のジョブであるかを示します。<code>code</code>の場合は、失敗するテストと成功するテストの実行が必要です。<code>docs</code>は文章のみであり、テストの実行は必要ありません。</li>
+<li><strong>Request</strong>には、あなたが依頼した内容が1字一句そのまま引用されます。</li>
+<li><strong>Started</strong>には、リクエストによって変更されたファイルのリストが記載されます。</li>
+<li><strong>Red</strong>と<strong>Green</strong>は、作業の証明です。これらについては後述します。</li>
+<li><strong>Done</strong>は、ハーネスが変更をコミットしたことを意味します。</li>
 </ul>
-<p>You can open the task in the <strong>Work</strong> view like any file. <strong>Activity</strong> (⌘3) lists every request in every project, with its state: running, waiting, completed, stopped, failed.</p>
-<h2 id="red-then-green"><a class="heading-anchor" href="#red-then-green">Red, Then Green</a></h2>
-<p>A <strong>test</strong> is a small program that uses your app and checks one thing (<a href="t45.html">T45</a> showed pytest). The harness wants two runs:</p>
+<p>他のファイルと同様に、<strong>Work</strong>（作業）ビューでタスクを開くことができます。<strong>Activity</strong>（アクティビティ、⌘3）には、すべてのプロジェクト内のすべてのリクエストが、その状態（実行中、待機中、完了、停止、失敗）とともにリストアップされます。</p>
+<h2 id="red-そして-green"><a class="heading-anchor" href="#red-そして-green">Red、そして Green</a></h2>
+<p><strong>テスト</strong>とは、アプリを使用し、1つの事柄を確認する小さなプログラムです（<a href="t45.html">T45</a>でpytestを紹介しました）。ハーネスは2回のテスト実行を求めます：</p>
 <ol>
-<li><strong>Red:</strong> a test run that <strong>fails</strong>. It shows the test really checks the new behaviour, because without the change, the behaviour is missing.</li>
-<li><strong>Green:</strong> a test run that <strong>passes</strong>, on exactly the final code.</li>
+<li><strong>Red：</strong> <strong>失敗する</strong>テストの実行。変更を加えない状態ではその動作が存在しないため、テストが新しい動作を正しく検証できていることを示します。</li>
+<li><strong>Green：</strong> 最終的なコードに対して<strong>成功する</strong>テストの実行。</li>
 </ol>
-<p>Why both? A test that passes before and after a change proves nothing. It might not test the change at all. If Pi did not show a red run itself, the harness proves it: it puts the old code back, runs the tests, and expects them to fail. When they pass without the change too, the harness says so: the tests "do not test it".</p>
+<p>なぜ両方必要なのか？変更の前と後で両方とも成功するテストは、何も証明していません。その変更を全くテストしていない可能性があるからです。Pi自身がRedの実行を示さなかった場合でも、ハーネスがそれを証明します。ハーネスは古いコードを一時的に戻してテストを実行し、失敗することを期待します。変更なしでもテストが成功してしまう場合、ハーネスはその旨を表示します（テストが「それをテストしていない」状態です）。</p>
 <div class="mermaid">
 flowchart LR
     T[Write a test] --> R[Run: it fails<br/>Red]
@@ -88,42 +88,42 @@ flowchart LR
     G --> V[Verified and committed]
 
 </div>
-<h2 id="verified-or-not-verified"><a class="heading-anchor" href="#verified-or-not-verified">Verified, or Not Verified</a></h2>
-<p>At the end of a request:</p>
+<h2 id="検証済み-verified-または未検証-not-verified"><a class="heading-anchor" href="#検証済み-verified-または未検証-not-verified">検証済み（Verified）、または未検証（Not verified）</a></h2>
+<p>リクエストの完了時：</p>
 <ul>
-<li><strong>Verified:</strong> Red and Green both happened. The harness ticks the task, ticks <code>ROADMAP.md</code>, and commits.</li>
-<li><strong>Not verified:</strong> something is missing, for example no test passed on the final code. The task stays open with a line saying why, like <code>Not verified at 14:20: no test passed on the final code (Green). The task stays open.</code></li>
+<li><strong>Verified（検証済み）：</strong> RedとGreenの両方が行われました。ハーネスはタスクにチェックを入れ、<code>ROADMAP.md</code>にチェックを入れ、コミットを行います。</li>
+<li><strong>Not verified（未検証）：</strong> 何かが不足しています。例えば、最終的なコードに対して成功したテストがない場合などです。タスクはオープンな状態のまま残り、<code>Not verified at 14:20: no test passed on the final code (Green). The task stays open.</code>のような理由が記載されます。</li>
 </ul>
-<p>"Not verified" is not a disaster. It is honesty. Read the reason, then open the app and try the change yourself. Often the next request is just: <em>"Write a test for this and make it pass."</em></p>
-<p>Remember <a href="r20.html">R20</a>: what Pi <em>says</em> about its work is not evidence. The task file is.</p>
-<h2 id="the-commit"><a class="heading-anchor" href="#the-commit">The Commit</a></h2>
-<p>A <strong>commit</strong> is a saved snapshot of your project, with a message (<a href="t19.html">T19</a>). When a request is verified, the harness commits only the files that request changed, plus its task and <code>ROADMAP.md</code>. The message is the task's title and number, like <code>Show each note's date under its title (task 003)</code>, signed by "Pi Workbench". Your own unrelated edits stay out.</p>
-<p>Pi itself is not allowed to run <code>git commit</code> during a request (Gate rule G-013). Only the harness commits, and only verified work. The commit stays on your computer: nothing is pushed to the internet (<a href="w12.html">W12</a>).</p>
-<p>One requirement: the project must be a git repository. If yours is not yet, see <a href="w11.html">W11</a>.</p>
-<h2 id="gate-s-ledger"><a class="heading-anchor" href="#gate-s-ledger">Gate's Ledger</a></h2>
-<p><strong>Gate</strong> (⌘4) lists every command Pi tried, whether Gate allowed it or sent it back, and why. You do not need to read it daily. It is useful when something odd happened: "Why did Pi stop?" is usually answered there. In terminal Pi, <code>/gate rules</code> lists the rules, each with a short reason.</p>
-<h2 id="going-back"><a class="heading-anchor" href="#going-back">Going Back</a></h2>
-<p>Every verified request is one commit, so undoing one is a git command. In a terminal, in the project folder:</p>
-<pre><code>git log --oneline          # the snapshots, newest first
-git revert --no-edit HEAD  # undo the newest one with a new commit
+<p>「未検証」は災害ではありません。正直さの表れです。理由を読み、アプリを開いて自分で変更を試してみましょう。次のリクエストは、しばしば単に <em>「これに対するテストを書いて、パスさせてください」</em> というものになります。</p>
+<p><a href="r20.html">R20</a>を思い出してください：Piが自分の作業について<em>言っていること</em>は証拠ではありません。タスクファイルこそが証拠です。</p>
+<h2 id="コミット"><a class="heading-anchor" href="#コミット">コミット</a></h2>
+<p><strong>コミット</strong>とは、メッセージ（<a href="t19.html">T19</a>）と共に保存されたプロジェクトのスナップショットです。リクエストが検証されると、ハーネスはそのリクエストで変更されたファイルのみを、タスクファイルおよび<code>ROADMAP.md</code>と一緒にコミットします。メッセージは <code>Show each note's date under its title (task 003)</code> のように、タスクのタイトルと番号になり、「Pi Workbench」によって署名されます。あなた自身が行った無関係な編集は含まれません。</p>
+<p>Pi自身は、リクエストの実行中に <code>git commit</code> を実行することが許可されていません（ゲートのルール G-013）。コミットを行うのはハーネスのみであり、検証済みの作業に対してのみ行われます。コミットはあなたのコンピュータ上に保持され、インターネットにプッシュされることはありません（<a href="w12.html">W12</a>）。</p>
+<p>1つの要件として、プロジェクトがGitリポジトリである必要があります。まだそうなっていない場合は、<a href="w11.html">W11</a>を参照してください。</p>
+<h2 id="gateの台帳"><a class="heading-anchor" href="#gateの台帳">Gateの台帳</a></h2>
+<p><strong>Gate</strong>（ゲート、⌘4）には、Piが試みたすべてのコマンド、Gateがそれを許可したか差し戻したか、およびその理由がリストされます。毎日読む必要はありません。「なぜPiは止まったのだろう？」という奇妙なことが起きたときに役立ちます。ターミナル版のPiでは、<code>/gate rules</code> でルールの一覧とそれぞれの短い理由を確認できます。</p>
+<h2 id="元に戻す-going-back"><a class="heading-anchor" href="#元に戻す-going-back">元に戻す（Going Back）</a></h2>
+<p>検証済みのリクエストは1つのコミットであるため、それを元に戻すのはGitのコマンドで行えます。プロジェクトフォルダ内のターミナルで、次を実行します：</p>
+<pre><code>git log --oneline          # スナップショット（新しい順）
+git revert --no-edit HEAD  # 新しいコミットを作成して最新のものを元に戻す
 </code></pre>
-<p><code>git revert</code> does not erase history. It adds a new commit that undoes the old one, so you can change your mind again later. To undo an older request, use its id from <code>git log</code> instead of <code>HEAD</code>.</p>
-<p>Pi Workbench will do this step for you soon: an <strong>Undo This Request</strong> button under each verified answer.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p><code>git revert</code> は履歴を消去しません。古い変更を打ち消す新しいコミットを追加するため、後で再び考えを変えることも可能です。古いリクエストを元に戻すには、<code>HEAD</code> の代わりに <code>git log</code> からそのIDを使用します。</p>
+<p>Pi Workbenchには、まもなくこのステップを簡単に行う機能が追加されます。各検証済み回答の下に<strong>Undo This Request</strong>（このリクエストを元に戻す）ボタンが用意されます。</p>
+<h2 id="今週の演習"><a class="heading-anchor" href="#今週の演習">今週の演習</a></h2>
 <ol>
-<li>In any project with a finished request, open its task file. Find Kind, Red, Green and Done.</li>
-<li>Open <strong>Activity</strong> (⌘3) and find the same request.</li>
-<li>In a terminal in the project folder, run <code>git log --oneline</code> and match the commit to the task number.</li>
-<li>Find one "Not verified" answer (or ask Pi for a change without a test) and read the reason.</li>
+<li>完了したリクエストがあるプロジェクトで、そのタスクファイルを開きます。Kind、Red、Green、Doneを見つけてください。</li>
+<li><strong>Activity</strong>（アクティビティ、⌘3）を開き、同じリクエストを見つけてください。</li>
+<li>プロジェクトフォルダ内のターミナルで <code>git log --oneline</code> を実行し、コミットとタスク番号を照合してください。</li>
+<li>「未検証（Not verified）」の回答を1つ見つけるか（またはテストなしの変更をPiに依頼して）、その理由を読んでください。</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="重要なお持ち帰り"><a class="heading-anchor" href="#重要なお持ち帰り">重要なお持ち帰り</a></h2>
 <ul>
-<li>The harness, not Pi, writes each request's task in tasks/ and its line in ROADMAP.md</li>
-<li>Red is a test run that fails without the change; Green is a run that passes on the final code</li>
-<li>Verified means both happened; then the harness ticks the task and commits only that request's files</li>
-<li>Not verified comes with a reason: read it, then try the app yourself</li>
-<li>Each verified request is one commit, so git revert undoes it without erasing history</li>
+<li>Piではなくハーネスが、各リクエストのタスクを tasks/ に、ROADMAP.mdにその行を書き込みます</li>
+<li>Redとは変更なしでは失敗するテストの実行であり、Greenとは最終的なコードで成功するテストの実行です</li>
+<li>Verifiedとは両方が行われたことを意味し、その後ハーネスがタスクにチェックを入れ、そのリクエストのファイルのみをコミットします</li>
+<li>Not verifiedには理由が添えられます：それを読み、自分でアプリを試してください</li>
+<li>検証済みの各リクエストは1つのコミットであるため、git revertにより履歴を消去せずに元に戻すことができます</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

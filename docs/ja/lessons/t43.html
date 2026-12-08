@@ -48,35 +48,35 @@
           <a href="t44.html">次へ</a>
         </div>
       </nav>
-      <h1 id="t43-your-first-repository"><a class="heading-anchor" href="#t43-your-first-repository">T43: Your First Repository</a></h1>
-<p class="lesson-intro">You have an account (<a href="t41.html">T41</a>) and a computer that GitHub trusts (<a href="t42.html">T42</a>). Now you take a folder of your own work and put it online. Think of it like moving into a new house with glass walls. Before the furniture goes in, you decide what stays in the locked drawer. Once something is on display, people walking past have already seen it.</p>
-<h2 id="the-plan"><a class="heading-anchor" href="#the-plan">The Plan</a></h2>
+      <h1 id="t43-最初のリポジトリ"><a class="heading-anchor" href="#t43-最初のリポジトリ">T43: 最初のリポジトリ</a></h1>
+<p class="lesson-intro">GitHubが信頼するアカウント（<a href="t41.html">T41</a>）とコンピュータ（<a href="t42.html">T42</a>）の準備ができました。いよいよ、自分の作業用フォルダをオンラインに公開します。これは、ガラス張りの新しい家に引っ越すようなものだと考えてください。家具を入れる前に、どの品物を鍵付きの引き出しに残すかを決めます。一度展示されてしまえば、通りすがり人々はそれを見てしまっています。</p>
+<h2 id="プラン"><a class="heading-anchor" href="#プラン">プラン</a></h2>
 <div class="mermaid">
 flowchart LR
-    F[A folder<br/>on your computer] --> I[git init]
-    I --> GI[.gitignore<br/>FIRST]
-    GI --> C[first commit]
+    F[コンピュータ上の<br/>フォルダ] --> I[git init]
+    I --> GI[.gitignoreを<br/>最初に作成]
+    GI --> C[最初のコミット]
     C --> R[gh repo create<br/>--push]
-    R --> GH[Your project<br/>on GitHub]
+    R --> GH[GitHub上の<br/>プロジェクト]
 
 </div>
-<h2 id="1-turn-the-folder-into-a-repository"><a class="heading-anchor" href="#1-turn-the-folder-into-a-repository">1. Turn the Folder into a Repository</a></h2>
-<p>Open a terminal in your project folder. If you do not have one yet, make one:</p>
+<h2 id="1-フォルダをリポジトリにする"><a class="heading-anchor" href="#1-フォルダをリポジトリにする">1. フォルダをリポジトリにする</a></h2>
+<p>プロジェクトフォルダでターミナルを開きます。まだフォルダがない場合は作成します。</p>
 <pre><code>mkdir my-project
 cd my-project
 git init -b main
 </code></pre>
-<p><code>git init</code> creates a hidden <code>.git</code> folder where the history will live. <code>-b main</code> names the first branch <code>main</code>, which is what GitHub expects. Nothing is saved yet.</p>
-<h2 id="2-write-the-gitignore-before-anything-else"><a class="heading-anchor" href="#2-write-the-gitignore-before-anything-else">2. Write the .gitignore Before Anything Else</a></h2>
-<p>A <code>.gitignore</code> file lists things git must never save. Write it <strong>before</strong> your first commit. Once a file is committed, removing it later does not remove it from history.</p>
-<p>What goes in it:</p>
+<p><code>git init</code> は、履歴を保存するための隠しフォルダ <code>.git</code> を作成します。<code>-b main</code> は最初のブランチ名を <code>main</code> に指定します。これはGitHubが期待する名前です。この時点ではまだ何も保存されていません。</p>
+<h2 id="2-他の何よりも先に-gitignore-を書く"><a class="heading-anchor" href="#2-他の何よりも先に-gitignore-を書く">2. 他の何よりも先に .gitignore を書く</a></h2>
+<p><code>.gitignore</code> ファイルには、gitが絶対に保存してはならないものをリストアップします。これは最初のコミットを<strong>行う前</strong>に記述します。一度ファイルがコミットされると、後から削除しても履歴からは消えません。</p>
+<p>記述する内容：</p>
 <ul>
-<li><strong>Secrets.</strong> Passwords, API keys, tokens. They usually live in a file called <code>.env</code>.</li>
-<li><strong>Databases.</strong> Your local <code>app.db</code> holds test users and maybe real data. It does not belong in the code.</li>
-<li><strong>Things you can rebuild.</strong> <code>node_modules/</code> for JavaScript and <code>.venv/</code> for Python are thousands of files you can download again with one command.</li>
-<li><strong>Junk.</strong> Logs, editor settings, the <code>.DS_Store</code> files macOS scatters everywhere.</li>
+<li><strong>機密情報（シークレット）。</strong> パスワード、APIキー、トークンなど。通常は <code>.env</code> というファイルに保存されます。</li>
+<li><strong>データベース。</strong> ローカルの <code>app.db</code> にはテストユーザーや実データが含まれている場合があります。コードに含めるべきではありません。</li>
+<li><strong>再ビルドできるもの。</strong> JavaScriptの <code>node_modules/</code> やPythonの <code>.venv/</code> は、1つのコマンドで再ダウンロードできる数千ものファイルです。</li>
+<li><strong>不要なファイル。</strong> ログ、エディタの設定、macOSがあちこちに作成する <code>.DS_Store</code> ファイルなど。</li>
 </ul>
-<p>Create a file called <code>.gitignore</code> in the project folder:</p>
+<p>プロジェクトフォルダ内に <code>.gitignore</code> という名前のファイルを作成します：</p>
 <pre><code># Secrets
 .env
 .env.*
@@ -96,55 +96,55 @@ dist/
 *.log
 .DS_Store
 </code></pre>
-<p><code>!.env.example</code> means "except this one". An example file with fake values helps the next person, and it is safe to share.</p>
-<h2 id="3-the-first-commit"><a class="heading-anchor" href="#3-the-first-commit">3. The First Commit</a></h2>
-<pre><code>git status             # check: is anything there that should not be?
+<p><code>!.env.example</code> は「これ以外」を意味します。ダミーの値が入ったサンプルファイルを用意しておくと、次の開発者の参考になり、共有しても安全です。</p>
+<h2 id="3-最初のコミット"><a class="heading-anchor" href="#3-最初のコミット">3. 最初のコミット</a></h2>
+<pre><code>git status             # 確認：予期せぬファイルが含まれていないか？
 git add .
-git status             # check again: read the list of green files
+git status             # 再確認：緑色のファイル一覧を読む
 git commit -m &quot;First commit&quot;
 </code></pre>
-<p>Read the <code>git status</code> list every time. It is your last chance to spot a <code>.env</code> or a database before it goes into history.</p>
-<h2 id="4-create-the-repository-on-github-and-push"><a class="heading-anchor" href="#4-create-the-repository-on-github-and-push">4. Create the Repository on GitHub and Push</a></h2>
-<p>One command creates the repository on GitHub, connects it as <code>origin</code>, and pushes your commit:</p>
+<p>毎回 <code>git status</code> の一覧を読んでください。これは、<code>.env</code> やデータベースが履歴に混入するのを防ぐ最後のチャンスです。</p>
+<h2 id="4-githubでリポジトリを作成してプッシュする"><a class="heading-anchor" href="#4-githubでリポジトリを作成してプッシュする">4. GitHubでリポジトリを作成してプッシュする</a></h2>
+<p>1つのコマンドでGitHub上にリポジトリを作成し、<code>origin</code> として接続し、コミットをプッシュします：</p>
 <pre><code>gh repo create my-project --public --source=. --push
 </code></pre>
 <ul>
-<li><code>my-project</code> is the name on GitHub.</li>
-<li><code>--public</code> makes it visible to everyone. Use <code>--private</code> instead if only you should see it.</li>
-<li><code>--source=.</code> means "use the repository in this folder".</li>
-<li><code>--push</code> sends your commits up straight away.</li>
+<li><code>my-project</code> はGitHub上の名前です。</li>
+<li><code>--public</code> は全員に公開します。自分だけが見られるようにする場合は代わりに <code>--private</code> を使用します。</li>
+<li><code>--source=.</code> は「このフォルダ内のリポジトリを使用する」を意味します。</li>
+<li><code>--push</code> はコミットをすぐにアップロードします。</li>
 </ul>
-<p>Open it in your browser:</p>
+<p>ブラウザで開きます：</p>
 <pre><code>gh repo view --web
 </code></pre>
-<p>From now on the daily loop is the one from <a href="t20.html">T20</a>: edit, <code>git add</code>, <code>git commit</code>, <code>git push</code>.</p>
-<h2 id="what-public-really-means"><a class="heading-anchor" href="#what-public-really-means">What Public Really Means</a></h2>
-<p>A public repository can be read by anyone in the world. Not just people: bots scan every new public commit on GitHub, often within seconds, looking for passwords and keys to abuse. Search engines index it. Other people can copy it. You cannot take a copy back once it is made.</p>
-<p>So treat every commit to a public repository as if it were printed in a newspaper. Making the repository private later does not undo what was already seen.</p>
-<h2 id="keeping-secrets-out"><a class="heading-anchor" href="#keeping-secrets-out">Keeping Secrets Out</a></h2>
-<p>The rule: <strong>secrets never go in code</strong>. Your code reads them from the environment instead.</p>
-<p>Put them in a <code>.env</code> file, which is already in <code>.gitignore</code>:</p>
+<p>これ以降の毎日の作業ループは <a href="t20.html">T20</a> の通りです：編集、<code>git add</code>、<code>git commit</code>、<code>git push</code>。</p>
+<h2 id="パブリック-が本当に意味すること"><a class="heading-anchor" href="#パブリック-が本当に意味すること">「パブリック」が本当に意味すること</a></h2>
+<p>パブリックリポジトリは、世界中の誰でも読み取ることができます。人間だけでなく、ボットもGitHub上の新しいパブリックコミットを、多くの場合数秒以内にスキャンし、悪用するためのパスワードやキーを探しています。検索エンジンもインデックス化します。他の人がコピーすることも可能です。一度公開してしまうと、コピーを取り戻すことはできません。</p>
+<p>そのため、パブリックリポジトリへのすべてのコミットは、新聞に掲載されるかのように扱ってください。後からリポジトリをプライベートに変更しても、すでに閲覧された内容を取り消すことはできません。</p>
+<h2 id="機密情報を入れないようにする"><a class="heading-anchor" href="#機密情報を入れないようにする">機密情報を入れないようにする</a></h2>
+<p>ルール：<strong>機密情報をコードに絶対に入れない</strong>。代わりに、コードは環境変数から読み込みます。</p>
+<p>機密情報は <code>.env</code> ファイルに記述します（このファイルはすでに <code>.gitignore</code> に含まれています）：</p>
 <pre><code># .env  (never committed)
 OPENAI_API_KEY=sk-...your-real-key...
 DATABASE_URL=sqlite:///app.db
 </code></pre>
-<p>Commit a <code>.env.example</code> with the same names and fake values, so others know what to fill in:</p>
+<p>同じ名前とダミーの値を持つ <code>.env.example</code> をコミットし、他の人が何を入力すべきかわかるようにします：</p>
 <pre><code># .env.example  (committed)
 OPENAI_API_KEY=put-your-key-here
 DATABASE_URL=sqlite:///app.db
 </code></pre>
-<p>Your code reads the value by name. In Node.js 20.6 or newer, <code>node --env-file=.env server.js</code> loads the file, and the code uses <code>process.env.OPENAI_API_KEY</code>. In Python, <code>os.environ["OPENAI_API_KEY"]</code> reads it (<a href="t45.html">T45</a> shows how).</p>
-<h2 id="if-you-committed-a-secret"><a class="heading-anchor" href="#if-you-committed-a-secret">If You Committed a Secret</a></h2>
-<p>It happens to professionals too. Act fast, in this order:</p>
+<p>コードは名前で値を取得します。Node.js 20.6以降では、<code>node --env-file=.env server.js</code> がファイルを読み込み、コード内で <code>process.env.OPENAI_API_KEY</code> を使用します。Pythonでは <code>os.environ["OPENAI_API_KEY"]</code> で読み込みます（詳細は<a href="t45.html">T45</a>を参照）。</p>
+<h2 id="機密情報をうっかりコミットしてしまった場合"><a class="heading-anchor" href="#機密情報をうっかりコミットしてしまった場合">機密情報をうっかりコミットしてしまった場合</a></h2>
+<p>プロのエンジニアでも起こることです。次の順序で素早く対応してください：</p>
 <ol>
-<li><strong>Revoke or rotate the key first.</strong> Go to the service that issued it (OpenAI, Stripe, your database host) and delete that key, then make a new one. This is the only step that actually protects you. Assume the old key is already stolen.</li>
-<li><strong>Put the new key in <code>.env</code></strong>, and make sure <code>.env</code> is in <code>.gitignore</code>.</li>
-<li><strong>Remove the secret from the code</strong> and commit.</li>
+<li><strong>まずキーを無効化（失効・ローテーション）する。</strong> 発行元サービス（OpenAI、Stripe、データベースのホストなど）にアクセスしてそのキーを削除し、新しいキーを作成します。実際に身を守ることができるのはこの手順だけです。古いキーはすでに盗まれたものとみなしてください。</li>
+<li><strong>新しいキーを <code>.env</code> に設定し</strong>、<code>.env</code> が <code>.gitignore</code> に含まれていることを確認します。</li>
+<li><strong>コードから機密情報を削除</strong>し、コミットします。</li>
 </ol>
-<p>Why not just delete the commit? Rewriting history removes it from <em>your</em> repository, but copies already exist: bots, forks, other people's clones, GitHub's own caches. History rewriting is a clean-up step, never the fix. The fix is a key that no longer works.</p>
-<p>GitHub helps here: <strong>push protection</strong> blocks many well-known key formats when you push to a public repository, and shows you a warning. If you see it, do not bypass it. Remove the key.</p>
-<h2 id="a-readme-that-helps"><a class="heading-anchor" href="#a-readme-that-helps">A README That Helps</a></h2>
-<p>A <code>README.md</code> at the top of the repository is the first thing GitHub shows. It answers three questions:</p>
+<p>コミットを削除するだけではダメなのでしょうか？ 履歴の書き換えによって<em>自分の</em>リポジトリからは削除されますが、すでにコピーが存在しています：ボット、フォーク、他の人のクローン、GitHub自体のキャッシュなどです。履歴の書き換えはクリーンアップのステップであり、決して根本的な修正ではありません。修正とは、そのキーが二度と機能しないようにすることです。</p>
+<p>GitHubには便利な機能があります：パブリックリポジトリにプッシュする際によく知られたキーのフォーマットを検出すると、<strong>プッシュ保護</strong>がブロックし、警告を表示します。警告が表示された場合は、バイパスせずにキーを削除してください。</p>
+<h2 id="役に立つreadme"><a class="heading-anchor" href="#役に立つreadme">役に立つREADME</a></h2>
+<p>リポジトリのトップにある <code>README.md</code> は、GitHubが最初に表示するものです。これは3つの質問に答えます：</p>
 <pre><code># My Project
 
 A small to-do list app with a Python server and SQLite.
@@ -157,16 +157,16 @@ A small to-do list app with a Python server and SQLite.
 
 Open http://127.0.0.1:8000
 </code></pre>
-<p>What is it, how do I run it, and what do I need first. A stranger, or you in six months, should get it running from the README alone.</p>
+<p>これは何か、どう実行するのか、最初に何が必要なのか。見ず知らずの人や、半年後の自分が、READMEを読むだけで動かせる状態になっているべきです。</p>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="重要ポイント"><a class="heading-anchor" href="#重要ポイント">重要ポイント</a></h2>
 <ul>
-<li>Write .gitignore before the first commit: secrets, .env, databases, node_modules, .venv</li>
-<li>Read git status before every commit. It is your last chance to catch a secret</li>
-<li>gh repo create my-project --public --source=. --push creates, connects and pushes in one step. Use --private to keep it hidden</li>
-<li>Public means anyone and any bot can read and copy it, forever</li>
-<li>If you commit a secret, revoke the key first. Rewriting history is not enough because copies already exist</li>
-<li>A README says what the project is and how to run it</li>
+<li>最初のコミットの前に .gitignore を作成する：シークレット、.env、データベース、node_modules、.venv</li>
+<li>すべてのコミットの前に git status を確認する。シークレットを発見する最後のチャンスです</li>
+<li>gh repo create my-project --public --source=. --push は、作成、接続、プッシュを1ステップで行います。非公開にするには --private を使用します</li>
+<li>パブリックとは、世界中の誰でも、そしてどんなボットでも永遠に読み取り・コピーできることを意味します</li>
+<li>機密情報をコミットしてしまった場合は、まずキーを無効化してください。すでにコピーが存在するため、履歴の書き換えだけでは不十分です</li>
+<li>READMEには、プロジェクトの概要と実行方法を記述します</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

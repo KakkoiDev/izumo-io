@@ -24,8 +24,8 @@ Um projeto real, do início ao fim: um jogo sem servidor, que você pode enviar 
 - [A09: Pegue Suas Ferramentas](lessons/a09.md) - Configure as três janelas que você usará para todo o jogo: o assistente que escreve código, o editor que o exibe e sua página no navegador.
 - [A10: Criar o Jogador](lessons/a10.md) - Um quadrado que você pode controlar com o teclado ou o dedo — e a forma de dividir uma funcionalidade em blocos que você usará no resto do jogo.
 - [A11: Salvar o Jogo](lessons/a11.md) - Feche a aba, abra-a novamente, e seu quadrado estará exatamente onde você o deixou, ainda com o seu nome.
-- [A12: Outras Pessoas](lessons/a12.md) - Um segundo quadrado na sua tela, controlado por outra pessoa em outro computador, sem um servidor no meio.
-- [A13: Conversando, com Segurança](lessons/a13.md) - Toque em uma frase e ela aparecerá acima do seu quadrado na tela de todos os outros — com uma lista do que pode ser dito e uma verificação que descarta qualquer outra coisa.
+- [A12: Other People](lessons/a12.md) - A second square on your screen, driven by another person on another computer, with no server in the middle.
+- [A13: Conversando, com Segurança](lessons/a13.md) - Toque em uma frase e ela aparece acima do seu quadrado na tela de todo mundo — com uma lista do que pode ser dito e uma verificação que descarta qualquer outra coisa.
 - [A14: Seu Monstro](lessons/a14.md) - O quadrado se torna um monstro, e suas pernas se movem quando ele anda.
 - [A15: Paredes](lessons/a15.md) - Ande contra uma rocha e pare — e deslize por ela em vez de ficar preso.
 - [A16: O Mapa](lessons/a16.md) - Um mundo muito maior que a tela, que desliza por você enquanto caminha.

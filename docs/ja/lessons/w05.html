@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Pages: HTML in Templates - KakkoiSchool</title>
+  <title>ページ：テンプレート内の HTML - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,83 +48,83 @@
           <a href="w06.html">次へ</a>
         </div>
       </nav>
-      <h1 id="w05-pages-html-in-templates"><a class="heading-anchor" href="#w05-pages-html-in-templates">W05: Pages: HTML in Templates</a></h1>
-<p class="lesson-intro">A wedding invitation printer does not design every card from scratch. They have one beautiful card with blanks: <em>Dear <strong><em>_</em>_, you are invited on </strong>____</em>. For each guest they fill in the blanks. A <strong>template</strong> is that card for web pages. The HTML is written once; Python fills in the blanks for each visitor. The stack uses <strong>Jinja</strong> for this, and every page in your app is a Jinja template.</p>
-<h2 id="html-first"><a class="heading-anchor" href="#html-first">HTML First</a></h2>
-<p>Templates are HTML with a few extras. If tags like <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;form&gt;</code> and <code>&lt;button&gt;</code> are new to you, read <a href="t05.html">T05: HTML Tags</a> and <a href="t06.html">T06: HTML Forms &amp; Blocks</a> first. Everything there applies. The browser never sees Jinja: it only ever receives the finished HTML.</p>
-<h2 id="the-three-jinja-shapes"><a class="heading-anchor" href="#the-three-jinja-shapes">The Three Jinja Shapes</a></h2>
-<p>Jinja adds three things to HTML:</p>
+      <h1 id="w05-ページ-テンプレート内の-html"><a class="heading-anchor" href="#w05-ページ-テンプレート内の-html">W05: ページ：テンプレート内の HTML</a></h1>
+<p class="lesson-intro">結婚式の招待状を印刷する業者は、すべてのカードをゼロからデザインしたりはしません。<em>「<strong><em>_様、</em></strong>___にぜひお越しください」</em>という空欄のある美しいカードが1枚あり、ゲストごとにその空欄を埋めていきます。<strong>テンプレート</strong>とは、ウェブページにおけるそのカードのことです。HTMLは1度だけ書かれ、Pythonが訪問者ごとに空欄を埋めます。このスタックではそのために <strong>Jinja</strong> を使用しており、アプリ内のすべてのページが Jinja テンプレートになっています。</p>
+<h2 id="まずは-html-から"><a class="heading-anchor" href="#まずは-html-から">まずは HTML から</a></h2>
+<p>テンプレートとは、いくつかの拡張機能が付いた HTML です。<code>&lt;h1&gt;</code>、<code>&lt;p&gt;</code>、<code>&lt;ul&gt;</code>、<code>&lt;form&gt;</code>、<code>&lt;button&gt;</code> などのタグが初めての場合は、まず <a href="t05.html">T05: HTML タグ</a> と <a href="t06.html">T06: HTML フォームとブロック</a> を読んでください。そこに書かれていることはすべてここでも当てはまります。ブラウザが Jinja を目にすることは決してありません。ブラウザが受け取るのは、常に完成した HTML だけです。</p>
+<h2 id="jinja-の3つの形"><a class="heading-anchor" href="#jinja-の3つの形">Jinja の3つの形</a></h2>
+<p>Jinja は HTML に次の3つの要素を追加します。</p>
 <table>
 <thead>
 <tr>
-<th>Shape</th>
-<th>Means</th>
-<th>Example</th>
+<th>形</th>
+<th>意味</th>
+<th>例</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>{{ ... }}</code></td>
-<td>print a value here</td>
+<td>ここに出力する</td>
 <td><code>{{ note.title }}</code></td>
 </tr>
 <tr>
 <td><code>{% ... %}</code></td>
-<td>do something: a loop, a choice, include a file</td>
+<td>処理を行う：ループ、条件分岐、ファイルのインクルードなど</td>
 <td><code>{% for note in notes %}</code></td>
 </tr>
 <tr>
 <td><code>{# ... #}</code></td>
-<td>a comment, never sent</td>
+<td>コメント、出力されない</td>
 <td><code>{# TODO: dates #}</code></td>
 </tr>
 </tbody>
 </table>
-<p>Here is the starter's list of notes, from <code>app/templates/pages/index.html</code>:</p>
+<p>以下は <code>app/templates/pages/index.html</code> から抜粋した、スターターのノート一覧です：</p>
 <pre><code>&lt;ul id=&quot;notes&quot; class=&quot;peer grid gap-2&quot;&gt;
   {% for note in notes %}{% include &quot;fragments/note_item.html&quot; %}{% endfor %}
 &lt;/ul&gt;
 </code></pre>
-<p>For each note, Jinja pastes in the <code>note_item.html</code> fragment, with <code>note</code> filled in.</p>
-<p><strong>Safety for free:</strong> <code>{{ note.title }}</code> is <strong>escaped</strong>. If someone types <code>&lt;script&gt;</code> as a note title, the page shows the text <code>&lt;script&gt;</code>, it does not run it. Never turn this off.</p>
-<h2 id="the-frame-base-html"><a class="heading-anchor" href="#the-frame-base-html">The Frame: base.html</a></h2>
-<p>Every page shares the same <code>&lt;head&gt;</code>, the same scripts and the same outer box. That frame lives once, in <code>app/templates/base.html</code>, with a hole in the middle:</p>
+<p>ノートごとに、Jinja は <code>note</code> が埋め込まれた <code>note_item.html</code> フラグメントをその場に貼り付けます。</p>
+<p><strong>自動的な安全性：</strong> <code>{{ note.title }}</code> は<strong>エスケープ</strong>されます。もし誰かがノートのタイトルとして <code>&lt;script&gt;</code> と入力しても、ページには <code>&lt;script&gt;</code> というテキストが表示されるだけで、実行されることはありません。この設定をオフにしてはいけません。</p>
+<h2 id="枠組み-base-html"><a class="heading-anchor" href="#枠組み-base-html">枠組み：base.html</a></h2>
+<p>すべてのページで、同じ <code>&lt;head&gt;</code>、同じスクリプト、同じ外側のボックスが共有されます。その枠組みは <code>app/templates/base.html</code> に1つだけ存在し、中央に穴（スロット）が空いています：</p>
 <pre><code>&lt;main class=&quot;mx-auto max-w-2xl p-4 grid gap-6&quot;&gt;
 {% block content %}{% endblock %}
 &lt;/main&gt;
 </code></pre>
-<p>A page says "use the frame, and here is my middle part":</p>
+<p>ページ側では「枠組みを使用し、中央の部分にはこれを使う」と指定します：</p>
 <pre><code>{% extends &quot;base.html&quot; %}
 {% block content %}
   &lt;h1&gt;...&lt;/h1&gt;
 {% endblock %}
 </code></pre>
-<p>Change the frame once, and every page changes. That is the point.</p>
-<h2 id="pages-and-fragments"><a class="heading-anchor" href="#pages-and-fragments">Pages and Fragments</a></h2>
-<p>The stack has one rule about templates: <strong>a route returns a page or a fragment, never both.</strong></p>
+<p>枠組みを1箇所変更すれば、すべてのページが変更されます。それがポイントです。</p>
+<h2 id="ページとフラグメント"><a class="heading-anchor" href="#ページとフラグメント">ページとフラグメント</a></h2>
+<p>このスタックにはテンプレートに関する1つのルールがあります：<strong>ルートはページまたはフラグメントのどちらかを返し、両方を返すことはありません。</strong></p>
 <ul>
-<li>A <strong>page</strong> (in <code>templates/pages/</code>) is a whole document: it extends <code>base.html</code>. You get one when you type an address.</li>
-<li>A <strong>fragment</strong> (in <code>templates/fragments/</code>) is a piece: one note, the form. htmx asks for fragments and swaps them into the page (<a href="w07.html">W07</a>).</li>
+<li><strong>ページ</strong>（<code>templates/pages/</code> 内）は完全なドキュメントです：<code>base.html</code> を継承します。アドレスを入力したときに取得するのがこれです。</li>
+<li><strong>フラグメント</strong>（<code>templates/fragments/</code> 内）は部品です：1つのノート、1つのフォームなどです。htmx はフラグメントを要求し、それをページ内にスワップ（置換）します（<a href="w07.html">W07</a>）。</li>
 </ul>
-<p>A page <strong>includes</strong> its fragments, so the same piece of HTML is written once and used in both places. The note you see when the page loads and the note htmx adds after you click are the same file.</p>
-<h2 id="where-the-blanks-come-from"><a class="heading-anchor" href="#where-the-blanks-come-from">Where the Blanks Come From</a></h2>
-<p>In <code>app/main.py</code>, a route chooses a template and passes the values:</p>
+<p>ページは自身のフラグメントを <strong>include</strong>（インクルード）するため、同じ HTML の部品を何度も書く必要がなく、両方の場所で使い回すことができます。ページを読み込んだときに表示されるノートと、クリックした後に htmx が追加するノートは、同じファイルです。</p>
+<h2 id="空欄の由来"><a class="heading-anchor" href="#空欄の由来">空欄の由来</a></h2>
+<p><code>app/main.py</code> では、ルートがテンプレートを選択し、値を渡します：</p>
 <pre><code>@app.get(&quot;/&quot;, response_class=HTMLResponse)
 def index(request: Request) -&gt; HTMLResponse:
     return render(request, &quot;pages/index.html&quot;, notes=db.notes(connection), title=&quot;&quot;, problems=[])
 </code></pre>
-<p><code>render</code> is a small helper in the starter. It works out the language, gives the template the <code>t()</code> function for words (<a href="w10.html">W10</a>), and sends back the HTML. Every name you pass, like <code>notes=</code>, becomes a blank you can fill with <code>{{ notes }}</code>.</p>
-<h2 id="add-a-page"><a class="heading-anchor" href="#add-a-page">Add a Page</a></h2>
-<p>Say you want an <strong>About</strong> page at <code>/about</code>. It takes three pieces, each in its home:</p>
+<p><code>render</code> はスターターに含まれる小さなヘルパー関数です。言語を判別し、単語用の <code>t()</code> 関数をテンプレートに渡し（<a href="w10.html">W10</a>）、HTML を返します。<code>notes=</code> のように渡したすべての名前は、<code>{{ notes }}</code> で埋めることができる空欄になります。</p>
+<h2 id="ページを追加する"><a class="heading-anchor" href="#ページを追加する">ページを追加する</a></h2>
+<p><code>/about</code> に<strong>「About（概要）」</strong>ページを追加したいとしましょう。これには、それぞれの所定の場所にある3つのピースが必要です：</p>
 <ol>
-<li><strong>The route</strong>, in <code>app/main.py</code>, inside <code>create_app</code> beside the others:</li>
+<li><strong>ルート</strong>：<code>app/main.py</code> 内で、他のルートの並びにある <code>create_app</code> の中に記述します：</li>
 </ol>
 <pre><code>@app.get(&quot;/about&quot;, response_class=HTMLResponse)
 def about(request: Request) -&gt; HTMLResponse:
     return render(request, &quot;pages/about.html&quot;)
 </code></pre>
 <ol>
-<li><strong>The page</strong>, <code>app/templates/pages/about.html</code>:</li>
+<li><strong>ページ</strong>：<code>app/templates/pages/about.html</code>：</li>
 </ol>
 <pre><code>{% extends &quot;base.html&quot; %}
 {% block content %}
@@ -133,34 +133,34 @@ def about(request: Request) -&gt; HTMLResponse:
 {% endblock %}
 </code></pre>
 <ol>
-<li><strong>The words</strong>, in both <code>messages/en.json</code> and <code>messages/ja.json</code>, with the keys <code>about.title</code> and <code>about.body</code>.</li>
+<li><strong>テキスト（言葉）</strong>：<code>messages/en.json</code> と <code>messages/ja.json</code> の両方に、<code>about.title</code> および <code>about.body</code> というキーを追加します。</li>
 </ol>
-<p>And a test, in <code>tests/test_app.py</code>, that asks for <code>/about</code> and checks the title is there.</p>
-<p>You do not have to type any of this. Ask Pi:</p>
-<p><em>"Add an About page at /about with a title and one paragraph saying what this app is for, in English and Japanese. Link to it from the home page header."</em></p>
-<p>Then read what came back: the route, the page, the two message files, the test. Each is where this lesson said it would be. If Pi put words straight into the HTML, or wrote a whole <code>&lt;html&gt;</code> page without <code>extends</code>, ask it to follow the stack's rules.</p>
-<h2 id="good-html-habits"><a class="heading-anchor" href="#good-html-habits">Good HTML Habits</a></h2>
+<p>そして、<code>/about</code> にアクセスしてタイトルが存在することを確認するテストを <code>tests/test_app.py</code> に記述します。</p>
+<p>これらをすべて自分で手入力する必要はありません。Pi（AI）に頼んでみましょう：</p>
+<p><em>"英語と日本語で、このアプリの目的を説明するタイトルと1段落の文章を含む「About」ページを /about に追加してください。ホームページのヘッダーからそこへリンクを貼ってください。"</em></p>
+<p>その後、返ってきたコード（ルート、ページ、2つのメッセージファイル、テスト）を確認してください。それぞれが、このレッスンで説明した通りの場所に配置されているはずです。もし Pi が単語を直接 HTML に書き込んだり、<code>extends</code> なしの完全に独立した <code>&lt;html&gt;</code> ページを作成した場合は、スタックのルールに従うよう指示してください。</p>
+<h2 id="良い-html-の習慣"><a class="heading-anchor" href="#良い-html-の習慣">良い HTML の習慣</a></h2>
 <ul>
-<li>One <code>&lt;h1&gt;</code> per page, then <code>&lt;h2&gt;</code> for sections.</li>
-<li>Every <code>&lt;input&gt;</code> has a <code>&lt;label for="..."&gt;</code> (the starter's form does).</li>
-<li>Use real buttons for actions and real links for going somewhere.</li>
-<li>Check the page on a narrow window too. Every page should work at phone width.</li>
+<li>ページごとに <code>&lt;h1&gt;</code> は1つにし、セクションには <code>2</code> 以降を使用する。</li>
+<li>すべての <code>&lt;input&gt;</code> に <code>&lt;label for="..."&gt;</code> を持たせる（スターターのフォームには用意されています）。</li>
+<li>アクションには実際のボタンを使用し、別の場所に移動するには実際のリンクを使用する。</li>
+<li>ウィンドウを狭くしてページを確認する。すべてのページがスマートフォンの幅でも機能するべきです。</li>
 </ul>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<h2 id="今週の演習"><a class="heading-anchor" href="#今週の演習">今週の演習</a></h2>
 <ol>
-<li>Open <code>base.html</code>, <code>pages/index.html</code> and <code>fragments/note_item.html</code>. Find each <code>{{ }}</code> and <code>{% %}</code> and say what it does.</li>
-<li>Ask Pi for the About page. Read the route, the template and the test it wrote.</li>
-<li>Try the escaping: add a note titled <code>&lt;b&gt;hello&lt;/b&gt;</code>. What appears on the page?</li>
-<li>Make your browser window very narrow. Does the About page still read well?</li>
+<li><code>base.html</code>、<code>pages/index.html</code>、<code>fragments/note_item.html</code> を開きます。それぞれの <code>{{ }}</code> と <code>{% %}</code> を見つけ、それが何をするものか説明できるようにしましょう。</li>
+<li>Pi に「About」ページを作成してもらいましょう。作成されたルート、テンプレート、テストを読んで確認してください。</li>
+<li>エスケープの動作を試してみましょう：<code>&lt;b&gt;hello&lt;/b&gt;</code> というタイトルのノートを追加します。ページには何が表示されるでしょうか？</li>
+<li>ブラウザのウィンドウを非常に狭くしてみます。「About」ページは依然として読みやすいですか？</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="重要なポイント"><a class="heading-anchor" href="#重要なポイント">重要なポイント</a></h2>
 <ul>
-<li>A template is HTML with blanks: {{ }} prints, {% %} loops and includes, {# #} is a comment</li>
-<li>Values are escaped automatically, so typed text is shown, never run</li>
-<li>base.html is the shared frame; a page extends it and fills its content block</li>
-<li>A route returns a page or a fragment, never both; pages include their fragments</li>
-<li>A new page is a route in main.py, a template in pages/, its words in both message files, and a test</li>
+<li>テンプレートとは空欄のある HTML です：{{ }} は出力を、{% %} はループやインクルードを、{# #} はコメントを行います</li>
+<li>値は自動的にエスケープされるため、入力されたテキストは表示されるだけで、実行されることはありません</li>
+<li>base.html は共有の枠組みです。ページはこの枠組みを継承し、コンテンツブロックを埋めます</li>
+<li>ルートはページまたはフラグメントのどちらかを返し、両方を返すことはありません。ページはフラグメントをインクルードします</li>
+<li>新しいページの作成には、main.py のルート、pages/ 内のテンプレート、両方のメッセージファイル内のテキスト、およびテストが必要です</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

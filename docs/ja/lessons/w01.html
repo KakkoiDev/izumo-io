@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>What the Workbench Is (and the Three AI Risks) - KakkoiSchool</title>
+  <title>ワークベンチとは何か（そして3つのAIのリスク） - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,23 +48,23 @@
           <a href="w02.html">次へ</a>
         </div>
       </nav>
-      <h1 id="w01-what-the-workbench-is-and-the-three-ai-risks"><a class="heading-anchor" href="#w01-what-the-workbench-is-and-the-three-ai-risks">W01: What the Workbench Is (and the Three AI Risks)</a></h1>
-<p class="lesson-intro">Imagine hiring a fast, tireless apprentice for your workshop. They never sleep and they know a lot. They also make things up when they are unsure, and they say "done!" a little too often. So you put a foreman beside them. The foreman checks every tool before it touches the wood, writes down every job in a notebook, and only stamps a job "finished" after testing it. <strong>Pi Workbench</strong> is that workshop. Pi is the apprentice. The harness around Pi is the foreman.</p>
-<h2 id="what-you-get"><a class="heading-anchor" href="#what-you-get">What You Get</a></h2>
-<p>Pi Workbench (the project is called <strong>pi-local-harness</strong>) runs on your own computer. You start it by typing one command in a terminal:</p>
+      <h1 id="w01-ワークベンチとは何か-そして3つのaiのリスク"><a class="heading-anchor" href="#w01-ワークベンチとは何か-そして3つのaiのリスク">W01: ワークベンチとは何か（そして3つのAIのリスク）</a></h1>
+<p class="lesson-intro">あなたのワークショップに、速くて疲れない見習いを雇うと想像してください。彼らは決して眠らず、たくさんの知識を持っています。同時に、確信が持てない時には話をでっち上げ、「できた！」と少し早合点しがちです。そこで、あなたはその脇に現場監督を置きます。監督は、道具が木材に触れる前にすべての道具を確認し、ノートにすべての作業を書き留め、テストを経た後でなければ仕事に「完了」のスタンプを押しません。<strong>Pi Workbench</strong>は、まさにそのワークショップです。Piが見習いであり、Piを取り囲むハーネスが現場監督です。</p>
+<h2 id="あなたが得られるもの"><a class="heading-anchor" href="#あなたが得られるもの">あなたが得られるもの</a></h2>
+<p>Pi Workbench（プロジェクト名は <strong>pi-local-harness</strong> です）は、あなたのコンピューター上で実行されます。ターミナルで1つのコマンドを入力して起動します：</p>
 <pre><code>plh
 </code></pre>
-<p>That starts three things:</p>
+<p>これにより、次の3つのものが起動します：</p>
 <ul>
-<li><strong>Pi</strong>, the AI agent, in the terminal ("terminal Pi"). You can talk to it right there.</li>
-<li><strong>Gate</strong>, the checker. Every command Pi wants to run goes through Gate first.</li>
-<li><strong>The web workbench</strong>, normally at <a href="http://127.0.0.1:3000" target="_blank" rel="noopener">http://127.0.0.1:3000</a>. This is where you will spend most of your time: your projects, one chat per project, and your files.</li>
+<li><strong>Pi</strong>：ターミナル上のAIエージェント（「ターミナルPi」）。その場で直接対話できます。</li>
+<li><strong>Gate</strong>：チェッカー。Piが実行したいすべてのコマンドは、まずGateを通過します。</li>
+<li><strong>Webワークベンチ</strong>：通常 <a href="http://127.0.0.1:3000" target="_blank" rel="noopener">http://127.0.0.1:3000</a> で利用できます。ここで大半の時間を過ごすことになります。プロジェクト、プロジェクトごとの1つのチャット、そしてファイルが存在する場所です。</li>
 </ul>
-<p>Quitting Pi (Ctrl-C twice, or typing <code>/quit</code>) stops everything. Today the model is a local one, running on your machine through Ollama. Nothing about your project leaves your computer.</p>
-<p>Setting it up the first time takes a few steps (Python, <code>uv</code>, Ollama and a model, then <code>python3 harness/install.py</code> from the project). They are in the <a href="https://github.com/KakkoiDev/pi-local-harness" target="_blank" rel="noopener">pi-local-harness README</a>. If your computer is too slow for a local model, Pi Workbench will soon let you choose a cloud model instead, and tell you exactly what leaves your machine.</p>
-<h2 id="a-project-a-chat-a-plan"><a class="heading-anchor" href="#a-project-a-chat-a-plan">A Project, a Chat, a Plan</a></h2>
-<p>In the workbench, <strong>New Project…</strong> makes a folder with two plan files: <code>ROADMAP.md</code> (the list of jobs) and a <code>tasks/</code> folder (one file per job). <strong>Add Existing Folder…</strong> uses a folder you already have. Each project has exactly one chat with Pi.</p>
-<p>You write what you want in plain words. Pi writes code and tests and runs them. The harness keeps the paperwork (<a href="w03.html">W03</a>).</p>
+<p>Piを終了する（Ctrl-Cを2回押す、または <code>/quit</code> と入力する）と、すべてが停止します。現時点で使用するモデルは、Ollamaを通じてあなたのマシン上で実行されるローカルモデルです。プロジェクトに関するデータがあなたのコンピューターの外に出ることはありません。</p>
+<p>初めてセットアップするにはいくつかの手順が必要です（Python、<code>uv</code>、Ollamaとモデル、そしてプロジェクトから <code>python3 harness/install.py</code> を実行します）。手順は <a href="https://github.com/KakkoiDev/pi-local-harness" target="_blank" rel="noopener">pi-local-harness README</a> に記載されています。お使いのコンピューターが遅すぎてローカルモデルを動かせない場合でも、Pi Workbenchではまもなくクラウドモデルを選択できるようになり、何がマシン外に送信されるのかを正確に把握できるようになります。</p>
+<h2 id="プロジェクト-チャット-計画"><a class="heading-anchor" href="#プロジェクト-チャット-計画">プロジェクト、チャット、計画</a></h2>
+<p>ワークベンチでは、<strong>New Project…（新しいプロジェクト…）</strong> を選択すると、<code>ROADMAP.md</code>（作業リスト）と <code>tasks/</code> フォルダ（1つの作業につき1つのファイル）の2つの計画ファイルを持つフォルダが作成されます。<strong>Add Existing Folder…（既存のフォルダを追加…）</strong> を使うと、すでにお持ちのフォルダを使用できます。各プロジェクトには、Piとのチャットが正確に1つずつ用意されています。</p>
+<p>あなたがやりたいことを平易な言葉で書くと、Piがコードやテストを書き、それを実行します。ハーネスが書類仕事を管理します（<a href="w03.html">W03</a>）。</p>
 <div class="mermaid">
 flowchart LR
     You[You ask in words] --> Pi[Pi proposes an action]
@@ -75,47 +75,47 @@ flowchart LR
     Check --> Commit[The harness saves a snapshot]
 
 </div>
-<p><strong>The model proposes. Gate checks. Pi executes.</strong> That sentence is the whole design.</p>
-<h2 id="one-stack-done-very-well"><a class="heading-anchor" href="#one-stack-done-very-well">One Stack, Done Very Well</a></h2>
-<p>Most AI tools try to build anything in any language. Pi Workbench is <strong>opinionated</strong>: it builds apps one way, and knows that way completely. The stack is:</p>
+<p><strong>モデルが提案し、Gateがチェックし、Piが実行する。</strong> この一文が、設計のすべてです。</p>
+<h2 id="1つのスタックを-非常に高い完成度で"><a class="heading-anchor" href="#1つのスタックを-非常に高い完成度で">1つのスタックを、非常に高い完成度で</a></h2>
+<p>ほとんどのAIツールは、どんな言語でも、どんなものでも作ろうとします。Pi Workbenchは<strong>オピニオンated（強い方針を持った）</strong>ツールです。アプリを1つの方法でのみ構築し、その方法を完全に熟知しています。スタックの構成は以下の通りです：</p>
 <ul>
-<li><strong>Python</strong> with <strong>FastAPI</strong> for the server, and <strong>Jinja</strong> templates for the HTML pages.</li>
-<li><strong>htmx 4</strong> to make pages interactive without much JavaScript.</li>
-<li><strong>Basecoat</strong> and <strong>Tailwind</strong> for good looks by default.</li>
-<li><strong>SQLite</strong> to save data in one file.</li>
-<li><strong>Typed code</strong>, checked by <strong>pyright</strong>, so the computer catches mistakes.</li>
-<li><strong>English and Japanese</strong> from the start.</li>
+<li><strong>Python</strong> およびサーバー用の <strong>FastAPI</strong>、HTMLページ用の <strong>Jinja</strong> テンプレート。</li>
+<li>多くのJavaScriptを使わずにページをインタラクティブにする <strong>htmx 4</strong>。</li>
+<li>デフォルトで美しい見た目を提供する <strong>Basecoat</strong> と <strong>Tailwind</strong>。</li>
+<li>データを1つのファイルに保存する <strong>SQLite</strong>。</li>
+<li>コンピューターがミスを検知できるように <strong>pyright</strong> でチェックされた <strong>型付きコード</strong>。</li>
+<li>最初からサポートされている <strong>英語と日本語</strong>。</li>
 </ul>
-<p>Why so strict? A small local model does well when the path is known and badly when it must choose. Every choice the stack makes is one the model does not have to make.</p>
-<h2 id="the-three-risks-keep-them-forever"><a class="heading-anchor" href="#the-three-risks-keep-them-forever">The Three Risks (Keep Them Forever)</a></h2>
-<p>The workbench checks a lot. It does not make the AI trustworthy. The same three rules from <a href="a01.html">A01</a> apply here, every day:</p>
+<p>なぜここまで厳格にするのでしょうか？ 小規模なローカルモデルは、進むべき道が決まっている時はうまく機能し、選択を迫られるとうまく機能しなくなります。このスタックが下すすべての選択は、モデル自身が選択する必要のない選択となります。</p>
+<h2 id="3つのリスク-永遠に心に留めておくべきこと"><a class="heading-anchor" href="#3つのリスク-永遠に心に留めておくべきこと">3つのリスク（永遠に心に留めておくべきこと）</a></h2>
+<p>ワークベンチは多くのチェックを行いますが、それによってAIが信頼できるものになるわけではありません。<a href="a01.html">A01</a> で紹介した次の3つのルールは、毎日、ここでも当てはまります：</p>
 <ul>
-<li><strong>It is not your friend.</strong> It is trained to please you, and it does not care about you. Use it, never trust it. The evidence is in <a href="r20.html">R20: Never Trust an AI</a>.</li>
-<li><strong>Verify the output.</strong> Confident and correct are different things. When Pi says "fixed", look at the proof: did a test fail before and pass after? Open the app and try it yourself.</li>
-<li><strong>Never feed it secrets.</strong> No passwords, bank details or private data in the chat, in your files, or in Pi's memory. A local model keeps your words on your machine, but your files can still end up on GitHub later (<a href="w12.html">W12</a>).</li>
+<li><strong>AIはあなたの友達ではありません。</strong> それはあなたを喜ばせるように訓練されているだけで、あなたのことなど気にかけていません。利用せよ、しかし決して信用するな。その証拠は <a href="r20.html">R20: Never Trust an AI</a> にあります。</li>
+<li><strong>出力を検証しなさい。</strong> 「自信があること」と「正しいこと」は別物です。Piが「直した」と言ったら、その証拠を確認してください。変更前にはテストが失敗し、変更後には成功したでしょうか？ アプリを開いて自分で試してみましょう。</li>
+<li><strong>秘密情報を決して入力しないこと。</strong> チャット内、ファイル内、あるいはPiの記憶の中に、パスワード、銀行口座の詳細、プライベートなデータを入れないでください。ローカルモデルはあなたの言葉をマシン内に留めますが、あなたのファイルは後からGitHub上にアップロードされてしまう可能性があります（<a href="w12.html">W12</a>）。</li>
 </ul>
-<p>What the harness adds is a second pair of eyes that is not a model. Gate refuses dangerous commands, like deleting your home folder. A change is <strong>verified</strong> only when the harness saw a test fail without it and pass with it. Otherwise the answer is marked <strong>Not verified</strong>, whatever Pi says: your cue to look closer.</p>
-<p>AI is a force multiplier, not a replacement (<a href="r15.html">R15</a>). You stay the person who decides what gets built and whether it is right.</p>
-<h2 id="what-it-is-not"><a class="heading-anchor" href="#what-it-is-not">What It Is Not</a></h2>
+<p>ハーネスが追加するのは、モデルではないもう一対の目です。Gateは、ホームディレクトリを削除するような危険なコマンドを拒否します。変更が<strong>検証された</strong>とみなされるのは、ハーネスが「その変更なしではテストが失敗し、その変更ありでは成功する」ことを確認できた場合のみです。そうでなければ、Piが何と言おうと答えは <strong>Not verified（未検証）</strong> とマークされます。これが、より注意深く確認するための合図です。</p>
+<p>AIは代替品ではなく、力を何倍にも増幅させるツールです（<a href="r15.html">R15</a>）。何を作るべきか、それが正しいのかどうかを決定するのは、常にあなた自身です。</p>
+<h2 id="ワークベンチではないもの"><a class="heading-anchor" href="#ワークベンチではないもの">ワークベンチではないもの</a></h2>
 <ul>
-<li><strong>Not a sandbox.</strong> Gate is an accident guard. Pi works in your project folder, but a script could reach further.</li>
-<li><strong>Not for every project.</strong> A project on another stack gets the general harness only, with less help.</li>
+<li><strong>サンドボックスではありません。</strong> Gateは事故を防ぐためのガードです。Piはプロジェクトフォルダ内で作業しますが、スクリプトがさらに外部にアクセスする可能性はあります。</li>
+<li><strong>すべてのプロジェクト向けではありません。</strong> 別のスタックを使用するプロジェクトには、一般的なハーネス機能のみが提供され、サポートは少なくなります。</li>
 </ul>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<h2 id="今週の演習"><a class="heading-anchor" href="#今週の演習">今週の演習</a></h2>
 <ol>
-<li>Read <a href="r20.html">R20</a> and write your own three AI rules, one sentence each.</li>
-<li>Install Pi Workbench following its README. Type <code>plh</code> and find the Web address in the first lines.</li>
-<li>Open the workbench in your browser and make a <strong>New Project…</strong> called <code>hello</code>. Open <code>ROADMAP.md</code> and look at it.</li>
-<li>In terminal Pi, type <code>/guide</code> and read "What is this?".</li>
+<li><a href="r20.html">R20</a> を読み、自分なりの3つのAIルールをそれぞれ一文で書き出します。</li>
+<li>READMEに従ってPi Workbenchをインストールします。<code>plh</code> と入力し、最初の行に表示されるWebアドレスを見つけます。</li>
+<li>ブラウザでワークベンチを開き、<code>hello</code> という名前の <strong>New Project…（新しいプロジェクト…）</strong> を作成します。<code>ROADMAP.md</code> を開いて中身を確認します。</li>
+<li>ターミナルPiで <code>/guide</code> と入力し、「What is this?」を読みます。</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="重要なポイント"><a class="heading-anchor" href="#重要なポイント">重要なポイント</a></h2>
 <ul>
-<li>Pi Workbench runs on your computer: type plh to start Pi, Gate and the web workbench</li>
-<li>The model proposes, Gate checks, Pi executes. Each project has one chat, a ROADMAP.md and a tasks/ folder</li>
-<li>One stack, done very well: FastAPI and Jinja, htmx 4, Basecoat and Tailwind, SQLite, typed Python, English and Japanese</li>
-<li>The three rules still hold: not your friend, verify the output, never feed it secrets</li>
-<li>Verified means a test failed without the change and passed with it. Not verified is your cue to look closer</li>
+<li>Pi Workbenchはあなたのコンピューター上で実行されます。plhと入力してPi、Gate、およびWebワークベンチを起動します</li>
+<li>モデルが提案し、Gateがチェックし、Piが実行する。各プロジェクトには、1つのチャット、ROADMAP.md、およびtasks/フォルダが用意されています</li>
+<li>1つのスタックを非常に高い完成度で：FastAPIとJinja、htmx 4、BasecoatとTailwind、SQLite、型付きPython、英語と日本語</li>
+<li>3つのルールは今も健在：友達ではない、出力を検証する、秘密情報を入力しない</li>
+<li>検証済み（Verified）とは、その変更なしではテストが失敗し、変更ありでは成功したことを意味します。未検証（Not verified）は、より注意深く確認するための合図です</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

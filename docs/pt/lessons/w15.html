@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Native Phone Apps without a Store - KakkoiSchool</title>
+  <title>Aplicativos Nativos para Celular sem Loja - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,85 +48,85 @@
           <a href="w16.html">Próxima</a>
         </div>
       </nav>
-      <h1 id="w15-native-phone-apps-without-a-store"><a class="heading-anchor" href="#w15-native-phone-apps-without-a-store">W15: Native Phone Apps without a Store</a></h1>
-<p class="lesson-intro">A PWA is like a poster in a shop window: anyone walking past can take a photo, no permission needed. A native app is like a product on the shelves: it can do more, but the shop decides what goes on the shelf, and sometimes you need a stamp before you can even hand it to a friend. This lesson makes that product from your same app, and hands it over without the big shops, as far as Android and Apple allow.</p>
-<h2 id="first-do-you-need-it"><a class="heading-anchor" href="#first-do-you-need-it">First: Do You Need It?</a></h2>
-<p>The stack's answer for phones is the PWA (<a href="w13.html">W13</a>). <strong>Use the PWA when it is enough.</strong> It usually is.</p>
-<p>Go native only when an app needs something a PWA cannot do well, like deeper access to the camera, files or biometrics, or a place in an app store.</p>
-<h2 id="capacitor-a-native-shell-around-your-app"><a class="heading-anchor" href="#capacitor-a-native-shell-around-your-app">Capacitor: a Native Shell Around Your App</a></h2>
-<p>The stack's one native way is <strong>Capacitor</strong> (the successor of Cordova). It wraps your web app in a small native app for Android and iPhone:</p>
+      <h1 id="w15-aplicativos-nativos-para-celular-sem-loja"><a class="heading-anchor" href="#w15-aplicativos-nativos-para-celular-sem-loja">W15: Aplicativos Nativos para Celular sem Loja</a></h1>
+<p class="lesson-intro">Um PWA é como um cartaz na vitrine de uma loja: qualquer pessoa que passe por perto pode tirar uma foto, sem precisar de permissão. Um aplicativo nativo é como um produto nas prateleiras: ele pode fazer mais, mas a loja decide o que entra na prateleira e, às vezes, você precisa de um carimbo antes mesmo de poder entregá-lo a um amigo. Esta aula cria esse produto a partir do seu próprio aplicativo e o entrega sem as grandes lojas, até onde o Android e a Apple permitem.</p>
+<h2 id="primeiro-voc-precisa-disso"><a class="heading-anchor" href="#primeiro-voc-precisa-disso">Primeiro: Você Precisa Disso?</a></h2>
+<p>A resposta da stack para celulares é o PWA (<a href="w13.html">W13</a>). <strong>Use o PWA quando ele for suficiente.</strong> Geralmente ele é.</p>
+<p>Vá para o nativo apenas quando um aplicativo precisar de algo que um PWA não consegue fazer bem, como acesso mais profundo à câmera, arquivos ou biometria, ou um lugar em uma loja de aplicativos.</p>
+<h2 id="capacitor-um-inv-lucro-nativo-ao-redor-do-seu-aplicativo"><a class="heading-anchor" href="#capacitor-um-inv-lucro-nativo-ao-redor-do-seu-aplicativo">Capacitor: um Invólucro Nativo ao Redor do seu Aplicativo</a></h2>
+<p>A única maneira nativa da stack é o <strong>Capacitor</strong> (o sucessor do Cordova). Ele encapsula seu aplicativo web em um pequeno aplicativo nativo para Android e iPhone:</p>
 <ul>
-<li>A <strong>no-server app</strong> (<a href="w14.html">W14</a>) goes inside the shell as files, and works fully offline.</li>
-<li>A <strong>server app</strong> stays on your computer; the shell opens it over your private Tailscale network, like the workbench does.</li>
+<li>Um <strong>aplicativo sem servidor</strong> (<a href="w14.html">W14</a>) fica dentro do invólucro como arquivos e funciona totalmente offline.</li>
+<li>Um <strong>aplicativo com servidor</strong> permanece no seu computador; o invólucro o abre através da sua rede privada Tailscale, assim como o ambiente de desenvolvimento (workbench) faz.</li>
 </ul>
-<p>Your htmx pages do not change. Building it today means installing Capacitor's tools (they need Node.js), plus <strong>Android Studio</strong> for Android or <strong>Xcode</strong> on a Mac for iPhone, and following <a href="https://capacitorjs.com/docs" target="_blank" rel="noopener">capacitorjs.com</a>. Expect several gigabytes and a few hours the first time.</p>
-<p>Pi Workbench will do this step for you soon: it will check what is installed, download the tools only after your yes, build and sign the Android app, offer it by QR code, and open Xcode on the right screen for an iPhone.</p>
-<h2 id="android-the-apk"><a class="heading-anchor" href="#android-the-apk">Android: the APK</a></h2>
-<p>An Android app is one file, an <strong>APK</strong>. To install one that is not from a store:</p>
+<p>Suas páginas htmx não mudam. Construir isso hoje significa instalar as ferramentas do Capacitor (elas precisam do Node.js), além do <strong>Android Studio</strong> para Android ou do <strong>Xcode</strong> em um Mac para iPhone, e seguir <a href="https://capacitorjs.com/docs" target="_blank" rel="noopener">capacitorjs.com</a>. Espere vários gigabytes e algumas horas na primeira vez.</p>
+<p>O Pi Workbench fará esta etapa para você em breve: ele verificará o que está instalado, baixará as ferramentas somente após o seu sinal positivo, construirá e assinará o aplicativo Android, o oferecerá por código QR e abrirá o Xcode na tela correta para um iPhone.</p>
+<h2 id="android-o-apk"><a class="heading-anchor" href="#android-o-apk">Android: o APK</a></h2>
+<p>Um aplicativo Android é um único arquivo, um <strong>APK</strong>. Para instalar um que não seja de uma loja:</p>
 <ol>
-<li>Open a link to the APK on the phone (over your Tailscale network, or a GitHub release, below) and download it.</li>
-<li>Android asks whether this browser may <strong>install unknown apps</strong>. Allow it, once.</li>
-<li>Install, and open.</li>
+<li>Abra um link para o APK no celular (através da sua rede Tailscale ou de um release do GitHub, abaixo) e faça o download.</li>
+<li>O Android pergunta se este navegador pode <strong>instalar aplicativos desconhecidos</strong>. Permita, uma vez.</li>
+<li>Instale e abra.</li>
 </ol>
-<h3 id="github-releases-a-link-for-your-friends"><a class="heading-anchor" href="#github-releases-a-link-for-your-friends">GitHub Releases: a Link for Your Friends</a></h3>
-<p>A <strong>release</strong> is a named version of your repository on GitHub (<a href="w12.html">W12</a>), with files attached. One command creates it:</p>
+<h3 id="releases-do-github-um-link-para-seus-amigos"><a class="heading-anchor" href="#releases-do-github-um-link-para-seus-amigos">Releases do GitHub: um Link para Seus Amigos</a></h3>
+<p>Um <strong>release</strong> é uma versão nomeada do seu repositório no GitHub (<a href="w12.html">W12</a>), com arquivos anexados. Um comando o cria:</p>
 <pre><code>gh release create v1.0 app.apk
 </code></pre>
-<p>Your friends get a fixed link and a history of versions. <strong>A release of a public repository is public: anyone can download it.</strong> A private repository's releases need a GitHub login, which a phone's browser rarely has.</p>
-<h3 id="google-s-developer-verification"><a class="heading-anchor" href="#google-s-developer-verification">Google's Developer Verification</a></h3>
-<p>Google now asks developers to verify their identity, <strong>including for APKs installed outside the Play Store</strong>. It started on 30 September 2026 in Brazil, Indonesia, Singapore and Thailand, and widens to more countries from 2027. On phones where it applies, an app from an unverified developer will not install the normal way. A path to install without verification remains, with more steps and a waiting period, meant for people who know what they are doing. If you share APKs widely, read Google's <a href="https://developer.android.com/developer-verification" target="_blank" rel="noopener">Android developer verification</a> page.</p>
-<h2 id="iphone-what-apple-allows"><a class="heading-anchor" href="#iphone-what-apple-allows">iPhone: What Apple Allows</a></h2>
-<p>Apple's rules, stated plainly:</p>
+<p>Seus amigos obtêm um link fixo e um histórico de versões. <strong>Um release de um repositório público é público: qualquer um pode baixá-lo.</strong> Os releases de um repositório privado exigem um login do GitHub, o que o navegador de um celular raramente possui.</p>
+<h3 id="verifica-o-de-desenvolvedor-do-google"><a class="heading-anchor" href="#verifica-o-de-desenvolvedor-do-google">Verificação de Desenvolvedor do Google</a></h3>
+<p>O Google agora pede aos desenvolvedores que verifiquem sua identidade, <strong>inclusive para APKs instalados fora da Play Store</strong>. Isso começou em 30 de setembro de 2026 no Brasil, Indonésia, Singapura e Tailândia, e se expandirá para mais países a partir de 2027. Nos celulares onde isso se aplica, um aplicativo de um desenvolvedor não verificado não será instalado da maneira normal. Um caminho para instalar sem verificação permanece, com mais etapas e um período de espera, destinado a pessoas que sabem o que estão fazendo. Se você compartilha APKs amplamente, leia a página de <a href="https://developer.android.com/developer-verification" target="_blank" rel="noopener">Verificação de desenvolvedor Android</a> do Google.</p>
+<h2 id="iphone-o-que-a-apple-permite"><a class="heading-anchor" href="#iphone-o-que-a-apple-permite">iPhone: O que a Apple Permite</a></h2>
+<p>As regras da Apple, ditas claramente:</p>
 <ul>
-<li><strong>Every app outside the App Store must be signed by an Apple developer identity.</strong> You need a Mac with Xcode to build and sign it.</li>
-<li><strong>With a free Apple ID</strong>, the signature lasts <strong>7 days</strong>, on up to <strong>3 devices</strong> (and only a few such apps per device). After 7 days the app stops opening until you sign it again from the Mac. <strong>Developer Mode</strong> must be turned on in the phone's settings (iOS 16 and later).</li>
-<li><strong>With the paid Apple Developer Program</strong> (a yearly fee), the signature lasts a year, covers more devices, and you can invite testers through <strong>TestFlight</strong>.</li>
-<li><strong>Everything else goes through App Store review.</strong></li>
-<li><strong>In the EU</strong>, alternative app marketplaces are another route, with their own rules.</li>
+<li><strong>Todo aplicativo fora da App Store deve ser assinado por uma identidade de desenvolvedor da Apple.</strong> Você precisa de um Mac com Xcode para construí-lo e assiná-lo.</li>
+<li><strong>Com um ID Apple gratuito</strong>, a assinatura dura <strong>7 dias</strong>, em até <strong>3 dispositivos</strong> (e apenas alguns aplicativos desse tipo por dispositivo). Após 7 dias, o aplicativo para de abrir até que você o assine novamente a partir do Mac. O <strong>Modo de Desenvolvedor</strong> deve estar ativado nas configurações do celular (iOS 16 e posterior).</li>
+<li><strong>Com o Apple Developer Program pago</strong> (uma taxa anual), a assinatura dura um ano, cobre mais dispositivos e você pode convidar testadores através do <strong>TestFlight</strong>.</li>
+<li><strong>Todo o resto passa pela revisão da App Store.</strong></li>
+<li><strong>Na UE</strong>, os mercados de aplicativos alternativos são outra rota, com suas próprias regras.</li>
 </ul>
-<p>You sign in to your Apple ID inside Xcode yourself, never in a chat. For most iPhone apps, the honest advice is the PWA: it installs from Safari, needs no signing, and never expires.</p>
-<p><strong>Checked 2026-10-15; these rules change.</strong> Check Apple's and Google's own pages before you plan around them.</p>
-<h2 id="choosing"><a class="heading-anchor" href="#choosing">Choosing</a></h2>
+<p>Você entra na sua própria conta do ID Apple dentro do Xcode, nunca em um chat. Para a maioria dos aplicativos de iPhone, o conselho honesto é o PWA: ele é instalado pelo Safari, não precisa de assinatura e nunca expira.</p>
+<p><strong>Verificado em 15/10/2026; estas regras mudam.</strong> Verifique as próprias páginas da Apple e do Google antes de planejar com base nelas.</p>
+<h2 id="escolhendo"><a class="heading-anchor" href="#escolhendo">Escolhendo</a></h2>
 <table>
 <thead>
 <tr>
-<th>You want</th>
+<th>Você quer</th>
 <th>Use</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>An app on your own phones, and friends' phones</td>
-<td>A PWA</td>
+<td>Um aplicativo nos seus próprios celulares e nos celulares de amigos</td>
+<td>Um PWA</td>
 </tr>
 <tr>
-<td>An Android app with native features, shared by link</td>
-<td>Capacitor, an APK, a GitHub release</td>
+<td>Um aplicativo Android com recursos nativos, compartilhado por link</td>
+<td>Capacitor, um APK, um release do GitHub</td>
 </tr>
 <tr>
-<td>A native iPhone app for yourself</td>
-<td>Capacitor and Xcode, re-signed weekly (free)</td>
+<td>Um aplicativo nativo de iPhone para você mesmo</td>
+<td>Capacitor e Xcode, reassinado semanalmente (gratuito)</td>
 </tr>
 <tr>
-<td>A native iPhone app for others</td>
-<td>The paid program and TestFlight, or the App Store</td>
+<td>Um aplicativo nativo de iPhone para outros</td>
+<td>O programa pago e o TestFlight, ou a App Store</td>
 </tr>
 </tbody>
 </table>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<h2 id="o-exerc-cio-desta-semana"><a class="heading-anchor" href="#o-exerc-cio-desta-semana">O Exercício desta Semana</a></h2>
 <ol>
-<li>List what your app needs on a phone. For each item, find out whether a PWA can do it.</li>
-<li>Read Apple's membership comparison and Google's verification page. Note one rule from each that surprised you.</li>
-<li>Decide: PWA or native, for your app? Write one sentence why.</li>
+<li>Liste o que seu aplicativo precisa em um celular. Para cada item, descubra se um PWA pode fazê-lo.</li>
+<li>Leia a comparação de assinaturas da Apple e a página de verificação do Google. Anote uma regra de cada uma que o tenha surpreendido.</li>
+<li>Decida: PWA ou nativo para o seu aplicativo? Escreva uma frase explicando o porquê.</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="pontos-principais"><a class="heading-anchor" href="#pontos-principais">Pontos Principais</a></h2>
 <ul>
-<li>Use the PWA when it is enough; go native only for something a PWA cannot do</li>
-<li>Capacitor is the stack's one native way: a native shell around the same app</li>
-<li>Android: an APK, "install unknown apps" once, and GitHub releases for a link (public means anyone can download)</li>
-<li>Google's developer verification covers sideloaded APKs, starting 30 September 2026 in four countries; a longer unverified path remains</li>
-<li>iPhone: signed by an Apple developer identity; free Apple ID means 7 days and up to 3 devices; the paid program gives a year and TestFlight</li>
+<li>Use o PWA quando ele for suficiente; vá para o nativo apenas para algo que um PWA não consegue fazer</li>
+<li>O Capacitor é a única maneira nativa da stack: um invólucro nativo ao redor do mesmo aplicativo</li>
+<li>Android: um APK, "instalar aplicativos desconhecidos" uma vez, e releases do GitHub para um link (público significa que qualquer um pode baixar)</li>
+<li>A verificação de desenvolvedor do Google abrange APKs instalados por sideload, começando em 30 de setembro de 2026 em quatro países; um caminho mais longo sem verificação permanece</li>
+<li>iPhone: assinado por uma identidade de desenvolvedor da Apple; ID Apple gratuito significa 7 dias e até 3 dispositivos; o programa pago oferece um ano e o TestFlight</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

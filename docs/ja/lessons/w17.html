@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Logins and Accounts - KakkoiSchool</title>
+  <title>ログインとアカウント - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,19 +48,19 @@
           <a href="w18.html">次へ</a>
         </div>
       </nav>
-      <h1 id="w17-logins-and-accounts"><a class="heading-anchor" href="#w17-logins-and-accounts">W17: Logins and Accounts</a></h1>
-<p class="lesson-intro">An office building has two checks. At the front door, a guard looks at your badge: <em>who are you?</em> Upstairs, each door has its own lock: <em>may you enter this room?</em> Your app needs both once more than one person uses it: <strong>authentication</strong> (who you are) and <strong>authorization</strong> (what you may do). Logins are the part of an app to build most carefully.</p>
-<h2 id="first-your-app-is-open-right-now"><a class="heading-anchor" href="#first-your-app-is-open-right-now">First: Your App Is Open Right Now</a></h2>
-<p>The starter has no login. On your own computer that is fine. But the moment you share it with <code>tailscale funnel</code> (<a href="w16.html">W16</a>), <strong>anyone with the address can read, add and delete notes.</strong> Before sharing a real app publicly, decide who should get in.</p>
-<h2 id="do-you-need-accounts"><a class="heading-anchor" href="#do-you-need-accounts">Do You Need Accounts?</a></h2>
-<p>Often, no. Ask:</p>
+      <h1 id="w17-ログインとアカウント"><a class="heading-anchor" href="#w17-ログインとアカウント">W17: ログインとアカウント</a></h1>
+<p class="lesson-intro">オフィスビルには2つのチェックポイントがあります。正面玄関では、警備員がバッジを見て尋ねます：<em>あなたは誰ですか？</em> 階上に上がると、各ドアには鍵がついています：<em>この部屋に入ってもよいですか？</em> あなたのアプリも、1人以上の人が使うようになると、この両方が必要になります。それが<strong>認証</strong>（あなたが誰であるか）と<strong>認可</strong>（何をしてよいか）です。ログイン機能は、アプリの中で最も慎重に構築すべき部分です。</p>
+<h2 id="まず最初に-あなたのアプリは現在公開されています"><a class="heading-anchor" href="#まず最初に-あなたのアプリは現在公開されています">まず最初に：あなたのアプリは現在公開されています</a></h2>
+<p>スターターキットにはログイン機能がありません。自分のコンピューター上であればそれで問題ありません。しかし、<code>tailscale funnel</code>（<a href="w16.html">W16</a>）を使って他者と共有した瞬間、<strong>アドレスを知っている人は誰でもメモを閲覧、追加、削除できるようになります。</strong> 実際のアプリを公開する前に、誰がアクセスできるようにすべきかを決めてください。</p>
+<h2 id="アカウントは本当に必要ですか"><a class="heading-anchor" href="#アカウントは本当に必要ですか">アカウントは本当に必要ですか？</a></h2>
+<p>多くの場合、必要ありません。以下の点を問い掛けてみてください：</p>
 <ul>
-<li><strong>Only you, on your own devices?</strong> Use <code>tailscale serve</code> instead of Funnel (<a href="w13.html">W13</a>). Only devices signed in to your Tailscale network can open it. That is already a strong login, and you wrote no code. (The workbench uses exactly this for your phone.)</li>
-<li><strong>No shared data at all?</strong> An app with no server (<a href="w14.html">W14</a>) keeps each person's data on their own device. No accounts needed.</li>
-<li><strong>Several people, each with their own data, or different permissions?</strong> Then you need accounts. Read on.</li>
+<li><strong>自分だけで、自分のデバイスから使う場合？</strong> Funnelの代わりに <code>tailscale serve</code> を使用します（<a href="w13.html">W13</a>）。Tailscaleネットワークにサインインしているデバイスだけがアクセスできます。これだけで強固なログインになり、コードを書く必要もありません（Pi Workbenchは、あなたのスマートフォン用にまさにこれを利用しています）。</li>
+<li><strong>共有データが全くない場合？</strong> サーバーを持たないアプリ（<a href="w14.html">W14</a>）では、各人のデータをそれぞれのデバイス内に保持します。アカウントは不要です。</li>
+<li><strong>複数の人が利用し、それぞれが自分のデータを持つ場合、または権限が異なる場合？</strong> それならアカウントが必要です。このまま読み進めてください。</li>
 </ul>
-<h2 id="how-a-login-works"><a class="heading-anchor" href="#how-a-login-works">How a Login Works</a></h2>
-<p><a href="t25.html">T25: Authentication</a> shows the pieces, in JavaScript. The ideas are the same in Python:</p>
+<h2 id="ログインの仕組み"><a class="heading-anchor" href="#ログインの仕組み">ログインの仕組み</a></h2>
+<p><a href="t25.html">T25: Authentication</a> では、JavaScriptでの構成要素を示しています。Pythonでも考え方は同じです：</p>
 <div class="mermaid">
 sequenceDiagram
     participant B as Browser
@@ -74,42 +74,42 @@ sequenceDiagram
 
 </div>
 <ol>
-<li><strong>Never store passwords.</strong> Store a <strong>hash</strong>: a one-way scramble. At login, scramble what was typed the same way and compare. If your database leaks, the passwords do not. Use a slow, salted hash made for passwords (Python's standard library has <code>hashlib.scrypt</code>), never a fast one like plain SHA-256.</li>
-<li><strong>A session</strong> is a long random id the server remembers ("this id is Ana, until Friday"). The browser keeps it in a cookie and sends it with every request. The cookie should be <code>HttpOnly</code> (page scripts cannot read it), <code>Secure</code> (HTTPS only) and <code>SameSite=Lax</code>.</li>
-<li><strong>HTTPS always.</strong> A password sent over plain <code>http://</code> can be read on the way. All three hosting ways in W16 give you HTTPS.</li>
+<li><strong>パスワードをそのまま保存してはいけません。</strong> <strong>ハッシュ（hash）</strong> を保存します。これは一方向のスクランブル処理です。ログイン時に、入力された文字列を同じ方法でスクランブルして比較します。データベースが流出しても、パスワードは漏洩しません。パスワード用に作られた低速でソルト付きのハッシュ（Pythonの標準ライブラリにある <code>hashlib.scrypt</code> など）を使用し、プレーンなSHA-256のような高速なものは絶対に使用しないでください。</li>
+<li><strong>セッション（session）</strong> とは、サーバーが記憶している長くてランダムなIDのことです（「金曜日まで、このIDのユーザーはアナです」）。ブラウザーはこれをクッキーに保持し、すべてのリクエストと一緒に送信します。クッキーには <code>HttpOnly</code>（ページスクリプトから読み取れない）、<code>Secure</code>（HTTPSのみ）、<code>SameSite=Lax</code> を設定する必要があります。</li>
+<li><strong>常にHTTPSを使用する。</strong> プレーンな <code>http://</code> で送信されたパスワードは、途中で盗み見られる可能性があります。W16で紹介した3つのホスティング方法はすべてHTTPSを提供します。</li>
 </ol>
-<h2 id="authorization-each-door-has-a-lock"><a class="heading-anchor" href="#authorization-each-door-has-a-lock">Authorization: Each Door Has a Lock</a></h2>
-<p>Knowing it is Ana is not enough. Every route that reads or changes data must check that <strong>this</strong> note belongs to <strong>Ana</strong>. The classic bug: <code>DELETE /notes/7</code> deletes note 7, whoever asks. The fix is in the data, not the page: in <code>app/db.py</code>, each query also says <code>where owner = ?</code>. Hiding a button is not security; the route must refuse.</p>
-<p>Some apps also need <strong>roles</strong>: an admin may delete anyone's post, a member only their own. A role is a column on the user, checked by the route.</p>
-<h2 id="csrf-the-forged-form"><a class="heading-anchor" href="#csrf-the-forged-form">CSRF: the Forged Form</a></h2>
-<p>Here is an attack few beginners know. Ana is logged in to your app. She visits a bad website, which secretly sends a form to <em>your</em> app's <code>/notes/7</code> delete route. Her browser attaches her session cookie, and your app obeys. That is <strong>CSRF</strong> (cross-site request forgery).</p>
-<p>The defences: the <code>SameSite=Lax</code> cookie above blocks most of it, and a <strong>CSRF token</strong> (a secret value in each form, checked by the server) blocks the rest. With htmx, the token travels in a header on every request.</p>
-<h2 id="simpler-than-passwords"><a class="heading-anchor" href="#simpler-than-passwords">Simpler Than Passwords</a></h2>
-<p>Passwords are a burden: people forget them and reuse them. Two modern options avoid them:</p>
+<h2 id="認可-すべてのドアには鍵がある"><a class="heading-anchor" href="#認可-すべてのドアには鍵がある">認可：すべてのドアには鍵がある</a></h2>
+<p>アナであることが分かるだけでは十分ではありません。データを読み取る、または変更するすべてのルートは、<strong>この</strong>メモが<strong>アナ</strong>のものであることを確認しなければなりません。典型的なバグ：<code>DELETE /notes/7</code> は、誰からのリクエストであってもメモ7を削除してしまいます。修正はページ側ではなくデータ側で行います。<code>app/db.py</code> において、すべてのクエリに <code>where owner = ?</code> を含めるのです。ボタンを隠すことはセキュリティではありません。ルート自体が拒否しなければなりません。</p>
+<p>アプリによっては<strong>ロール（役割）</strong>が必要な場合もあります：管理者は誰の投稿でも削除できるが、メンバーは自分の投稿しか削除できない、などです。ロールはユーザーテーブルの列であり、ルートによって検証されます。</p>
+<h2 id="csrf-偽装されたフォーム"><a class="heading-anchor" href="#csrf-偽装されたフォーム">CSRF：偽装されたフォーム</a></h2>
+<p>これは、初心者の多くが知らない攻撃手法です。アナがあなたのアプリにログインしているとします。彼女が悪意のあるウェブサイトを訪れると、そのサイトが秘密裏に<em>あなたの</em>アプリの <code>/notes/7</code> 削除ルートへフォームを送信します。彼女のブラウザーはセッションクッキーを自動的に添付するため、あなたのアプリはその命令を実行してしまいます。これが <strong>CSRF</strong>（クロスサイトリクエストフォージェリ）です。</p>
+<p>防御策：前述の <code>SameSite=Lax</code> クッキーが大部分を防ぎ、<strong>CSRFトークン</strong>（各フォームに含まれる秘密の値で、サーバーが検証する）が残りの攻撃を防ぎます。htmxを使用する場合、このトークンはすべてのリクエストのヘッダーに含まれて送信されます。</p>
+<h2 id="パスワードよりもシンプルな方法"><a class="heading-anchor" href="#パスワードよりもシンプルな方法">パスワードよりもシンプルな方法</a></h2>
+<p>パスワードは負担になります。人々はパスワードを忘れたり、使い回したりします。パスワードを使わない2つの現代的な選択肢があります：</p>
 <ul>
-<li><strong>An email link:</strong> type your email, click the one-time link you receive.</li>
-<li><strong>Passkeys:</strong> the phone or computer proves who you are with a fingerprint or face, and no secret ever crosses the network.</li>
+<li><strong>メールリンク：</strong> メールアドレスを入力し、受信したワンタイムリンクをクリックする。</li>
+<li><strong>パスキー（Passkeys）：</strong> スマートフォンやコンピューターが指紋や顔認証で本人確認を行い、ネットワーク上に秘密情報が一切流れない。</li>
 </ul>
-<p>Pi Workbench will do this step for you soon: a sign-in block for the stack (passkeys or an email link, sessions, roles, and CSRF protection for htmx forms), written once, tested, and reused by every project.</p>
-<h2 id="building-it-today-carefully"><a class="heading-anchor" href="#building-it-today-carefully">Building It Today, Carefully</a></h2>
-<p>Login code is where a small mistake becomes a real harm to real people. If you build one now, keep it small and check everything:</p>
-<p><em>"Add accounts: sign up and log in with email and password. Hash passwords with hashlib.scrypt and a random salt. Sessions in a sessions table with a random id in an HttpOnly, Secure, SameSite=Lax cookie. Each note has an owner, and every query filters by it. Add tests that one user cannot see or delete another user's notes."</em></p>
-<p>Then read the tests first. The test "Ben cannot delete Ana's note" is the one that matters most. Ask a friend who knows security to read the code before real people sign up. And never put a real password into the chat or a test: use made-up ones.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>Pi Workbenchは、まもなくこの手順を自動化します：スタック用のサインインブロック（パスキーまたはメールリンク、セッション、ロール、htmxフォーム用のCSRF保護）が一度作成され、テストされた上で、すべてのプロジェクトで再利用できるようになります。</p>
+<h2 id="今日-慎重に構築する"><a class="heading-anchor" href="#今日-慎重に構築する">今日、慎重に構築する</a></h2>
+<p>ログインコードは、小さなミスが実在の人々に直接的な実害をもたらす場所です。今すぐ作成する場合は、規模を小さく保ち、すべてを確認してください：</p>
+<p><em>"アカウントの追加：メールアドレスとパスワードによるサインアップとログイン。パスワードは <code>hashlib.scrypt</code> とランダムなソルトでハッシュ化する。セッションは sessions テーブルに保存し、ランダムなIDを <code>HttpOnly, Secure, SameSite=Lax</code> なクッキーに格納する。各メモには所有者が存在し、すべてのクエリで所有者によるフィルタリングを行う。あるユーザーが別のユーザーのメモを閲覧または削除できないことを確認するテストを追加する。"</em></p>
+<p>そして、コードを書く前にテストを読んでください。「ベンはアナのメモを削除できない」というテストこそが、最も重要なものです。実際のユーザーがサインインする前に、セキュリティに詳しい友人にコードを読んでもらってください。また、実際のパスワードをチャットやテストに絶対に書かないでください。必ずダミーのものを使用してください。</p>
+<h2 id="今週の演習"><a class="heading-anchor" href="#今週の演習">今週の演習</a></h2>
 <ol>
-<li>Read <a href="t25.html">T25</a>.</li>
-<li>For your app, answer: who should get in? Which of the three cases above is it?</li>
-<li>Share your app with <code>tailscale serve</code> and check that a device outside your Tailscale network cannot open it.</li>
-<li>Explain CSRF to a friend in three sentences, using the forged form story.</li>
+<li><a href="t25.html">T25</a> を読みます。</li>
+<li>自分のアプリについて、「誰がアクセスできるようにすべきか？」、「上記の3つのケースのうちどれに当てはまるか？」を答えてください。</li>
+<li><code>tailscale serve</code> を使ってアプリを共有し、Tailscaleネットワーク外のデバイスからアクセスできないことを確認してください。</li>
+<li>偽装されたフォームの話を使って、CSRFとは何かを友人に3つの文で説明してください。</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="重要なポイント"><a class="heading-anchor" href="#重要なポイント">重要なポイント</a></h2>
 <ul>
-<li>Authentication asks who you are; authorization asks what you may do. Every data route needs both</li>
-<li>A shared app with no login lets anyone change everything: decide who gets in before you share</li>
-<li>Only you? tailscale serve is already a login. No shared data? No accounts needed</li>
-<li>Store slow, salted password hashes, never passwords; sessions in HttpOnly, Secure, SameSite cookies; HTTPS always</li>
-<li>Check ownership in every query, and protect forms against CSRF</li>
+<li>認証は「あなたが誰であるか」を問い、認可は「何をしてよいか」を問いかけます。すべてのデータ関連ルートにはその両方が必要です</li>
+<li>ログイン機能のない共有アプリでは、誰でもすべてを変更できてしまいます。共有する前に、誰がアクセスできるかを決めてください</li>
+<li>自分だけですか？ tailscale serve ですでにログイン機能と同等です。共有データはありませんか？ アカウントは不要です</li>
+<li>パスワードそのものではなく、低速でソルト付きのパスワードハッシュを保存する。セッションは HttpOnly, Secure, SameSite なクッキーに格納する。常にHTTPSを使用する</li>
+<li>すべてのクエリで所有権を確認し、フォームをCSRFから保護する</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

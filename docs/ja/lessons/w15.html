@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Native Phone Apps without a Store - KakkoiSchool</title>
+  <title>ストア不要のネイティブスマホアプリ - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,85 +48,85 @@
           <a href="w16.html">次へ</a>
         </div>
       </nav>
-      <h1 id="w15-native-phone-apps-without-a-store"><a class="heading-anchor" href="#w15-native-phone-apps-without-a-store">W15: Native Phone Apps without a Store</a></h1>
-<p class="lesson-intro">A PWA is like a poster in a shop window: anyone walking past can take a photo, no permission needed. A native app is like a product on the shelves: it can do more, but the shop decides what goes on the shelf, and sometimes you need a stamp before you can even hand it to a friend. This lesson makes that product from your same app, and hands it over without the big shops, as far as Android and Apple allow.</p>
-<h2 id="first-do-you-need-it"><a class="heading-anchor" href="#first-do-you-need-it">First: Do You Need It?</a></h2>
-<p>The stack's answer for phones is the PWA (<a href="w13.html">W13</a>). <strong>Use the PWA when it is enough.</strong> It usually is.</p>
-<p>Go native only when an app needs something a PWA cannot do well, like deeper access to the camera, files or biometrics, or a place in an app store.</p>
-<h2 id="capacitor-a-native-shell-around-your-app"><a class="heading-anchor" href="#capacitor-a-native-shell-around-your-app">Capacitor: a Native Shell Around Your App</a></h2>
-<p>The stack's one native way is <strong>Capacitor</strong> (the successor of Cordova). It wraps your web app in a small native app for Android and iPhone:</p>
+      <h1 id="w15-ストア不要のネイティブスマホアプリ"><a class="heading-anchor" href="#w15-ストア不要のネイティブスマホアプリ">W15: ストア不要のネイティブスマホアプリ</a></h1>
+<p class="lesson-intro">PWAは店舗のショーウインドウにあるポスターのようなものです。通りすがりなら誰でも許可なく写真を撮ることができます。ネイティブアプリは棚にある商品のようなものです。できることは多いですが、どの商品を棚に置くかは店舗が決めており、友人に手渡すことですら事前に承認が必要になることもあります。このレッスンでは、AndroidとAppleが許す範囲において、大きなストアを通さずに、あなたが作ったアプリからその商品を作り上げ、手渡す方法を学びます。</p>
+<h2 id="まず最初に-本当にそれが必要か"><a class="heading-anchor" href="#まず最初に-本当にそれが必要か">まず最初に：本当にそれが必要か？</a></h2>
+<p>スマホに対するこのスタックの回答はPWAです（<a href="w13.html">W13</a>）。<strong>PWAで十分な場合は、PWAを使いましょう。</strong> 大抵の場合はこれで十分です。</p>
+<p>ネイティブ化するのは、カメラやファイル、生体認証へのより深いアクセス、あるいはアプリストアでの掲載など、PWAではうまく実現できない機能が必要な場合のみにしてください。</p>
+<h2 id="capacitor-アプリを包むネイティブシェル"><a class="heading-anchor" href="#capacitor-アプリを包むネイティブシェル">Capacitor：アプリを包むネイティブシェル</a></h2>
+<p>このスタックにおける唯一のネイティブ化の方法が<strong>Capacitor</strong>（Cordovaの後継）です。WebアプリをAndroidとiPhone向けの小さなネイティブシェルで包み込みます：</p>
 <ul>
-<li>A <strong>no-server app</strong> (<a href="w14.html">W14</a>) goes inside the shell as files, and works fully offline.</li>
-<li>A <strong>server app</strong> stays on your computer; the shell opens it over your private Tailscale network, like the workbench does.</li>
+<li><strong>サーバーレスアプリ</strong>（<a href="w14.html">W14</a>）はファイルとしてシェルの中に配置され、完全にオフラインで動作します。</li>
+<li><strong>サーバーアプリ</strong>は自分のコンピュータ上で動作し、ワークベンチと同様に、プライベートなTailscaleネットワーク経由でシェルからアクセスします。</li>
 </ul>
-<p>Your htmx pages do not change. Building it today means installing Capacitor's tools (they need Node.js), plus <strong>Android Studio</strong> for Android or <strong>Xcode</strong> on a Mac for iPhone, and following <a href="https://capacitorjs.com/docs" target="_blank" rel="noopener">capacitorjs.com</a>. Expect several gigabytes and a few hours the first time.</p>
-<p>Pi Workbench will do this step for you soon: it will check what is installed, download the tools only after your yes, build and sign the Android app, offer it by QR code, and open Xcode on the right screen for an iPhone.</p>
-<h2 id="android-the-apk"><a class="heading-anchor" href="#android-the-apk">Android: the APK</a></h2>
-<p>An Android app is one file, an <strong>APK</strong>. To install one that is not from a store:</p>
+<p>htmxのページを変更する必要はありません。現在、これを構築するにはCapacitorのツール（Node.jsが必要）に加え、Android用の<strong>Android Studio</strong>またはMac用の<strong>iPhone用Xcode</strong>をインストールし、<a href="https://capacitorjs.com/docs" target="_blank" rel="noopener">capacitorjs.com</a>の手順に従う必要があります。初回は数ギガバイトのダウンロードと数時間の作業を見込んでおいてください。</p>
+<p>Pi Workbenchは、まもなくこの手順を自動化する予定です。インストールの確認、許可を得た上でのツールのダウンロード、Androidアプリのビルドと署名、QRコード経由での提供、そしてiPhone用Xcodeの適切な画面のオープンを自動で行ってくれます。</p>
+<h2 id="android-apkファイル"><a class="heading-anchor" href="#android-apkファイル">Android：APKファイル</a></h2>
+<p>Androidアプリは1つのファイル、すなわち<strong>APK</strong>です。ストア以外から入手したAPKをインストールするには：</p>
 <ol>
-<li>Open a link to the APK on the phone (over your Tailscale network, or a GitHub release, below) and download it.</li>
-<li>Android asks whether this browser may <strong>install unknown apps</strong>. Allow it, once.</li>
-<li>Install, and open.</li>
+<li>スマホでAPKへのリンクを開き（Tailscaleネットワーク経由や、後述のGitHubリリースなど）、ダウンロードします。</li>
+<li>Androidから、このブラウザによる<strong>不明なアプリのインストール</strong>を許可するかどうか尋ねられるので、1度だけ許可します。</li>
+<li>インストールして、起動します。</li>
 </ol>
-<h3 id="github-releases-a-link-for-your-friends"><a class="heading-anchor" href="#github-releases-a-link-for-your-friends">GitHub Releases: a Link for Your Friends</a></h3>
-<p>A <strong>release</strong> is a named version of your repository on GitHub (<a href="w12.html">W12</a>), with files attached. One command creates it:</p>
+<h3 id="githubリリース-友人のためのリンク"><a class="heading-anchor" href="#githubリリース-友人のためのリンク">GitHubリリース：友人のためのリンク</a></h3>
+<p><strong>リリース</strong>とは、ファイルが添付された、GitHub上のリポジトリの特定のバージョン（<a href="w12.html">W12</a>）につけられた名前です。次の1つのコマンドで作成できます：</p>
 <pre><code>gh release create v1.0 app.apk
 </code></pre>
-<p>Your friends get a fixed link and a history of versions. <strong>A release of a public repository is public: anyone can download it.</strong> A private repository's releases need a GitHub login, which a phone's browser rarely has.</p>
-<h3 id="google-s-developer-verification"><a class="heading-anchor" href="#google-s-developer-verification">Google's Developer Verification</a></h3>
-<p>Google now asks developers to verify their identity, <strong>including for APKs installed outside the Play Store</strong>. It started on 30 September 2026 in Brazil, Indonesia, Singapore and Thailand, and widens to more countries from 2027. On phones where it applies, an app from an unverified developer will not install the normal way. A path to install without verification remains, with more steps and a waiting period, meant for people who know what they are doing. If you share APKs widely, read Google's <a href="https://developer.android.com/developer-verification" target="_blank" rel="noopener">Android developer verification</a> page.</p>
-<h2 id="iphone-what-apple-allows"><a class="heading-anchor" href="#iphone-what-apple-allows">iPhone: What Apple Allows</a></h2>
-<p>Apple's rules, stated plainly:</p>
+<p>友人は固定されたリンクとバージョンの履歴を取得できます。<strong>パブリックリポジトリのリリースは誰でもダウンロードできます。</strong> プライベートリポジトリのリリースにはGitHubへのログインが必要ですが、スマホのブラウザでログインしていることは稀です。</p>
+<h3 id="googleのデベロッパー検証"><a class="heading-anchor" href="#googleのデベロッパー検証">Googleのデベロッパー検証</a></h3>
+<p>Googleは現在、<strong>Playストア外からインストールされるAPKも含め</strong>、開発者に身元確認を求めています。これは2026年9月30日にブラジル、インドネシア、シンガポール、タイで開始され、2027年以降さらに多くの国へと拡大します。対象となるスマホでは、検証されていない開発者のアプリは通常の方法ではインストールできなくなります。検証なしでインストールする経路も残されていますが、手順が増え、待ち時間も発生するため、仕組みを理解している人向けのものとなります。APKを広く共有する場合は、Googleの<a href="https://developer.android.com/developer-verification" target="_blank" rel="noopener">Androidデベロッパー検証</a>のページをお読みください。</p>
+<h2 id="iphone-appleが許可していること"><a class="heading-anchor" href="#iphone-appleが許可していること">iPhone：Appleが許可していること</a></h2>
+<p>Appleのルールを率直に説明します：</p>
 <ul>
-<li><strong>Every app outside the App Store must be signed by an Apple developer identity.</strong> You need a Mac with Xcode to build and sign it.</li>
-<li><strong>With a free Apple ID</strong>, the signature lasts <strong>7 days</strong>, on up to <strong>3 devices</strong> (and only a few such apps per device). After 7 days the app stops opening until you sign it again from the Mac. <strong>Developer Mode</strong> must be turned on in the phone's settings (iOS 16 and later).</li>
-<li><strong>With the paid Apple Developer Program</strong> (a yearly fee), the signature lasts a year, covers more devices, and you can invite testers through <strong>TestFlight</strong>.</li>
-<li><strong>Everything else goes through App Store review.</strong></li>
-<li><strong>In the EU</strong>, alternative app marketplaces are another route, with their own rules.</li>
+<li><strong>App Store外のすべてのアプリは、Appleの開発者IDによって署名されている必要があります。</strong> ビルドと署名には、XcodeがインストールされたMacが必要です。</li>
+<li><strong>無料のApple IDの場合</strong>、署名の有効期限は<strong>7日間</strong>で、最大<strong>3台のデバイス</strong>までです（1デバイスあたりの該当アプリ数にも制限があります）。7日後には、Macから再度署名を行うまでアプリが起動しなくなります。スマホの設定で<strong>開発者モード</strong>を有効にする必要があります（iOS 16以降）。</li>
+<li><strong>有料のApple Developer Program（年会費が必要）の場合</strong>、署名は1年間有効となり、より多くのデバイスをカバーでき、<strong>TestFlight</strong>を通じてテスターを招待できます。</li>
+<li><strong>その他すべてのアプリはApp Storeの審査を通す必要があります。</strong></li>
+<li><strong>EU圏内では</strong>、独自のルールを持つ代替アプリマーケットプレイスが別の選択肢となります。</li>
 </ul>
-<p>You sign in to your Apple ID inside Xcode yourself, never in a chat. For most iPhone apps, the honest advice is the PWA: it installs from Safari, needs no signing, and never expires.</p>
-<p><strong>Checked 2026-10-15; these rules change.</strong> Check Apple's and Google's own pages before you plan around them.</p>
-<h2 id="choosing"><a class="heading-anchor" href="#choosing">Choosing</a></h2>
+<p>XcodeへのApple IDのサインインは、チャット上ではなく、ご自身で直接行います。ほとんどのiPhoneアプリにおいて最も誠実なアドバイスは、PWAを選ぶことです。PWAはSafariからインストールでき、署名も不要で、有効期限も切れません。</p>
+<p><strong>確認日：2026-10-15。これらのルールは変更される可能性があります。</strong> 計画を立てる前に、AppleおよびGoogleの公式ページを必ず確認してください。</p>
+<h2 id="選択の指針"><a class="heading-anchor" href="#選択の指針">選択の指針</a></h2>
 <table>
 <thead>
 <tr>
-<th>You want</th>
-<th>Use</th>
+<th>実現したいこと</th>
+<th>使うべきもの</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>An app on your own phones, and friends' phones</td>
-<td>A PWA</td>
+<td>自分や友人のスマホでアプリを使いたい</td>
+<td>PWA</td>
 </tr>
 <tr>
-<td>An Android app with native features, shared by link</td>
-<td>Capacitor, an APK, a GitHub release</td>
+<td>ネイティブ機能を持つAndroidアプリをリンクで共有したい</td>
+<td>Capacitor、APK、GitHubリリース</td>
 </tr>
 <tr>
-<td>A native iPhone app for yourself</td>
-<td>Capacitor and Xcode, re-signed weekly (free)</td>
+<td>自分用のネイティブiPhoneアプリを作りたい</td>
+<td>CapacitorとXcode、毎週の再署名（無料）</td>
 </tr>
 <tr>
-<td>A native iPhone app for others</td>
-<td>The paid program and TestFlight, or the App Store</td>
+<td>他者向けのネイティブiPhoneアプリを作りたい</td>
+<td>有料プログラムとTestFlight、またはApp Store</td>
 </tr>
 </tbody>
 </table>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<h2 id="今週の演習"><a class="heading-anchor" href="#今週の演習">今週の演習</a></h2>
 <ol>
-<li>List what your app needs on a phone. For each item, find out whether a PWA can do it.</li>
-<li>Read Apple's membership comparison and Google's verification page. Note one rule from each that surprised you.</li>
-<li>Decide: PWA or native, for your app? Write one sentence why.</li>
+<li>あなたのアプリがスマートフォン上で必要としている機能をリストアップします。各項目について、PWAで実現可能かどうかを調べます。</li>
+<li>Appleのメンバーシップ比較ページとGoogleの検証ページを読みます。それぞれの中で、驚いたルールを1つずつ書き留めます。</li>
+<li>自分のアプリにはPWAとネイティブのどちらを選ぶか決めます。その理由を1文で書きなさい。</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="重要なポイント"><a class="heading-anchor" href="#重要なポイント">重要なポイント</a></h2>
 <ul>
-<li>Use the PWA when it is enough; go native only for something a PWA cannot do</li>
-<li>Capacitor is the stack's one native way: a native shell around the same app</li>
-<li>Android: an APK, "install unknown apps" once, and GitHub releases for a link (public means anyone can download)</li>
-<li>Google's developer verification covers sideloaded APKs, starting 30 September 2026 in four countries; a longer unverified path remains</li>
-<li>iPhone: signed by an Apple developer identity; free Apple ID means 7 days and up to 3 devices; the paid program gives a year and TestFlight</li>
+<li>PWAで十分な場合はPWAを使い、PWAではできない機能が必要な場合のみネイティブ化する</li>
+<li>Capacitorはこのスタックにおける唯一のネイティブ化の方法であり、同じアプリをネイティブシェルで包み込む</li>
+<li>Android：APK、初回のみ「不明なアプリのインストール」を許可、リンク配布にはGitHubリリースを使用（パブリックなら誰でもダウンロード可能）</li>
+<li>Googleのデベロッパー検証は、2026年9月30日の4か国での開始を皮切りに、サイドロードされたAPKにも適用される（未検証のままでのインストール手順も残されている）</li>
+<li>iPhone：Appleの開発者IDによる署名が必要。無料のApple IDでは7日間・最大3台まで、有料プログラムでは1年間およびTestFlightが利用可能</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

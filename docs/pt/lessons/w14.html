@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>An App with No Server at All - KakkoiSchool</title>
+  <title>Um Aplicativo Sem Servidor Algum - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,77 +48,77 @@
           <a href="w15.html">Próxima</a>
         </div>
       </nav>
-      <h1 id="w14-an-app-with-no-server-at-all"><a class="heading-anchor" href="#w14-an-app-with-no-server-at-all">W14: An App with No Server at All</a></h1>
-<p class="lesson-intro">A restaurant needs a kitchen, staff, and someone to open the doors every morning. A cookbook needs none of that: you buy it once and cook at home, even when the shops are shut. Many apps are cookbooks. An app with <strong>no server</strong> runs entirely in the visitor's browser, and there is nothing for you to keep running.</p>
-<h2 id="the-one-question"><a class="heading-anchor" href="#the-one-question">The One Question</a></h2>
-<p>Before building, ask one question:</p>
+      <h1 id="w14-um-aplicativo-sem-servidor-algum"><a class="heading-anchor" href="#w14-um-aplicativo-sem-servidor-algum">W14: Um Aplicativo Sem Servidor Algum</a></h1>
+<p class="lesson-intro">Um restaurante precisa de uma cozinha, funcionários e alguém para abrir as portas todas as manhãs. Um livro de receitas não precisa de nada disso: você o compra uma vez e cozinha em casa, mesmo quando as lojas estão fechadas. Muitos aplicativos são livros de receitas. Um aplicativo <strong>sem servidor</strong> roda inteiramente no navegador do visitante, e não há nada para você manter rodando.</p>
+<h2 id="a-nica-pergunta"><a class="heading-anchor" href="#a-nica-pergunta">A Única Pergunta</a></h2>
+<p>Antes de construir, faça uma pergunta:</p>
 <blockquote>
-<p><strong>Does more than one person need the same data when they are not online together, or does the app need a secret (a paid API key, a password check, payments)?</strong></p>
+<p><strong>Mais de uma pessoa precisa dos mesmos dados quando elas não estão online juntas, ou o app precisa de um segredo (uma chave de API paga, verificação de senha, pagamentos)?</strong></p>
 </blockquote>
 <ul>
-<li><strong>No:</strong> the app can run with no server.</li>
-<li><strong>Yes:</strong> it needs the server stack you have learned so far (FastAPI, SQLite, and a place to run it, see <a href="w16.html">W16</a>).</li>
+<li><strong>Não:</strong> o app pode rodar sem servidor.</li>
+<li><strong>Sim:</strong> ele precisa da stack de servidor que você aprendeu até agora (FastAPI, SQLite e um lugar para executá-lo, veja <a href="w16.html">W16</a>).</li>
 </ul>
-<p>Some examples:</p>
+<p>Alguns exemplos:</p>
 <table>
 <thead>
 <tr>
 <th>App</th>
-<th>Answer</th>
-<th>Why</th>
+<th>Resposta</th>
+<th>Por quê</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>A personal habit tracker</td>
-<td>No server</td>
-<td>Only you, on your phone</td>
+<td>Um rastreador de hábitos pessoal</td>
+<td>Sem servidor</td>
+<td>Apenas você, no seu celular</td>
 </tr>
 <tr>
-<td>A game for two friends playing together</td>
-<td>No server</td>
-<td>They are online at the same time (see below)</td>
+<td>Um jogo para dois amigos jogando juntos</td>
+<td>Sem servidor</td>
+<td>Eles estão online ao mesmo tempo (veja abaixo)</td>
 </tr>
 <tr>
-<td>A shop inventory for three staff</td>
-<td>Server</td>
-<td>Different people, different times, same data</td>
+<td>Um inventário de loja para três funcionários</td>
+<td>Servidor</td>
+<td>Pessoas diferentes, horários diferentes, mesmos dados</td>
 </tr>
 <tr>
-<td>A chat with an AI using your paid key</td>
-<td>Server</td>
-<td>The key is a secret</td>
+<td>Um chat com uma IA usando sua chave paga</td>
+<td>Servidor</td>
+<td>A chave é um segredo</td>
 </tr>
 </tbody>
 </table>
-<p>The question decides, not taste.</p>
-<h2 id="what-you-gain"><a class="heading-anchor" href="#what-you-gain">What You Gain</a></h2>
+<p>A pergunta decide, não o gosto pessoal.</p>
+<h2 id="o-que-voc-ganha"><a class="heading-anchor" href="#o-que-voc-ganha">O Que Você Ganha</a></h2>
 <ul>
-<li><strong>Free hosting</strong> on GitHub Pages, which serves files, and files are all you have. <a href="a18.html">A18</a>'s "Switch on the hosting" shows the clicks.</li>
-<li><strong>Works offline</strong>, completely, once installed as a PWA (<a href="w13.html">W13</a>).</li>
-<li><strong>Nothing to keep on.</strong> No server to crash, update or pay for.</li>
+<li><strong>Hospedagem gratuita</strong> no GitHub Pages, que serve arquivos, e arquivos são tudo o que você tem. O item "Ative a hospedagem" de <a href="a18.html">A18</a> mostra os cliques.</li>
+<li><strong>Funciona offline</strong>, completamente, uma vez instalado como um PWA (<a href="w13.html">W13</a>).</li>
+<li><strong>Nada para manter ligado.</strong> Nenhum servidor para travar, atualizar ou pagar.</li>
 </ul>
-<h2 id="what-you-lose"><a class="heading-anchor" href="#what-you-lose">What You Lose</a></h2>
-<p>Be honest about it before you choose:</p>
+<h2 id="o-que-voc-perde"><a class="heading-anchor" href="#o-que-voc-perde">O Que Você Perde</a></h2>
+<p>Seja honesto sobre isso antes de escolher:</p>
 <ul>
-<li><strong>Data lives on one device.</strong> Notes saved on your phone are not on your laptop. A backup is an export file the person downloads.</li>
-<li><strong>No secrets.</strong> Anyone can read a web page's code (right click, View Source). A key put in the page is a key given away.</li>
-<li><strong>No sharing with people who are offline.</strong> If Ana adds an item at 9:00 and Ben opens the app at 10:00, Ben's copy cannot know.</li>
+<li><strong>Os dados ficam em um único dispositivo.</strong> Notas salvas no seu celular não estão no seu notebook. Um backup é um arquivo de exportação que a pessoa baixa.</li>
+<li><strong>Sem segredos.</strong> Qualquer um pode ler o código de uma página da web (clique com o botão direito, Ver Código-Fonte). Uma chave colocada na página é uma chave entregue.</li>
+<li><strong>Sem compartilhamento com pessoas que estão offline.</strong> Se a Ana adiciona um item às 9:00 e o Ben abre o app às 10:00, a cópia do Ben não tem como saber.</li>
 </ul>
-<h2 id="where-the-data-lives-indexeddb"><a class="heading-anchor" href="#where-the-data-lives-indexeddb">Where the Data Lives: IndexedDB</a></h2>
-<p>Without a server, data goes into the browser's own small database, <strong>IndexedDB</strong>, which keeps it on the device between visits. <a href="t14.html">T14: Persistence</a> shows its simpler cousin, <code>localStorage</code>.</p>
-<h2 id="sharing-live-with-no-server-of-yours"><a class="heading-anchor" href="#sharing-live-with-no-server-of-yours">Sharing Live, with No Server of Yours</a></h2>
-<p>People <em>can</em> share live without your server, as long as they are online at the same time. The kit includes <strong>p2p-core</strong>, the library the AI course's game uses (<a href="a12.html">A12: Other People</a>). Browsers connect straight to each other: two tabs, the same Wi-Fi, anyone online through public relays, or a pairing code with no internet. It starts like this:</p>
+<h2 id="onde-os-dados-ficam-indexeddb"><a class="heading-anchor" href="#onde-os-dados-ficam-indexeddb">Onde os Dados Ficam: IndexedDB</a></h2>
+<p>Sem um servidor, os dados vão para o pequeno banco de dados do próprio navegador, o <strong>IndexedDB</strong>, que os mantém no dispositivo entre as visitas. <a href="t14.html">T14: Persistência</a> mostra seu primo mais simples, o <code>localStorage</code>.</p>
+<h2 id="compartilhando-ao-vivo-sem-servidor-seu"><a class="heading-anchor" href="#compartilhando-ao-vivo-sem-servidor-seu">Compartilhando ao Vivo, Sem Servidor Seu</a></h2>
+<p>As pessoas <em>podem</em> compartilhar ao vivo sem um servidor seu, desde que estejam online ao mesmo tempo. O kit inclui o <strong>p2p-core</strong>, a biblioteca que o jogo do curso de IA usa (<a href="a12.html">A12: Outras Pessoas</a>). Os navegadores se conectam diretamente uns aos outros: duas abas, o mesmo Wi-Fi, qualquer um online através de retransmissores públicos, ou um código de pareamento sem internet. Começa assim:</p>
 <pre><code>import { joinRoom } from './vendor/p2p-core/p2p-core.js';
 const room = joinRoom({ app: 'my-game', profile: { name } });
 room.onMessage('move', (data, from) =&gt; { /* check data, then use it */ });
 </code></pre>
-<p>A12 explains the catch: browsers still need a public noticeboard to find each other, and some networks block direct connections. It fits games and classroom activities, not an inventory that must survive while everyone is away.</p>
-<h2 id="the-no-server-stack"><a class="heading-anchor" href="#the-no-server-stack">The No-Server Stack</a></h2>
-<p>One way again, as plain as possible:</p>
+<p>O A12 explica o detalhe: os navegadores ainda precisam de um mural público para se encontrarem, e algumas redes bloqueiam conexões diretas. Isso se encaixa em jogos e atividades de sala de aula, não em um inventário que precisa sobreviver enquanto todos estão ausentes.</p>
+<h2 id="a-stack-sem-servidor"><a class="heading-anchor" href="#a-stack-sem-servidor">A Stack Sem Servidor</a></h2>
+<p>Uma via de mão única novamente, o mais simples possível:</p>
 <ul>
-<li><strong>Plain JavaScript modules</strong>, no build step. The browser runs your files as they are.</li>
-<li><strong>Types through JSDoc comments</strong>, checked by TypeScript's checker. The types rule from <a href="w09.html">W09</a> holds even without Python:</li>
+<li><strong>Módulos JavaScript puro</strong>, sem etapa de build. O navegador executa seus arquivos como eles são.</li>
+<li><strong>Tipos através de comentários JSDoc</strong>, verificados pelo verificador do TypeScript. A regra de tipos de <a href="w09.html">W09</a> se mantém mesmo sem Python:</li>
 </ul>
 <pre><code>// @ts-check
 
@@ -130,38 +130,38 @@ export function cleanTitle(title) {
   return title.split(/\s+/).filter(Boolean).join(&quot; &quot;);
 }
 </code></pre>
-<p>With <code>// @ts-check</code> at the top, the checker warns when you pass a number by mistake, like pyright does.</p>
+<p>Com <code>// @ts-check</code> no topo, o verificador avisa quando você passa um número por engano, assim como o pyright faz.</p>
 <ul>
-<li><strong>Basecoat and Tailwind</strong> for looks (<a href="w06.html">W06</a>).</li>
-<li><strong>Logic as pure functions with tests</strong>, run with <code>node --test</code>.</li>
-<li><strong>A service worker</strong> for offline, as in <a href="w13.html">W13</a>.</li>
+<li><strong>Basecoat e Tailwind</strong> para o visual (<a href="w06.html">W06</a>).</li>
+<li><strong>Lógica como funções puras com testes</strong>, executadas com <code>node --test</code>.</li>
+<li><strong>Um service worker</strong> para funcionamento offline, como em <a href="w13.html">W13</a>.</li>
 </ul>
-<h2 id="building-one-today"><a class="heading-anchor" href="#building-one-today">Building One Today</a></h2>
-<p>There is a second starter for this, the same notes app with no server. From the pi-local-harness folder, as in <a href="w04.html">W04</a>:</p>
+<h2 id="construindo-um-hoje"><a class="heading-anchor" href="#construindo-um-hoje">Construindo Um Hoje</a></h2>
+<p>Há um segundo projeto inicial para isso, o mesmo aplicativo de notas sem servidor. A partir da pasta <code>pi-local-harness</code>, como em <a href="w04.html">W04</a>:</p>
 <pre><code>python3 kit/new_project.py --static ~/Projects/habits
 </code></pre>
-<p>Its README lists the commands: one checks the types, one runs the tests, one builds the CSS, and this one serves the folder as plain files:</p>
+<p>O README dele lista os comandos: um verifica os tipos, um executa os testes, um compila o CSS, e este serve a pasta como arquivos simples:</p>
 <pre><code>python3 -m http.server 8000
 </code></pre>
-<p>Open <a href="http://127.0.0.1:8000" target="_blank" rel="noopener">http://127.0.0.1:8000</a>. Then, as in W04: <strong>Add Existing Folder…</strong>, <strong>Create Roadmap</strong>, and a first git commit (<a href="w11.html">W11</a>). The rules live in <code>js/logic/</code>, the IndexedDB code in <code>js/store.mjs</code>, the page in <code>index.html</code> and <code>js/app.mjs</code>. Ask Pi to turn it into your app:</p>
-<p><em>"Turn these notes into a habit tracker: a habit has a name and the days I did it. Keep the rules in js/logic/ with tests, and keep the export button for backups."</em></p>
-<p>When it works, put it on GitHub (<a href="w12.html">W12</a>) as a <strong>public</strong> repository and switch on Pages.</p>
-<p>Pi Workbench will do this step for you soon: it will ask the one question when a project starts, and offer this starter when the answer is "no".</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>Abra <a href="http://127.0.0.1:8000" target="_blank" rel="noopener">http://127.0.0.1:8000</a>. Depois, como em W04: <strong>Add Existing Folder…</strong> (Adicionar Pasta Existente), <strong>Create Roadmap</strong> (Criar Roteiro), e um primeiro commit do git (<a href="w11.html">W11</a>). As regras ficam em <code>js/logic/</code>, o código do IndexedDB em <code>js/store.mjs</code>, a página em <code>index.html</code> e <code>js/app.mjs</code>. Peça ao Pi para transformá-lo no seu app:</p>
+<p><em>"Transforme estas notas em um rastreador de hábitos: um hábito tem um nome e os dias em que eu o fiz. Mantenha as regras em js/logic/ com testes, e mantenha o botão de exportação para backups."</em></p>
+<p>Quando estiver funcionando, coloque-o no GitHub (<a href="w12.html">W12</a>) como um repositório <strong>público</strong> e ative o Pages.</p>
+<p>O Pi Workbench fará esta etapa para você em breve: ele fará a única pergunta quando um projeto começar e oferecerá este projeto inicial quando a resposta for "não".</p>
+<h2 id="o-exerc-cio-desta-semana"><a class="heading-anchor" href="#o-exerc-cio-desta-semana">O Exercício desta Semana</a></h2>
 <ol>
-<li>List five apps you would like to build. Answer the one question for each.</li>
-<li>Read <a href="a12.html">A12</a>'s "There is no server, and that is a half-truth".</li>
-<li>Build the habit tracker with the request above, and test it offline.</li>
-<li>Publish it on GitHub Pages and open it on your phone.</li>
+<li>Liste cinco aplicativos que você gostaria de construir. Responda à única pergunta para cada um.</li>
+<li>Leia "Não há servidor, e isso é uma meia-verdade" em <a href="a12.html">A12</a>.</li>
+<li>Construa o rastreador de hábitos com a solicitação acima e teste-o offline.</li>
+<li>Publique-o no GitHub Pages e abra-o no seu celular.</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="principais-aprendizados"><a class="heading-anchor" href="#principais-aprendizados">Principais Aprendizados</a></h2>
 <ul>
-<li>One question decides: shared data between people who are not online together, or a secret? Then a server. Otherwise, none</li>
-<li>No server means free GitHub Pages hosting, full offline, nothing to keep running</li>
-<li>It also means data on one device (backups are exports), no secrets in the page, no sharing with people who are offline</li>
-<li>p2p-core lets people share live with no server of yours, when they are online together</li>
-<li>The no-server stack: plain JavaScript modules with JSDoc types checked by TypeScript, Basecoat, pure tested logic, a service worker</li>
+<li>Uma pergunta decide: dados compartilhados entre pessoas que não estão online juntas, ou um segredo? Então um servidor. Caso contrário, nenhum</li>
+<li>Sem servidor significa hospedagem gratuita no GitHub Pages, funcionamento totalmente offline, nada para manter rodando</li>
+<li>Também significa dados em um único dispositivo (backups são exportações), sem segredos na página, sem compartilhamento com pessoas que estão offline</li>
+<li>O p2p-core permite que as pessoas compartilhem ao vivo sem um servidor seu, quando estão online juntas</li>
+<li>A stack sem servidor: módulos JavaScript puro com tipos JSDoc verificados pelo TypeScript, Basecoat, lógica pura testada, um service worker</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

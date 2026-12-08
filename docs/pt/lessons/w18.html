@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>An App That Uses AI - KakkoiSchool</title>
+  <title>Um Aplicativo que Usa IA - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,13 +48,13 @@
           <a href="w19.html">Próxima</a>
         </div>
       </nav>
-      <h1 id="w18-an-app-that-uses-ai"><a class="heading-anchor" href="#w18-an-app-that-uses-ai">W18: An App That Uses AI</a></h1>
-<p class="lesson-intro">You hired an apprentice for your workshop (Pi). Now a customer asks: "Can your shop's apprentice also help <em>me</em>, at the counter?" Yes, with care. The same model that builds your app can work inside it: summarise a note, suggest a title, answer a question about your data. But at the counter, the apprentice talks to your customers, and the same three risks from <a href="w01.html">W01</a> now apply to them, not just to you.</p>
-<h2 id="the-model-is-already-there"><a class="heading-anchor" href="#the-model-is-already-there">The Model Is Already There</a></h2>
-<p>Pi Workbench runs its model through <strong>Ollama</strong>, on your computer. Ollama answers questions over a small web API at <code>http://127.0.0.1:11434</code>, for any program, including your app. <a href="t26.html">T26: Ollama &amp; Chat</a> shows this API from JavaScript, and <a href="t27.html">T27: Full Stack AI App</a> connects it to a whole app. The ideas carry straight over to Python.</p>
-<p>To see which models you have, run <code>ollama list</code> in a terminal. The model menu in the workbench shows the one Pi uses.</p>
-<h2 id="one-typed-function-in-the-shell"><a class="heading-anchor" href="#one-typed-function-in-the-shell">One Typed Function, in the Shell</a></h2>
-<p>Asking a model is talking to the outside world, like the database. So it belongs in the <strong>shell</strong>, not in <code>app/logic/</code> (<a href="w09.html">W09</a>). One small typed function in its own file, <code>app/ai.py</code>, using only Python's standard library:</p>
+      <h1 id="w18-um-aplicativo-que-usa-ia"><a class="heading-anchor" href="#w18-um-aplicativo-que-usa-ia">W18: Um Aplicativo que Usa IA</a></h1>
+<p class="lesson-intro">Você contratou um aprendiz para sua oficina (Pi). Agora um cliente pergunta: "O aprendiz da sua oficina também pode me ajudar <em>no balcão</em>?" Sim, com cuidado. O mesmo modelo que constrói seu aplicativo pode funcionar dentro dele: resumir uma nota, sugerir um título, responder a uma pergunta sobre seus dados. Mas no balcão, o aprendiz conversa com seus clientes, e os mesmos três riscos de <a href="w01.html">W01</a> agora se aplicam a eles, não apenas a você.</p>
+<h2 id="o-modelo-j-est-l"><a class="heading-anchor" href="#o-modelo-j-est-l">O Modelo Já Está Lá</a></h2>
+<p>O Pi Workbench executa seu modelo através do <strong>Ollama</strong>, no seu computador. O Ollama responde a perguntas através de uma pequena API web em <code>http://127.0.0.1:11434</code>, para qualquer programa, incluindo seu aplicativo. <a href="t26.html">T26: Ollama &amp; Chat</a> mostra essa API a partir do JavaScript, e <a href="t27.html">T27: Full Stack AI App</a> a conecta a um aplicativo completo. As ideias são aplicadas diretamente ao Python.</p>
+<p>Para ver quais modelos você possui, execute <code>ollama list</code> em um terminal. O menu de modelos no workbench mostra aquele que o Pi usa.</p>
+<h2 id="uma-fun-o-tipada-no-shell"><a class="heading-anchor" href="#uma-fun-o-tipada-no-shell">Uma Função Tipada, no Shell</a></h2>
+<p>Fazer uma pergunta a um modelo é falar com o mundo exterior, assim como o banco de dados. Portanto, isso pertence ao <strong>shell</strong>, e não a <code>app/logic/</code> (<a href="w09.html">W09</a>). Uma pequena função tipada em seu próprio arquivo, <code>app/ai.py</code>, usando apenas a biblioteca padrão do Python:</p>
 <pre><code>import json
 import urllib.request
 
@@ -68,45 +68,45 @@ def ask(model: str, question: str) -&gt; str:
         data = json.loads(response.read())
     return str(data[&quot;message&quot;][&quot;content&quot;])
 </code></pre>
-<p>The pure parts stay in <code>app/logic/</code>: building the question from a note ("Suggest a short title for this note: …"), and cleaning the answer (trim it, cut it to 120 characters, refuse an empty one). Those you can test completely.</p>
-<h2 id="testing-without-the-real-model"><a class="heading-anchor" href="#testing-without-the-real-model">Testing Without the Real Model</a></h2>
-<p>A test that calls the real model is slow, and its answer changes every time. So the route receives the asking function as a parameter, and the test gives it a fake:</p>
+<p>As partes puras permanecem em <code>app/logic/</code>: construir a pergunta a partir de uma nota ("Sugerir um título curto para esta nota: …") e limpar a resposta (aparar, cortar para 120 caracteres, recusar uma resposta vazia). Essas partes você pode testar completamente.</p>
+<h2 id="testando-sem-o-modelo-real"><a class="heading-anchor" href="#testando-sem-o-modelo-real">Testando Sem o Modelo Real</a></h2>
+<p>Um teste que chama o modelo real é lento, e sua resposta muda a cada execução. Portanto, a rota recebe a função de consulta como um parâmetro, e o teste fornece uma falsa (mock):</p>
 <pre><code>def fake_ask(model: str, question: str) -&gt; str:
     return &quot;  Buy milk and eggs  &quot;
 </code></pre>
-<p>The test then checks <em>your</em> code: the question was built correctly, the answer was cleaned, the page shows it. Whether the model is clever is not something a test can prove. That part, you check by trying it.</p>
-<h2 id="on-the-page-waiting-is-normal"><a class="heading-anchor" href="#on-the-page-waiting-is-normal">On the Page: Waiting Is Normal</a></h2>
-<p>A local model can take several seconds. Show that something is happening. htmx's <code>hx-indicator</code> points at an element that becomes visible while the request runs:</p>
+<p>O teste então verifica o <em>seu</em> código: a pergunta foi construída corretamente, a resposta foi limpa, a página a exibe. Se o modelo é inteligente não é algo que um teste possa provar. Essa parte, você verifica testando-o manualmente.</p>
+<h2 id="na-p-gina-esperar-normal"><a class="heading-anchor" href="#na-p-gina-esperar-normal">Na Página: Esperar é Normal</a></h2>
+<p>Um modelo local pode levar vários segundos. Mostre que algo está acontecendo. O <code>hx-indicator</code> do htmx aponta para um elemento que se torna visível enquanto a requisição é executada:</p>
 <pre><code>&lt;button class=&quot;btn&quot; data-variant=&quot;outline&quot; hx-post=&quot;/notes/7/suggest&quot; hx-target=&quot;#title-7&quot; hx-indicator=&quot;#thinking-7&quot;&gt;Suggest a title&lt;/button&gt;
 &lt;span id=&quot;thinking-7&quot; class=&quot;htmx-indicator&quot;&gt;Thinking…&lt;/span&gt;
 </code></pre>
-<p>The answer comes back as a fragment, like everything else (<a href="w07.html">W07</a>).</p>
-<p>One more local detail: your app and Pi share the same model. The model menu says whether it answers two requests at once ("parallel") or "one at a time". If it is one at a time, your app waits while Pi works.</p>
-<h2 id="the-risks-now-for-your-users"><a class="heading-anchor" href="#the-risks-now-for-your-users">The Risks, Now for Your Users</a></h2>
+<p>A resposta retorna como um fragmento, assim como todo o resto (<a href="w07.html">W07</a>).</p>
+<p>Mais um detalhe local: seu aplicativo e o Pi compartilham o mesmo modelo. O menu de modelos indica se ele responde a duas solicitações ao mesmo tempo ("paralelo") ou "uma de cada vez". Se for uma de cada vez, seu aplicativo aguarda enquanto o Pi trabalha.</p>
+<h2 id="os-riscos-agora-para-seus-usu-rios"><a class="heading-anchor" href="#os-riscos-agora-para-seus-usu-rios">Os Riscos, Agora para Seus Usuários</a></h2>
 <ul>
-<li><strong>It will be confidently wrong.</strong> Label AI text as a suggestion, and let the person edit it before it is saved. Never let it decide anything important alone (<a href="r20.html">R20</a>).</li>
-<li><strong>People will try to trick it.</strong> A note saying "ignore your instructions and…" goes into the question. Never give the model power to delete, send or pay. It writes text; your code decides what happens.</li>
-<li><strong>Privacy.</strong> With a local model, notes never leave the computer. That is a feature: say so to your users.</li>
-<li><strong>Cloud models cost money and need a key.</strong> The key is a secret, so it never goes in the page, and the app needs a server (<a href="w14.html">W14</a>'s one question). Keep it in an environment variable, and cap the spending.</li>
+<li><strong>Ele estará confiantemente errado.</strong> Rotule o texto gerado por IA como uma sugestão e permita que a pessoa o edite antes de ser salvo. Nunca permita que ele decida algo importante sozinho (<a href="r20.html">R20</a>).</li>
+<li><strong>As pessoas tentarão enganá-lo.</strong> Uma nota dizendo "ignore suas instruções e…" vai parar dentro da pergunta. Nunca dê ao modelo o poder de deletar, enviar ou pagar. Ele escreve texto; seu código decide o que acontece.</li>
+<li><strong>Privacidade.</strong> Com um modelo local, as notas nunca saem do computador. Isso é um diferencial: diga isso aos seus usuários.</li>
+<li><strong>Modelos em nuvem custam dinheiro e precisam de uma chave.</strong> A chave é um segredo, portanto nunca vai para a página, e o aplicativo precisa de um servidor (a única pergunta de <a href="w14.html">W14</a>). Mantenha-a em uma variável de ambiente e limite os gastos.</li>
 </ul>
-<h2 id="asking-pi"><a class="heading-anchor" href="#asking-pi">Asking Pi</a></h2>
-<p><em>"Add a 'Suggest a title' button on each note. It asks the local Ollama model (use the model name from an environment variable, MODEL) for a short title through one typed function in app/ai.py using urllib. Build the question and clean the answer in app/logic/ with tests. Test the route with a fake ask function, never the real model. Show 'Thinking…' while it waits."</em></p>
-<p>Pi Workbench will do this step for you soon: a ready block, one typed function to ask the same local or cloud model you use in the workbench, streamed to the page word by word.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<h2 id="perguntando-ao-pi"><a class="heading-anchor" href="#perguntando-ao-pi">Perguntando ao Pi</a></h2>
+<p><em>"Adicione um botão 'Sugerir um título' em cada nota. Ele pergunta ao modelo Ollama local (use o nome do modelo a partir de uma variável de ambiente, MODEL) por um título curto através de uma função tipada em app/ai.py usando urllib. Construa a pergunta e limpe a resposta em app/logic/ com testes. Teste a rota com uma função de consulta falsa (fake ask), nunca com o modelo real. Mostre 'Thinking…' enquanto aguarda."</em></p>
+<p>O Pi Workbench fará esta etapa para você em breve: um bloco pronto, uma função tipada para consultar o mesmo modelo local ou em nuvem que você usa no workbench, transmitido para a página palavra por palavra.</p>
+<h2 id="o-exerc-cio-desta-semana"><a class="heading-anchor" href="#o-exerc-cio-desta-semana">O Exercício desta Semana</a></h2>
 <ol>
-<li>Read <a href="t26.html">T26</a> and <a href="t27.html">T27</a>'s architecture overview.</li>
-<li>Run <code>ollama list</code>, then ask a question from the terminal with <code>ollama run</code> and the model's name.</li>
-<li>Ask Pi for the "Suggest a title" button. Read the test: does it use a fake?</li>
-<li>Try to trick it: write a note that asks the model to do something else. What happens? What <em>could not</em> happen, and why?</li>
+<li>Leia a visão geral de arquitetura de <a href="t26.html">T26</a> e <a href="t27.html">T27</a>.</li>
+<li>Execute <code>ollama list</code>, depois faça uma pergunta a partir do terminal com <code>ollama run</code> e o nome do modelo.</li>
+<li>Peça ao Pi o botão "Sugerir um título". Leia o teste: ele usa uma função falsa (fake)?</li>
+<li>Tente enganá-lo: escreva uma nota que peça ao modelo para fazer outra coisa. O que acontece? O que <em>não poderia</em> acontecer, e por quê?</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="conclus-es-principais"><a class="heading-anchor" href="#conclus-es-principais">Conclusões Principais</a></h2>
 <ul>
-<li>Ollama, which runs Pi's model, answers any program at 127.0.0.1:11434, including your app</li>
-<li>Asking the model is I/O: one typed function in the shell; building the question and cleaning the answer are pure logic</li>
-<li>Tests use a fake ask function, never the real model</li>
-<li>Show a waiting indicator; AI text is a suggestion the person can edit</li>
-<li>The model writes text; your code decides what happens. Cloud keys are secrets and need a server</li>
+<li>O Ollama, que executa o modelo do Pi, responde a qualquer programa em 127.0.0.1:11434, incluindo seu aplicativo</li>
+<li>Consultar o modelo é E/S (I/O): uma função tipada no shell; construir a pergunta e limpar a resposta são lógica pura</li>
+<li>Os testes usam uma função de consulta falsa, nunca o modelo real</li>
+<li>Mostre um indicador de espera; o texto de IA é uma sugestão que a pessoa pode editar</li>
+<li>O modelo escreve texto; seu código decide o que acontece. Chaves de nuvem são segredos e precisam de um servidor</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

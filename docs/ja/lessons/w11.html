@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Git, the Time Machine the Harness Drives - KakkoiSchool</title>
+  <title>Git、ハーネスが駆動するタイムマシン - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,67 +48,67 @@
           <a href="w12.html">次へ</a>
         </div>
       </nav>
-      <h1 id="w11-git-the-time-machine-the-harness-drives"><a class="heading-anchor" href="#w11-git-the-time-machine-the-harness-drives">W11: Git, the Time Machine the Harness Drives</a></h1>
-<p class="lesson-intro">A careful photographer keeps an album: after each good shot, a print goes in with a caption and a date. Years later they can find any moment, compare two, or start again from an old one. <strong>Git</strong> is that album for your project. In most projects, people paste the photos in themselves. In Pi Workbench, the harness does it for you, after each verified request. Your job is to set the album up once, and to know how to flip through it and go back.</p>
-<h2 id="git-in-two-minutes"><a class="heading-anchor" href="#git-in-two-minutes">Git in Two Minutes</a></h2>
-<p><a href="t19.html">T19: Git Basics</a> teaches git properly: the three areas, commits, branches, undo. Read it, it is ten minutes. The short version:</p>
+      <h1 id="w11-git-ハーネスが駆動するタイムマシン"><a class="heading-anchor" href="#w11-git-ハーネスが駆動するタイムマシン">W11: Git、ハーネスが駆動するタイムマシン</a></h1>
+<p class="lesson-intro">慎重な写真家はアルバムを持っています。良い写真を撮るたびに、キャプションと日付を添えてプリントをアルバムに入れます。何年経っても、いつでも任意の瞬間を探し出し、2枚を比較し、古い写真からやり直すことができます。<strong>Git</strong>とは、あなたのプロジェクトにとってのそのアルバムです。ほとんどのプロジェクトでは、人々は自分で写真を貼り付けます。Pi Workbenchでは、検証済みのリクエストのたびに、ハーネスが自動的にそれを行ってくれます。あなたの仕事は、アルバムを一度セットアップし、それをめくって過去に戻る方法を知ることです。</p>
+<h2 id="2分でわかるgit"><a class="heading-anchor" href="#2分でわかるgit">2分でわかるGit</a></h2>
+<p><a href="t19.html">T19: Gitの基礎</a>でGitについてしっかりと学びます（3つの領域、コミット、ブランチ、アンドゥ）。10分で読めますので、ぜひ読んでください。簡単な要約は以下の通りです：</p>
 <ul>
-<li>A <strong>repository</strong> is a folder whose history git records (in a hidden <code>.git</code> folder).</li>
-<li>A <strong>commit</strong> is one snapshot: which files changed, how, when, by whom, and a message.</li>
-<li>The <strong>history</strong> is the chain of commits, newest on top.</li>
+<li><strong>リポジトリ</strong>とは、Gitがその履歴を（隠しフォルダである <code>.git</code> の中に）記録するフォルダのことです。</li>
+<li><strong>コミット</strong>とは、1つのスナップショットです。どのファイルがどのように、いつ、誰によって変更されたか、そしてメッセージが含まれます。</li>
+<li><strong>履歴</strong>とはコミットの連鎖であり、一番上が最新のものです。</li>
 </ul>
-<h2 id="set-it-up-once"><a class="heading-anchor" href="#set-it-up-once">Set It Up Once</a></h2>
-<p>Tell git who you are, once per computer. Use the email you will use on GitHub (<a href="t42.html">T42</a> shows how to keep it private):</p>
+<h2 id="一度だけセットアップする"><a class="heading-anchor" href="#一度だけセットアップする">一度だけセットアップする</a></h2>
+<p>パソコンごとに1回、Gitにあなたの名前とメールアドレスを伝えます。GitHubで使用するメールアドレスを使用してください（<a href="t42.html">T42</a>でプライバシーを保つ方法が説明されています）：</p>
 <pre><code>git config --global user.name &quot;Your Name&quot;
 git config --global user.email &quot;you@example.com&quot;
 </code></pre>
-<p>A project made from the starter is already a repository (<a href="w04.html">W04</a>): <code>kit/new_project.py</code> ran these three commands for you. A folder you start yourself needs them once:</p>
+<p>スターターから作成されたプロジェクトはすでにリポジトリになっています（<a href="w04.html">W04</a>）：<code>kit/new_project.py</code> がこれら3つのコマンドをあなたのために実行しました。自分で一から始めたフォルダには、一度だけこれらが必要です：</p>
 <pre><code>git init -b main
 git add -A
 git commit -m &quot;The starter&quot;
 </code></pre>
-<p><code>-b main</code> names the main line of history <code>main</code>, the name GitHub uses. The first commit is the starting point every later snapshot builds on.</p>
-<p><strong>What stays out:</strong> the starter's <code>.gitignore</code> lists <code>data.sqlite3</code>, <code>.venv/</code> and <code>__pycache__/</code>. Your data, the installed packages and Python's caches are never recorded. Secrets never go in either (<a href="t43.html">T43</a>).</p>
-<h2 id="who-commits-what"><a class="heading-anchor" href="#who-commits-what">Who Commits What</a></h2>
+<p><code>-b main</code> は、履歴のメインラインにGitHubが使用する名前である <code>main</code> という名前を付けます。最初のコミットは、その後のすべてのスナップショットが構築される出発点となります。</p>
+<p><strong>含まれないもの：</strong> スターターの <code>.gitignore</code> には、<code>data.sqlite3</code>、<code>.venv/</code>、<code>__pycache__/</code> がリストされています。あなたのデータ、インストールされたパッケージ、Pythonのキャッシュは決して記録されません。秘密情報も決して含めません（<a href="t43.html">T43</a>）。</p>
+<h2 id="誰が何をコミットするか"><a class="heading-anchor" href="#誰が何をコミットするか">誰が何をコミットするか</a></h2>
 <table>
 <thead>
 <tr>
-<th>Who</th>
-<th>When</th>
-<th>What</th>
+<th>誰が</th>
+<th>いつ</th>
+<th>何を</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>The harness</td>
-<td>A request is verified</td>
-<td>Only the files that request changed, its task and <code>ROADMAP.md</code></td>
+<td>ハーネス</td>
+<td>リクエストが検証されたとき</td>
+<td>そのリクエストで変更されたファイルのみ、タスク、および <code>ROADMAP.md</code></td>
 </tr>
 <tr>
-<td>You</td>
-<td>When you choose</td>
-<td>Your own edits, from a terminal</td>
+<td>あなた</td>
+<td>あなたが選んだとき</td>
+<td>ターミナルからのあなた自身の編集</td>
 </tr>
 <tr>
 <td>Pi</td>
-<td>Never during a request</td>
-<td>Gate sends <code>git commit</code> back (rule G-013)</td>
+<td>リクエスト中は決してしない</td>
+<td>ゲートは <code>git commit</code> を送り返さない（ルール G-013）</td>
 </tr>
 </tbody>
 </table>
-<p>So when you edit a file yourself, in the Work view or your editor, the harness leaves your edit alone. Commit it yourself when you are happy:</p>
+<p>そのため、ワークビューやエディタで自分でファイルを編集した場合、ハーネスはその編集をそのままにしておきます。満足したら、自分でコミットしてください：</p>
 <pre><code>git add messages/ja.json
 git commit -m &quot;Better Japanese for the empty list&quot;
 </code></pre>
-<h2 id="flip-through-the-album"><a class="heading-anchor" href="#flip-through-the-album">Flip Through the Album</a></h2>
-<p>Four commands answer almost every question. Run them in a terminal in the project folder:</p>
-<pre><code>git log --oneline     # every snapshot, newest first, one line each
-git status            # what changed since the last snapshot
-git diff              # exactly which lines changed, not yet committed
-git show HEAD         # the newest snapshot: its message and every changed line
+<h2 id="アルバムをめくる"><a class="heading-anchor" href="#アルバムをめくる">アルバムをめくる</a></h2>
+<p>4つのコマンドで、ほとんどすべての疑問に答えることができます。プロジェクトフォルダ内のターミナルで実行してください：</p>
+<pre><code>git log --oneline     # すべてのスナップショット、新しい順、各1行
+git status            # 最後のスナップショット以降に何が変わったか
+git diff              # まだコミットされていない、どの行が正確に変更されたか
+git show HEAD         # 最新のスナップショット：そのメッセージと変更されたすべての行
 </code></pre>
-<p><code>HEAD</code> means "the newest commit". You can use any commit's short id from <code>git log</code> instead, like <code>git show 3f2a91c</code>.</p>
-<p>In a diff, lines starting with <code>-</code> were removed and lines starting with <code>+</code> were added. Reading Pi's diffs is the best way to learn: you see exactly what a request did, in a few lines.</p>
+<p><code>HEAD</code> は「最新のコミット」を意味します。<code>git log</code> から任意のコミットの短いID（<code>git show 3f2a91c</code> のように）を代わりに使用することもできます。</p>
+<p>diffでは、<code>-</code> で始まる行が削除され、<code>+</code> で始まる行が追加された行です。Piのdiffを読むことは学ぶための最良の方法です。リクエストが何をしたのかを数行で正確に見ることができます。</p>
 <div class="mermaid">
 gitGraph
     commit id: "The starter"
@@ -117,42 +117,42 @@ gitGraph
     commit id: "Revert dates"
 
 </div>
-<h2 id="go-back"><a class="heading-anchor" href="#go-back">Go Back</a></h2>
-<p>Every verified request is one commit, so undoing a request is one command:</p>
+<h2 id="過去に戻る"><a class="heading-anchor" href="#過去に戻る">過去に戻る</a></h2>
+<p>検証済みのリクエストはすべて1つのコミットであるため、リクエストを取り消す（アンドゥ）のは1つのコマンドで行えます：</p>
 <pre><code>git revert --no-edit HEAD
 </code></pre>
-<p>It adds a new commit that undoes the newest one. History is kept, so you can undo the undo. To undo an older request, give its id instead of <code>HEAD</code>. <a href="w03.html">W03</a> showed the same, and the <strong>Undo This Request</strong> button that is coming.</p>
-<p>To throw away your own changes that you have <strong>not</strong> committed yet, in one file:</p>
+<p>これにより、最新のコミットを打ち消す新しいコミットが追加されます。履歴は保持されるため、取り消しを取り消す（やり直す）ことも可能です。古いリクエストを取り消すには、<code>HEAD</code> の代わりにそのIDを指定します。<a href="w03.html">W03</a>で同様のことが示されており、今後<strong>このリクエストを取り消す（Undo This Request）</strong>ボタンも登場します。</p>
+<p>まだコミットしていないあなた自身の変更を、1つのファイルで破棄するには：</p>
 <pre><code>git restore app/templates/pages/index.html
 </code></pre>
-<p>Careful: that edit is gone for good. Git can only bring back what was committed.</p>
-<h2 id="try-ideas-on-a-branch"><a class="heading-anchor" href="#try-ideas-on-a-branch">Try Ideas on a Branch</a></h2>
-<p>A <strong>branch</strong> is a parallel line of history. Use one to try something you might throw away:</p>
-<pre><code>git switch -c try-dark-mode    # a new branch, and move onto it
+<p>注意：その編集は永遠に失われます。Gitはコミットされたものしか復元できません。</p>
+<h2 id="ブランチでアイデアを試す"><a class="heading-anchor" href="#ブランチでアイデアを試す">ブランチでアイデアを試す</a></h2>
+<p><strong>ブランチ</strong>とは、並行する履歴のラインです。捨ててしまうかもしれないことを試すために使用します：</p>
+<pre><code>git switch -c try-dark-mode    # 新しいブランチを作成し、そこに移動する
 </code></pre>
-<p>Now send Pi your requests as usual. The harness commits onto this branch. If you like the result, go back and bring it in:</p>
+<p>これで、通常通りPiにリクエストを送信します。ハーネスはこのブランチにコミットします。結果が気に入ったら、戻って統合します：</p>
 <pre><code>git switch main
 git merge try-dark-mode
 </code></pre>
-<p>If you do not like it, go back to <code>main</code> and delete the branch with <code>git branch -D try-dark-mode</code>. <code>main</code> never saw the experiment.</p>
-<p>Always check which branch you are on before asking Pi for work: <code>git status</code> says it on its first line.</p>
-<h2 id="why-this-matters-so-much"><a class="heading-anchor" href="#why-this-matters-so-much">Why This Matters So Much</a></h2>
-<p>An AI changes code fast. Fast changes without history are frightening: one bad request could break something that worked yesterday, and you would not know what changed. With a snapshot per verified request, nothing is ever really lost, and every change has a reason (its task) and a proof (its tests). That is what makes it safe to let Pi work quickly.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>気に入らない場合は、<code>main</code> に戻り、<code>git branch -D try-dark-mode</code> でブランチを削除します。<code>main</code> はその実験を見ることはありません。</p>
+<p>Piに作業を依頼する前に、常に自分がどのブランチにいるかを確認してください：<code>git status</code> の最初の行に表示されます。</p>
+<h2 id="これが非常に重要な理由"><a class="heading-anchor" href="#これが非常に重要な理由">これが非常に重要な理由</a></h2>
+<p>AIはコードを高速に変更します。履歴のない高速な変更は恐ろしいものです。1つの悪いリクエストで昨日まで動いていたものが壊れてしまい、何が変わったのか分からなくなる可能性があります。検証済みリクエストごとにスナップショットがあれば、何も本当に失われることはなく、すべての変更には理由（そのタスク）と証明（そのテスト）があります。それこそが、Piに高速に作業させても安全である理由なのです。</p>
+<h2 id="今週の演習"><a class="heading-anchor" href="#今週の演習">今週の演習</a></h2>
 <ol>
-<li>Read <a href="t19.html">T19</a>. Then run <code>git log --oneline</code> in your notes project and match each commit to a task file.</li>
-<li>Run <code>git show</code> on Pi's latest commit and read the diff. Explain one <code>+</code> line in plain words.</li>
-<li>Make a branch, ask Pi for a small change on it, then switch back to <code>main</code> and see that the change is not there.</li>
-<li>Edit a word in <code>messages/en.json</code> yourself and commit it with your own message.</li>
+<li><a href="t19.html">T19</a>を読んでください。次に、ノートプロジェクトで <code>git log --oneline</code> を実行し、各コミットをタスクファイルに照合してください。</li>
+<li>Piの最新のコミットで <code>git show</code> を実行し、diffを読んでください。<code>+</code> で始まる1行を分かりやすい言葉で説明してください。</li>
+<li>ブランチを作成し、その上でPiに小さな変更を依頼し、その後 <code>main</code> に切り替えて、その変更がそこには存在しないことを確認してください。</li>
+<li><code>messages/en.json</code> の単語を自分で編集し、独自のメッセージをつけてコミットしてください。</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="主なポイント"><a class="heading-anchor" href="#主なポイント">主なポイント</a></h2>
 <ul>
-<li>Set git up once: your name and email. A project from the starter already has its repository and first commit</li>
-<li>The harness commits each verified request; you commit your own edits; Pi never commits during a request</li>
-<li>git log, git status, git diff and git show answer almost every question about what changed</li>
-<li>git revert undoes a commit with a new commit; uncommitted work cannot be brought back</li>
-<li>Branches let you try an idea and throw it away without touching main</li>
+<li>Gitを一度セットアップする：あなたの名前とメールアドレス。スターターからのプロジェクトにはすでにリポジトリと最初のコミットが含まれています</li>
+<li>ハーネスは検証済みの各リクエストをコミットします。あなたは自分の編集をコミットします。Piはリクエスト中に決してコミットしません</li>
+<li>git log、git status、git diff、git showは、何が変わったかに関するほぼすべての質問に答えます</li>
+<li>git revertは新しいコミットでコミットを取り消します。コミットされていない作業は元に戻せません</li>
+<li>ブランチを使うと、mainに触れることなくアイデアを試して捨てることができます</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

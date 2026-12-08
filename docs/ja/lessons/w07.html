@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>HTML over the Wire: htmx - KakkoiSchool</title>
+  <title>ワイヤー上のHTML: htmx - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,59 +48,59 @@
           <a href="w08.html">次へ</a>
         </div>
       </nav>
-      <h1 id="w07-html-over-the-wire-htmx"><a class="heading-anchor" href="#w07-html-over-the-wire-htmx">W07: HTML over the Wire: htmx</a></h1>
-<p class="lesson-intro">In a restaurant, you do not get raw ingredients and a recipe at your table. The kitchen cooks, and the waiter puts a finished plate exactly where it belongs: the soup here, the bread there. <strong>htmx</strong> is that waiter. When you click a button, htmx asks the server, the server sends back a finished piece of HTML, and htmx puts it in the right spot on the page, without reloading. Your app gets fast and interactive, and you write almost no JavaScript.</p>
-<h2 id="the-idea-again"><a class="heading-anchor" href="#the-idea-again">The Idea, Again</a></h2>
-<p><a href="t46.html">T46: HTML over the Wire with htmx</a> explains htmx step by step, with a shopping list. Read it if you have not. Here we read the starter, which uses exactly the same ideas.</p>
-<p>Four questions, four attributes:</p>
+      <h1 id="w07-ワイヤー上のhtml-htmx"><a class="heading-anchor" href="#w07-ワイヤー上のhtml-htmx">W07: ワイヤー上のHTML: htmx</a></h1>
+<p class="lesson-intro">レストランでは、テーブルに未調理の食材やレシピがそのまま置かれることはありません。キッチンが調理し、ウェイターが完成した皿をスープはここ、パンはあそこへと、まさにふさわしい場所に置きます。<strong>htmx</strong>はそのウェイターです。ボタンをクリックすると、htmxがサーバーに要求を送り、サーバーが完成したHTMLの断片を返し、htmxがページのリロードなしでそれを正しい場所に配置します。アプリケーションは高速かつインタラクティブになり、JavaScriptをほとんど書かずに済みます。</p>
+<h2 id="もう一度-そのアイデアを"><a class="heading-anchor" href="#もう一度-そのアイデアを">もう一度、そのアイデアを</a></h2>
+<p><a href="t46.html">T46: htmxを用いたワイヤー上のHTML</a>では、買い物リストを使ってhtmxをステップバイステップで解説しています。まだ読んでいない場合は、読んでおいてください。ここでは、まったく同じアイデアを使用しているスターターを読んでいきます。</p>
+<p>4つの質問、4つの属性：</p>
 <table>
 <thead>
 <tr>
-<th>Question</th>
-<th>Attribute</th>
+<th>質問</th>
+<th>属性</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>What request, to which address?</td>
+<td>どのリクエストを、どの宛先へ？</td>
 <td><code>hx-get</code>, <code>hx-post</code>, <code>hx-delete</code></td>
 </tr>
 <tr>
-<td>Where does the answer go?</td>
+<td>答えはどこへ行くのか？</td>
 <td><code>hx-target</code></td>
 </tr>
 <tr>
-<td>How does it go in?</td>
+<td>どうやって中に入るのか？</td>
 <td><code>hx-swap</code></td>
 </tr>
 <tr>
-<td>Ask first?</td>
+<td>最初に確認する？</td>
 <td><code>hx-confirm</code></td>
 </tr>
 </tbody>
 </table>
-<p>The server always answers with <strong>HTML fragments</strong>, never JSON. That is the first rule.</p>
-<h2 id="read-the-starter-adding-a-note"><a class="heading-anchor" href="#read-the-starter-adding-a-note">Read the Starter: Adding a Note</a></h2>
-<p>The form, in <code>fragments/note_form.html</code>:</p>
+<p>サーバーは常にJSONではなく、<strong>HTMLフラグメント</strong>で応答します。それが第一のルールです。</p>
+<h2 id="スターターを読む-メモの追加"><a class="heading-anchor" href="#スターターを読む-メモの追加">スターターを読む：メモの追加</a></h2>
+<p>フォームは <code>fragments/note_form.html</code> にあります：</p>
 <pre><code>&lt;form id=&quot;note-form&quot; class=&quot;card&quot; hx-post=&quot;/notes&quot; hx-target=&quot;this&quot; hx-swap=&quot;outerHTML&quot;&gt;
 </code></pre>
-<p>On submit, htmx sends the form to <code>POST /notes</code>, and replaces <strong>the form itself</strong> (<code>this</code>, <code>outerHTML</code>) with the answer. Why replace the form? Because the answer contains a fresh, empty form, and also the new note:</p>
+<p>送信時に、htmxはフォームを <code>POST /notes</code> に送信し、回答によって<strong>フォーム自身</strong>（<code>this</code>, <code>outerHTML</code>）を置き換えます。なぜフォームを置き換えるのでしょうか？ 回答には、新しく空になったフォームと、新しいメモの両方が含まれているからです：</p>
 <pre><code>{% include &quot;fragments/note_form.html&quot; %}
 &lt;hx-partial hx-target=&quot;#notes&quot; hx-swap=&quot;afterbegin&quot;&gt;{% include &quot;fragments/note_item.html&quot; %}&lt;/hx-partial&gt;
 </code></pre>
-<p>That is <code>fragments/note_created.html</code>. The <code>&lt;hx-partial&gt;</code> tag is htmx 4's way to send a second piece to a second place: the new note goes to the top (<code>afterbegin</code>) of the list <code>#notes</code>. One answer, two places, no JavaScript.</p>
-<h2 id="read-the-starter-an-error"><a class="heading-anchor" href="#read-the-starter-an-error">Read the Starter: an Error</a></h2>
-<p>Submit an empty title. In <code>app/main.py</code>:</p>
+<p>これが <code>fragments/note_created.html</code> です。<code>&lt;hx-partial&gt;</code> タグは、2つ目の断片を2つ目の場所に送信するためのhtmx 4の機能です。新しいメモはリスト <code>#notes</code> の先頭（<code>afterbegin</code>）に送られます。1つの回答で2つの場所を更新し、JavaScriptは不要です。</p>
+<h2 id="スターターを読む-エラー"><a class="heading-anchor" href="#スターターを読む-エラー">スターターを読む：エラー</a></h2>
+<p>空のタイトルを送信してみます。<code>app/main.py</code> 内：</p>
 <pre><code>if problems:
     return render(request, &quot;fragments/note_form.html&quot;, status=422, title=clean, problems=problems)
 </code></pre>
-<p>The server sends the form back, with the error message inside, and the status <strong>422</strong> ("I understood, but this input is not acceptable"). In htmx 4, error answers are swapped into the target too. So the form is replaced by the same form, now showing "Write something first." The stack's rule: <strong>validation errors come back as the form fragment, with a 422.</strong></p>
-<h2 id="read-the-starter-deleting"><a class="heading-anchor" href="#read-the-starter-deleting">Read the Starter: Deleting</a></h2>
-<p>Each note's button, in <code>fragments/note_item.html</code>:</p>
+<p>サーバーは内部にエラーメッセージを含んだフォームを返し、ステータスは <strong>422</strong>（「意味は理解したが、この入力は受け入れられない」）となります。htmx 4では、エラーの応答もターゲットにスワップされます。したがって、フォームは同じフォームに置き換えられ、今度は「最初に何か書いてください。」と表示されます。スタックのルール：<strong>バリデーションエラーは、422とともにフォームのフラグメントとして返ってくる。</strong></p>
+<h2 id="スターターを読む-削除"><a class="heading-anchor" href="#スターターを読む-削除">スターターを読む：削除</a></h2>
+<p>各メモのボタンは <code>fragments/note_item.html</code> にあります：</p>
 <pre><code>&lt;button class=&quot;btn&quot; data-variant=&quot;ghost&quot; hx-delete=&quot;/notes/{{ note.id }}&quot; hx-target=&quot;#note-{{ note.id }}&quot;
         hx-swap=&quot;outerHTML&quot; hx-confirm=&quot;{{ t('notes.confirm_delete') }}&quot;&gt;
 </code></pre>
-<p>htmx asks "Delete this note?" first. If you agree, it sends <code>DELETE /notes/3</code>. The server deletes it and answers with an empty body. htmx replaces the note's <code>&lt;li&gt;</code> (its whole outer HTML) with nothing, and the note is gone.</p>
+<p>htmxは最初に「このメモを削除しますか？」と確認します。同意すると、<code>DELETE /notes/3</code> を送信します。サーバーはそれを削除し、空のボディで応答します。htmxはメモの <code>&lt;li&gt;</code>（その外側のHTML全体）を何もないものに置き換え、メモは消滅します。</p>
 <div class="mermaid">
 sequenceDiagram
     participant B as Browser + htmx
@@ -111,44 +111,44 @@ sequenceDiagram
     B->>B: replace #note-3 with nothing
 
 </div>
-<h2 id="htmx-4-not-htmx-2"><a class="heading-anchor" href="#htmx-4-not-htmx-2">htmx 4, Not htmx 2</a></h2>
-<p>htmx 4 came out in 2026. AI models were trained before that, so they tend to write htmx 2. Some things changed, and the harness carries the new rules so Pi does not rely on memory. The ones that matter most:</p>
+<h2 id="htmx-4であって-htmx-2ではない"><a class="heading-anchor" href="#htmx-4であって-htmx-2ではない">htmx 4であって、htmx 2ではない</a></h2>
+<p>htmx 4は2026年にリリースされました。AIモデルはそれ以前にトレーニングされているため、htmx 2を書く傾向があります。いくつかの変更点があるため、Piが記憶に頼らなくてよいように、ハーネスに新しいルールが組み込まれています。最も重要な点は以下の通りです：</p>
 <ol>
-<li><strong>No implicit inheritance.</strong> In htmx 2, an <code>hx-target</code> on a parent applied to everything inside. In htmx 4 it does not, unless you write <code>:inherited</code>, like <code>hx-target:inherited="#main"</code>. <code>hx-inherit</code> and <code>hx-disinherit</code> are gone.</li>
-<li><strong>Errors reach the target too</strong>, as you saw above. Use <code>hx-status</code> to send an error code to another target.</li>
-<li><strong>Some attributes were removed</strong>: <code>hx-vars</code>, <code>hx-params</code>, <code>hx-ext</code>, <code>hx-history</code>. <code>hx-request</code> is now <code>hx-config</code>.</li>
-<li><strong>Event names use colons</strong>: <code>htmx:after:swap</code>, not <code>afterSwap</code>.</li>
+<li><strong>暗黙の継承がない。</strong> htmx 2では、親にある <code>hx-target</code> は内部のすべてに適用されていました。htmx 4では、<code>hx-target:inherited="#main"</code> のように <code>:inherited</code> と書かない限り適用されません。<code>hx-inherit</code> や <code>hx-disinherit</code> は廃止されました。</li>
+<li><strong>エラーもターゲットに届く</strong>（上記を参照）。別のターゲットにエラーコードを送信するには <code>hx-status</code> を使用します。</li>
+<li><strong>いくつかの属性が削除された</strong>：<code>hx-vars</code>, <code>hx-params</code>, <code>hx-ext</code>, <code>hx-history</code>。<code>hx-request</code> は現在 <code>hx-config</code> になっています。</li>
+<li><strong>イベント名にコロンを使用する</strong>：<code>afterSwap</code> ではなく <code>htmx:after:swap</code>。</li>
 </ol>
-<p>When you search the web for htmx help, check the version. If an answer uses <code>hx-inherit</code> or <code>afterSwap</code>, it is htmx 2.</p>
-<p>The kit keeps htmx's own checker beside the pinned htmx (<code>scripts/upgrade-check.py</code>), which finds htmx 2 leftovers in templates. Pi Workbench will do this step for you soon: it will run that checker after every edit, and also check that each <code>hx-target</code> matches something and each <code>hx-post</code> has a route.</p>
-<h2 id="a-few-more-patterns"><a class="heading-anchor" href="#a-few-more-patterns">A Few More Patterns</a></h2>
-<p>From the kit's htmx card, lines that are almost always right:</p>
+<p>ウェブでhtmxヘルプを検索する際は、バージョンを確認してください。回答で <code>hx-inherit</code> や <code>afterSwap</code> が使われている場合、それはhtmx 2です。</p>
+<p>キットには、ピン留めされたhtmxの隣にhtmx自体のチェッカー（<code>scripts/upgrade-check.py</code>）が用意されており、テンプレート内のhtmx 2の残りカスを見つけ出します。Pi Workbenchもまもなくこのステップを自動で行うようになります。編集のたびにそのチェッカーを実行し、各 <code>hx-target</code> が何かに一致しているか、各 <code>hx-post</code> にルートが存在するかを確認します。</p>
+<h2 id="もういくつかのパターン"><a class="heading-anchor" href="#もういくつかのパターン">もういくつかのパターン</a></h2>
+<p>キットのhtmxカードから、ほぼ常に正しいと言える行：</p>
 <pre><code>&lt;input name=&quot;q&quot; hx-get=&quot;/search&quot; hx-trigger=&quot;input changed delay:300ms&quot; hx-target=&quot;#results&quot;&gt;
 &lt;div hx-get=&quot;/status&quot; hx-trigger=&quot;every 5s&quot;&gt;...&lt;/div&gt;
 </code></pre>
-<p>The first searches as you type, waiting until you pause for 300 milliseconds. The second refreshes itself every five seconds.</p>
-<h2 id="asking-pi-for-interaction"><a class="heading-anchor" href="#asking-pi-for-interaction">Asking Pi for Interaction</a></h2>
-<p>Describe what the person sees, and Pi chooses the attributes:</p>
+<p>1つ目は入力しながら検索を行い、入力を300ミリ秒一時停止するまで待ちます。2つ目は5秒ごとに自分自身を更新します。</p>
+<h2 id="piにインタラクションを求める"><a class="heading-anchor" href="#piにインタラクションを求める">Piにインタラクションを求める</a></h2>
+<p>ユーザーが目にするものを説明すると、Piが属性を選んでくれます：</p>
 <ul>
-<li><em>"Let me edit a note's title in place: click it, type, press Enter to save."</em></li>
-<li><em>"Add a search box that filters the notes as I type."</em></li>
+<li><em>"メモのタイトルをその場で編集できるようにしたい：クリックして、入力し、Enterキーを押して保存する。"</em></li>
+<li><em>"入力に応じてメモを絞り込む検索ボックスを追加する。"</em></li>
 </ul>
-<p>Then check: each new route returns a fragment, the fragment's template is in <code>fragments/</code>, and errors come back as a 422 with the form.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>その後、以下を確認します：新しいルートがそれぞれフラグメントを返すか、フラグメントのテンプレートが <code>fragments/</code> 内にあるか、エラーが422とフォームとともに返ってくるか。</p>
+<h2 id="今週の課題"><a class="heading-anchor" href="#今週の課題">今週の課題</a></h2>
 <ol>
-<li>Open your browser's developer tools, Network tab. Add a note and look at the <code>POST /notes</code> answer: find the form and the <code>&lt;hx-partial&gt;</code>.</li>
-<li>Submit an empty note and find the 422 in the Network tab.</li>
-<li>Ask Pi for the search box. Read the new route and its fragment.</li>
-<li>Read the htmx 4 rules above once more, and explain rule 1 in your own words.</li>
+<li>ブラウザーの開発者ツールを開き、Networkタブを表示します。メモを追加して、<code>POST /notes</code> の応答を確認し、フォームと <code>&lt;hx-partial&gt;</code> を見つけます。</li>
+<li>空のメモを送信し、Networkタブで422を見つけます。</li>
+<li>Piに検索ボックスを要求します。新しいルートとそのフラグメントを読みます。</li>
+<li>上記のhtmx 4のルールをもう一度読み、ルール1を自分の言葉で説明します。</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="重要なポイント"><a class="heading-anchor" href="#重要なポイント">重要なポイント</a></h2>
 <ul>
-<li>htmx sends a request, the server answers with an HTML fragment, htmx puts it in the target</li>
-<li>The starter's form swaps itself; hx-partial sends the new note to the list in the same answer</li>
-<li>Validation errors come back as the form fragment with a 422, and htmx 4 swaps them in</li>
-<li>htmx 4 has no implicit inheritance (use :inherited), removed hx-vars and friends, and uses colon event names</li>
-<li>Web answers using hx-inherit or afterSwap are htmx 2: check the version</li>
+<li>htmxがリクエストを送信し、サーバーがHTMLフラグメントで応答し、htmxがそれをターゲットに配置する</li>
+<li>スターターのフォームは自分自身をスワップする；hx-partialは同じ応答の中で新しいメモをリストに送信する</li>
+<li>バリデーションエラーは422とともにフォームのフラグメントとして返り、htmx 4がそれらをスワップインする</li>
+<li>htmx 4には暗黙の継承がなく（:inheritedを使用）、hx-varsなどが削除され、コロンを含むイベント名を使用する</li>
+<li>hx-inheritやafterSwapを使用しているウェブ上の回答はhtmx 2である：バージョンを確認すること</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

@@ -49,58 +49,58 @@
         </div>
       </nav>
       <h1 id="w07-html-over-the-wire-htmx"><a class="heading-anchor" href="#w07-html-over-the-wire-htmx">W07: HTML over the Wire: htmx</a></h1>
-<p class="lesson-intro">In a restaurant, you do not get raw ingredients and a recipe at your table. The kitchen cooks, and the waiter puts a finished plate exactly where it belongs: the soup here, the bread there. <strong>htmx</strong> is that waiter. When you click a button, htmx asks the server, the server sends back a finished piece of HTML, and htmx puts it in the right spot on the page, without reloading. Your app gets fast and interactive, and you write almost no JavaScript.</p>
-<h2 id="the-idea-again"><a class="heading-anchor" href="#the-idea-again">The Idea, Again</a></h2>
-<p><a href="t46.html">T46: HTML over the Wire with htmx</a> explains htmx step by step, with a shopping list. Read it if you have not. Here we read the starter, which uses exactly the same ideas.</p>
-<p>Four questions, four attributes:</p>
+<p class="lesson-intro">Em um restaurante, você não recebe ingredientes crus e uma receita na sua mesa. A cozinha cozinha, e o garçom coloca o prato pronto exatamente onde ele deve ficar: a sopa aqui, o pão ali. O <strong>htmx</strong> é esse garçom. Quando você clica em um botão, o htmx pergunta ao servidor, o servidor envia de volta um pedaço de HTML pronto, e o htmx o coloca no lugar certo da página, sem recarregar. Seu aplicativo fica rápido e interativo, e você quase não escreve JavaScript.</p>
+<h2 id="a-ideia-novamente"><a class="heading-anchor" href="#a-ideia-novamente">A Ideia, Novamente</a></h2>
+<p><a href="t46.html">T46: HTML over the Wire com htmx</a> explica o htmx passo a passo, com uma lista de compras. Leia se ainda não o fez. Aqui nós lemos o código inicial, que usa exatamente as mesmas ideias.</p>
+<p>Quatro perguntas, quatro atributos:</p>
 <table>
 <thead>
 <tr>
-<th>Question</th>
-<th>Attribute</th>
+<th>Pergunta</th>
+<th>Atributo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>What request, to which address?</td>
+<td>Qual requisição, para qual endereço?</td>
 <td><code>hx-get</code>, <code>hx-post</code>, <code>hx-delete</code></td>
 </tr>
 <tr>
-<td>Where does the answer go?</td>
+<td>Para onde vai a resposta?</td>
 <td><code>hx-target</code></td>
 </tr>
 <tr>
-<td>How does it go in?</td>
+<td>Como ela entra?</td>
 <td><code>hx-swap</code></td>
 </tr>
 <tr>
-<td>Ask first?</td>
+<td>Perguntar primeiro?</td>
 <td><code>hx-confirm</code></td>
 </tr>
 </tbody>
 </table>
-<p>The server always answers with <strong>HTML fragments</strong>, never JSON. That is the first rule.</p>
-<h2 id="read-the-starter-adding-a-note"><a class="heading-anchor" href="#read-the-starter-adding-a-note">Read the Starter: Adding a Note</a></h2>
-<p>The form, in <code>fragments/note_form.html</code>:</p>
+<p>O servidor sempre responde com <strong>fragmentos HTML</strong>, nunca JSON. Essa é a primeira regra.</p>
+<h2 id="leia-o-projeto-inicial-adicionando-uma-nota"><a class="heading-anchor" href="#leia-o-projeto-inicial-adicionando-uma-nota">Leia o Projeto Inicial: Adicionando uma Nota</a></h2>
+<p>O formulário, em <code>fragments/note_form.html</code>:</p>
 <pre><code>&lt;form id=&quot;note-form&quot; class=&quot;card&quot; hx-post=&quot;/notes&quot; hx-target=&quot;this&quot; hx-swap=&quot;outerHTML&quot;&gt;
 </code></pre>
-<p>On submit, htmx sends the form to <code>POST /notes</code>, and replaces <strong>the form itself</strong> (<code>this</code>, <code>outerHTML</code>) with the answer. Why replace the form? Because the answer contains a fresh, empty form, and also the new note:</p>
+<p>Ao enviar, o htmx envia o formulário para <code>POST /notes</code>, e substitui <strong>o próprio formulário</strong> (<code>this</code>, <code>outerHTML</code>) pela resposta. Por que substituir o formulário? Porque a resposta contém um formulário novo e vazio, e também a nova nota:</p>
 <pre><code>{% include &quot;fragments/note_form.html&quot; %}
 &lt;hx-partial hx-target=&quot;#notes&quot; hx-swap=&quot;afterbegin&quot;&gt;{% include &quot;fragments/note_item.html&quot; %}&lt;/hx-partial&gt;
 </code></pre>
-<p>That is <code>fragments/note_created.html</code>. The <code>&lt;hx-partial&gt;</code> tag is htmx 4's way to send a second piece to a second place: the new note goes to the top (<code>afterbegin</code>) of the list <code>#notes</code>. One answer, two places, no JavaScript.</p>
-<h2 id="read-the-starter-an-error"><a class="heading-anchor" href="#read-the-starter-an-error">Read the Starter: an Error</a></h2>
-<p>Submit an empty title. In <code>app/main.py</code>:</p>
+<p>Esse é o <code>fragments/note_created.html</code>. A tag <code>&lt;hx-partial&gt;</code> é a forma do htmx 4 enviar uma segunda parte para um segundo lugar: a nova nota vai para o topo (<code>afterbegin</code>) da lista <code>#notes</code>. Uma resposta, dois lugares, sem JavaScript.</p>
+<h2 id="leia-o-projeto-inicial-um-erro"><a class="heading-anchor" href="#leia-o-projeto-inicial-um-erro">Leia o Projeto Inicial: um Erro</a></h2>
+<p>Envie um título vazio. Em <code>app/main.py</code>:</p>
 <pre><code>if problems:
     return render(request, &quot;fragments/note_form.html&quot;, status=422, title=clean, problems=problems)
 </code></pre>
-<p>The server sends the form back, with the error message inside, and the status <strong>422</strong> ("I understood, but this input is not acceptable"). In htmx 4, error answers are swapped into the target too. So the form is replaced by the same form, now showing "Write something first." The stack's rule: <strong>validation errors come back as the form fragment, with a 422.</strong></p>
-<h2 id="read-the-starter-deleting"><a class="heading-anchor" href="#read-the-starter-deleting">Read the Starter: Deleting</a></h2>
-<p>Each note's button, in <code>fragments/note_item.html</code>:</p>
+<p>O servidor envia o formulário de volta, com a mensagem de erro dentro, e o status <strong>422</strong> ("Eu entendi, mas esta entrada não é aceitável"). No htmx 4, as respostas de erro também são inseridas no alvo. Assim, o formulário é substituído pelo mesmo formulário, agora exibindo "Escreva algo primeiro." A regra da pilha: <strong>erros de validação retornam como o fragmento do formulário, com o status 422.</strong></p>
+<h2 id="leia-o-projeto-inicial-excluindo"><a class="heading-anchor" href="#leia-o-projeto-inicial-excluindo">Leia o Projeto Inicial: Excluindo</a></h2>
+<p>O botão de cada nota, em <code>fragments/note_item.html</code>:</p>
 <pre><code>&lt;button class=&quot;btn&quot; data-variant=&quot;ghost&quot; hx-delete=&quot;/notes/{{ note.id }}&quot; hx-target=&quot;#note-{{ note.id }}&quot;
         hx-swap=&quot;outerHTML&quot; hx-confirm=&quot;{{ t('notes.confirm_delete') }}&quot;&gt;
 </code></pre>
-<p>htmx asks "Delete this note?" first. If you agree, it sends <code>DELETE /notes/3</code>. The server deletes it and answers with an empty body. htmx replaces the note's <code>&lt;li&gt;</code> (its whole outer HTML) with nothing, and the note is gone.</p>
+<p>O htmx pergunta "Excluir esta nota?" primeiro. Se você concordar, ele envia <code>DELETE /notes/3</code>. O servidor a exclui e responde com um corpo vazio. O htmx substitui o <code>&lt;li&gt;</code> da nota (todo o seu HTML externo) por nada, e a nota desaparece.</p>
 <div class="mermaid">
 sequenceDiagram
     participant B as Browser + htmx
@@ -111,44 +111,44 @@ sequenceDiagram
     B->>B: replace #note-3 with nothing
 
 </div>
-<h2 id="htmx-4-not-htmx-2"><a class="heading-anchor" href="#htmx-4-not-htmx-2">htmx 4, Not htmx 2</a></h2>
-<p>htmx 4 came out in 2026. AI models were trained before that, so they tend to write htmx 2. Some things changed, and the harness carries the new rules so Pi does not rely on memory. The ones that matter most:</p>
+<h2 id="htmx-4-n-o-htmx-2"><a class="heading-anchor" href="#htmx-4-n-o-htmx-2">htmx 4, Não htmx 2</a></h2>
+<p>O htmx 4 foi lançado em 2026. Os modelos de IA foram treinados antes disso, então eles tendem a escrever htmx 2. Algumas coisas mudaram, e o kit de ferramentas traz as novas regras para que o Pi não dependa da memória. As que mais importam:</p>
 <ol>
-<li><strong>No implicit inheritance.</strong> In htmx 2, an <code>hx-target</code> on a parent applied to everything inside. In htmx 4 it does not, unless you write <code>:inherited</code>, like <code>hx-target:inherited="#main"</code>. <code>hx-inherit</code> and <code>hx-disinherit</code> are gone.</li>
-<li><strong>Errors reach the target too</strong>, as you saw above. Use <code>hx-status</code> to send an error code to another target.</li>
-<li><strong>Some attributes were removed</strong>: <code>hx-vars</code>, <code>hx-params</code>, <code>hx-ext</code>, <code>hx-history</code>. <code>hx-request</code> is now <code>hx-config</code>.</li>
-<li><strong>Event names use colons</strong>: <code>htmx:after:swap</code>, not <code>afterSwap</code>.</li>
+<li><strong>Sem herança implícita.</strong> No htmx 2, um <code>hx-target</code> em um elemento pai aplicava-se a tudo dentro dele. No htmx 4 isso não acontece, a menos que você escreva <code>:inherited</code>, como <code>hx-target:inherited="#main"</code>. <code>hx-inherit</code> e <code>hx-disinherit</code> foram removidos.</li>
+<li><strong>Erros também alcançam o alvo</strong>, como você viu acima. Use <code>hx-status</code> para enviar um código de erro para outro alvo.</li>
+<li><strong>Alguns atributos foram removidos</strong>: <code>hx-vars</code>, <code>hx-params</code>, <code>hx-ext</code>, <code>hx-history</code>. <code>hx-request</code> agora é <code>hx-config</code>.</li>
+<li><strong>Nomes de eventos usam dois-pontos</strong>: <code>htmx:after:swap</code>, não <code>afterSwap</code>.</li>
 </ol>
-<p>When you search the web for htmx help, check the version. If an answer uses <code>hx-inherit</code> or <code>afterSwap</code>, it is htmx 2.</p>
-<p>The kit keeps htmx's own checker beside the pinned htmx (<code>scripts/upgrade-check.py</code>), which finds htmx 2 leftovers in templates. Pi Workbench will do this step for you soon: it will run that checker after every edit, and also check that each <code>hx-target</code> matches something and each <code>hx-post</code> has a route.</p>
-<h2 id="a-few-more-patterns"><a class="heading-anchor" href="#a-few-more-patterns">A Few More Patterns</a></h2>
-<p>From the kit's htmx card, lines that are almost always right:</p>
+<p>Quando você pesquisar na web por ajuda sobre o htmx, verifique a versão. Se uma resposta usar <code>hx-inherit</code> ou <code>afterSwap</code>, é htmx 2.</p>
+<p>O kit mantém o verificador próprio do htmx junto ao htmx fixado (<code>scripts/upgrade-check.py</code>), que encontra restos do htmx 2 nos templates. O Pi Workbench fará esta etapa para você em breve: ele executará esse verificador após cada edição e também conferirá se cada <code>hx-target</code> corresponde a algo e se cada <code>hx-post</code> possui uma rota.</p>
+<h2 id="mais-alguns-padr-es"><a class="heading-anchor" href="#mais-alguns-padr-es">Mais Alguns Padrões</a></h2>
+<p>Do cartão htmx do kit, linhas que quase sempre estão corretas:</p>
 <pre><code>&lt;input name=&quot;q&quot; hx-get=&quot;/search&quot; hx-trigger=&quot;input changed delay:300ms&quot; hx-target=&quot;#results&quot;&gt;
 &lt;div hx-get=&quot;/status&quot; hx-trigger=&quot;every 5s&quot;&gt;...&lt;/div&gt;
 </code></pre>
-<p>The first searches as you type, waiting until you pause for 300 milliseconds. The second refreshes itself every five seconds.</p>
-<h2 id="asking-pi-for-interaction"><a class="heading-anchor" href="#asking-pi-for-interaction">Asking Pi for Interaction</a></h2>
-<p>Describe what the person sees, and Pi chooses the attributes:</p>
+<p>A primeira pesquisa conforme você digita, esperando até que você faça uma pausa de 300 milissegundos. A segunda se atualiza a cada cinco segundos.</p>
+<h2 id="pedindo-intera-o-ao-pi"><a class="heading-anchor" href="#pedindo-intera-o-ao-pi">Pedindo Interação ao Pi</a></h2>
+<p>Descreva o que a pessoa vê, e o Pi escolhe os atributos:</p>
 <ul>
-<li><em>"Let me edit a note's title in place: click it, type, press Enter to save."</em></li>
-<li><em>"Add a search box that filters the notes as I type."</em></li>
+<li><em>"Permita-me editar o título de uma nota no próprio local: clique nele, digite, pressione Enter para salvar."</em></li>
+<li><em>"Adicione uma caixa de pesquisa que filtre as notas conforme eu digito."</em></li>
 </ul>
-<p>Then check: each new route returns a fragment, the fragment's template is in <code>fragments/</code>, and errors come back as a 422 with the form.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>Então verifique: cada nova rota retorna um fragmento, o template do fragmento está em <code>fragments/</code>, e os erros retornam como um 422 com o formulário.</p>
+<h2 id="o-exerc-cio-desta-semana"><a class="heading-anchor" href="#o-exerc-cio-desta-semana">O Exercício desta Semana</a></h2>
 <ol>
-<li>Open your browser's developer tools, Network tab. Add a note and look at the <code>POST /notes</code> answer: find the form and the <code>&lt;hx-partial&gt;</code>.</li>
-<li>Submit an empty note and find the 422 in the Network tab.</li>
-<li>Ask Pi for the search box. Read the new route and its fragment.</li>
-<li>Read the htmx 4 rules above once more, and explain rule 1 in your own words.</li>
+<li>Abra as ferramentas de desenvolvedor do seu navegador, aba Rede (Network). Adicione uma nota e analise a resposta de <code>POST /notes</code>: localize o formulário e a tag <code>&lt;hx-partial&gt;</code>.</li>
+<li>Envie uma nota vazia e localize o erro 422 na aba Rede.</li>
+<li>Peça ao Pi pela caixa de pesquisa. Leia a nova rota e seu fragmento.</li>
+<li>Leia as regras do htmx 4 acima mais uma vez e explique a regra 1 com suas próprias palavras.</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="conclus-es-principais"><a class="heading-anchor" href="#conclus-es-principais">Conclusões Principais</a></h2>
 <ul>
-<li>htmx sends a request, the server answers with an HTML fragment, htmx puts it in the target</li>
-<li>The starter's form swaps itself; hx-partial sends the new note to the list in the same answer</li>
-<li>Validation errors come back as the form fragment with a 422, and htmx 4 swaps them in</li>
-<li>htmx 4 has no implicit inheritance (use :inherited), removed hx-vars and friends, and uses colon event names</li>
-<li>Web answers using hx-inherit or afterSwap are htmx 2: check the version</li>
+<li>O htmx envia uma requisição, o servidor responde com um fragmento HTML e o htmx o coloca no alvo</li>
+<li>O formulário do projeto inicial substitui a si mesmo; hx-partial envia a nova nota para a lista na mesma resposta</li>
+<li>Erros de validação retornam como o fragmento do formulário com status 422, e o htmx 4 os insere na página</li>
+<li>O htmx 4 não possui herança implícita (use :inherited), removeu hx-vars e similares, e usa dois-pontos nos nomes dos eventos</li>
+<li>Respostas da web que usam hx-inherit ou afterSwap são do htmx 2: verifique a versão</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

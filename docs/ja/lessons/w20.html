@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Shipping, and What Comes Next - KakkoiSchool</title>
+  <title>リリース、そしてその先へ - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,66 +48,66 @@
           
         </div>
       </nav>
-      <h1 id="w20-shipping-and-what-comes-next"><a class="heading-anchor" href="#w20-shipping-and-what-comes-next">W20: Shipping, and What Comes Next</a></h1>
-<p class="lesson-intro">A cake that never leaves the kitchen feeds nobody. Until it is on a plate, in front of someone, it is not finished. Software is the same. Many people can make an app work on their own computer. Fewer put it in other people's hands, explain how to use it, and keep it alive. That is <strong>shipping</strong>, and it is a skill you can learn.</p>
-<h2 id="what-shipping-means"><a class="heading-anchor" href="#what-shipping-means">What Shipping Means</a></h2>
-<p><a href="r16.html">R16: Shipping is a Skill</a> says it plainly: many can code, fewer can ship. Shipping means someone else can find your app, understand it, and use it without you standing next to them.</p>
-<h2 id="the-checklist"><a class="heading-anchor" href="#the-checklist">The Checklist</a></h2>
-<p>Before you send the link to anyone, go through it. Most items are one request to Pi, or one command.</p>
-<p><strong>It works</strong>
-- <code>uv run pytest</code> passes. <code>uv run pyright</code> passes. No task left "Not verified" without a reason you understand.
-- You used every page yourself, as a new user would, at phone width and on a big screen (<a href="w06.html">W06</a>).
-- You read every page in <strong>Japanese</strong> too, and asked a Japanese speaker to check the words (<a href="w10.html">W10</a>).</p>
-<p><strong>It is safe</strong>
-- No secrets in any file or in git history (<a href="t43.html">T43</a>).
-- If other people use it: logins, ownership checks and HTTPS (<a href="w17.html">W17</a>). If not, it is shared only with <code>tailscale serve</code>.
-- The data is backed up somewhere other than this computer, and you have restored a backup once (<a href="w08.html">W08</a>).</p>
-<p><strong>People can use it</strong>
-- It is online the right way for its kind (<a href="w16.html">W16</a>), and installable on a phone (<a href="w13.html">W13</a>).
-- A <strong>README</strong> that says what the app is, who it is for, how to run it, and what it does not do yet. Ask Pi: <em>"Write a README for a person who has never seen this app."</em> Then read it as that person.
-- Known limits are written down, not hidden. "Works offline for reading only" is honest and fine.</p>
-<p><strong>You can find your way back</strong>
-- Everything is pushed to GitHub (<a href="w12.html">W12</a>).
-- A version name for this moment. A git <strong>tag</strong> marks it: <code>git tag v1.0</code> then <code>git push --tags</code>. Next month, "what changed since v1.0?" has an answer.</p>
-<h2 id="present-it"><a class="heading-anchor" href="#present-it">Present It</a></h2>
-<p>Three sentences go a long way: what problem it solves, one screenshot, the link (R16's last section says more). Watch the person it is for use it without helping. Every place they hesitate is your next request to Pi.</p>
-<h2 id="keep-it-simple-so-it-keeps-running"><a class="heading-anchor" href="#keep-it-simple-so-it-keeps-running">Keep It Simple, So It Keeps Running</a></h2>
-<p><a href="r07.html">R07: Keep Things Super Simple</a> and <a href="r21.html">R21: Tech Entropy</a> warn that code rots: dependencies break, services change, and you forget how your own app works. The stack was chosen to slow that down:</p>
+      <h1 id="w20-リリース-そしてその先へ"><a class="heading-anchor" href="#w20-リリース-そしてその先へ">W20: リリース、そしてその先へ</a></h1>
+<p class="lesson-intro">キッチンを出ることのないケーキは、誰も満たせません。誰かの目の前の皿に載るまでは、完成したとは言えないのです。ソフトウェアも同じです。自分のコンピュータ上でアプリを動かせる人はたくさんいます。しかし、それを他の人の手に渡し、使い方の説明をし、生き続けさせることができる人はそれよりも少なくなります。それが<strong>リリース（Shipping）</strong>であり、学ぶことのできるスキルです。</p>
+<h2 id="リリースとは何か"><a class="heading-anchor" href="#リリースとは何か">リリースとは何か</a></h2>
+<p><a href="r16.html">R16: リリースはスキルである</a>に書かれている通り、コードを書ける人は多いですが、リリースできる人は少なくなります。リリースとは、あなたが隣に立っていなくても、他の人があなたのアプリを見つけ、理解し、使える状態にすることを意味します。</p>
+<h2 id="チェックリスト"><a class="heading-anchor" href="#チェックリスト">チェックリスト</a></h2>
+<p>誰かにリンクを送る前に、以下を確認してください。ほとんどの項目は、Piへの1回のリクエスト、または1つのコマンドで完了します。</p>
+<p><strong>動いていること</strong>
+- <code>uv run pytest</code> が通る。<code>uv run pyright</code> が通る。理由を理解せずに「未検証」のまま放置したタスクがない。
+- すべてのページを、新しいユーザーの視点になって、スマホの幅と大画面で自分で操作した (<a href="w06.html">W06</a>)。
+- すべてのページを<strong>日本語</strong>でも読み、日本語話者に言葉をチェックしてもらった (<a href="w10.html">W10</a>)。</p>
+<p><strong>安全であること</strong>
+- どのファイルやgitの履歴にも秘密情報（シークレット）が含まれていない (<a href="t43.html">T43</a>)。
+- 他の人が使う場合: ログイン、所有権チェック、HTTPSが実装されている (<a href="w17.html">W17</a>)。そうでない場合、<code>tailscale serve</code>でのみ共有されている。
+- データはこのコンピュータ以外の場所にバックアップされており、バックアップからの復元を1回試したことがある (<a href="w08.html">W08</a>)。</p>
+<p><strong>人が使えること</strong>
+- アプリの種類に適した方法でオンラインに公開されており (<a href="w16.html">W16</a>)、スマホにインストール可能である (<a href="w13.html">W13</a>)。
+- <strong>README</strong>があり、アプリが何であるか、誰のためのものか、どう実行するか、そしてまだ何ができないかが書かれている。Piに聞いてみよう: <em>「このアプリを見たことがない人向けにREADMEを書いて」</em>。その後、その人の視点でそれを読む。
+- 既知の制限事項が、隠されることなく書き留められている。「オフライン時は閲覧のみ動作します」などは誠実であり、問題ない。</p>
+<p><strong>たどる道が残されていること</strong>
+- すべてがGitHubにプッシュされている (<a href="w12.html">W12</a>)。
+- この時点を示すバージョン名がある。gitの<strong>タグ</strong>でマークする: <code>git tag v1.0</code> の後 <code>git push --tags</code>。来月、「v1.0から何が変わったか？」に答えられるようにする。</p>
+<h2 id="発表する"><a class="heading-anchor" href="#発表する">発表する</a></h2>
+<p>3つの文で十分伝わります: どのような問題を解決するか、1枚のスクリーンショット、そしてリンク（詳しくはR16の最後のセクションを参照）。想定しているユーザーが手助けなしにそれを使うところを観察してください。ためらった場所すべてが、Piに対する次のリクエストになります。</p>
+<h2 id="動き続けられるよう-シンプルに保つ"><a class="heading-anchor" href="#動き続けられるよう-シンプルに保つ">動き続けられるよう、シンプルに保つ</a></h2>
+<p><a href="r07.html">R07: 物事を極めてシンプルに保つ</a>と<a href="r21.html">R21: テクノロジーのエントロピー</a>が警告しているように、コードは劣化します。依存関係は壊れ、サービスは変わり、自分のアプリがどう動いていたか忘れてしまいます。その劣化を遅らせるために、以下のスタックが選ばれています:</p>
 <ul>
-<li><strong>Few pieces, pinned.</strong> htmx and Basecoat are files in your project, not downloaded from the internet at runtime. <code>uv.lock</code> pins every Python package version.</li>
-<li><strong>Plain formats.</strong> One SQLite file for data, JSON for words, Markdown for the plan.</li>
-<li><strong>One home for each thing.</strong> In two years, you (or Pi, or a stranger) will know where to look (<a href="w04.html">W04</a>).</li>
-<li><strong>The paperwork.</strong> Each change has a task saying why, tests saying it works, and a commit saying when (<a href="w03.html">W03</a>). That is the note past-you leaves for future-you, written for you.</li>
+<li><strong>少数の部品、バージョン固定。</strong> htmxやBasecoatは、実行時にインターネットからダウンロードされるものではなく、プロジェクト内のファイルです。<code>uv.lock</code>により、すべてのPythonパッケージのバージョンが固定されています。</li>
+<li><strong>プレーンなフォーマット。</strong> データには1つのSQLiteファイル、言葉にはJSON、計画にはMarkdown。</li>
+<li><strong>それぞれのものに1つの居場所。</strong> 2年後、あなた（あるいはPi、あるいは見ず知らずの人）はどこを探せばいいか分かります (<a href="w04.html">W04</a>)。</li>
+<li><strong>ペーパーワーク（記録）。</strong> すべての変更には、なぜそうしたかを示すタスク、動くことを示すテスト、いつ行ったかを示すコミットがあります (<a href="w03.html">W03</a>)。それは、過去の自分が未来の自分のために残した、あなた自身のためのメモです。</li>
 </ul>
-<p>Libraries do get updates, and htmx 4 is young. Pi Workbench will do this step for you soon: updates to the kit's pinned libraries delivered to existing projects, one deliberate step at a time.</p>
-<h2 id="keep-learning-along-the-way"><a class="heading-anchor" href="#keep-learning-along-the-way">Keep Learning Along the Way</a></h2>
-<p>You learned this course by building. Keep doing that, and when an idea comes up, go to its lesson. The school has three tracks:</p>
+<p>ライブラリはアップデートされ、htmx 4はまだ新しいものです。Pi Workbenchは間もなくこのステップを自動で行うようになります。キットの固定されたライブラリへのアップデートを、既存のプロジェクトに対して、慎重に1ステップずつ届けられるようになります。</p>
+<h2 id="学び続ける"><a class="heading-anchor" href="#学び続ける">学び続ける</a></h2>
+<p>あなたはこのコースを「作る」ことで学びました。それを続け、アイデアが浮かんだらそのレッスンのページを開いてください。このスクールには3つのトラックがあります:</p>
 <ul>
-<li><strong>Tech</strong> goes deeper into each piece: <a href="t05.html">HTML</a>, <a href="t07.html">CSS</a>, <a href="t19.html">Git</a>, <a href="t24.html">SQLite</a>, <a href="t45.html">FastAPI</a>, <a href="t46.html">htmx</a>, and system design (<a href="t37.html">T37</a>) when your app grows.</li>
-<li><strong>AI</strong> teaches assistants in general, and builds an online game with no server (<a href="a09.html">A09</a> onwards).</li>
-<li><strong>Theory</strong> covers how to think about the work: <a href="r09.html">How to Learn</a>, <a href="r18.html">Documentation is Your Best Friend</a>, <a href="r20.html">Never Trust an AI</a>.</li>
+<li><strong>テック（Tech）</strong> では、各要素をより深く掘り下げます: <a href="t05.html">HTML</a>、<a href="t07.html">CSS</a>、<a href="t19.html">Git</a>、<a href="t24.html">SQLite</a>、<a href="t45.html">FastAPI</a>、<a href="t46.html">htmx</a>、そしてアプリが成長したときのシステム設計 (<a href="t37.html">T37</a>)。</li>
+<li><strong>AI</strong> では、アシスタント全般の使い方を学び、サーバーなしのオンラインゲームを作ります (<a href="a09.html">A09</a>以降)。</li>
+<li><strong>理論（Theory）</strong> では、作業に対する考え方を扱います: <a href="r09.html">学び方</a>、<a href="r18.html">ドキュメントはあなたの親友</a>、<a href="r20.html">AIを決して信用するな</a>。</li>
 </ul>
-<p>And ask Pi: <em>"Explain what you just did and why, for a beginner"</em> turns any request into a lesson.</p>
-<h2 id="give-back"><a class="heading-anchor" href="#give-back">Give Back</a></h2>
+<p>そしてPiに聞いてみましょう: <em>「今何をしたか、そしてなぜそれをしたのか、初心者向けに説明して」</em>。これによって、どんなリクエストもレッスンに変わります。</p>
+<h2 id="恩返しをする"><a class="heading-anchor" href="#恩返しをする">恩返しをする</a></h2>
 <ul>
-<li><strong>Pi Workbench</strong> is open on GitHub (<a href="https://github.com/KakkoiDev/pi-local-harness" target="_blank" rel="noopener">KakkoiDev/pi-local-harness</a>). When it gets something wrong that it should have caught, an issue with what happened helps everyone who comes after you.</li>
-<li><strong>The KakkoiSchool Discord</strong> is where people share what they shipped, and get unstuck. Post your link there.</li>
+<li><strong>Pi Workbench</strong> はGitHubで公開されています (<a href="https://github.com/KakkoiDev/pi-local-harness" target="_blank" rel="noopener">KakkoiDev/pi-local-harness</a>)。捕捉すべき問題を見落とした場合、何が起きたかをIssueとして報告することが、あなたの後に続くすべての人を助けます。</li>
+<li><strong>KakkoiSchool Discord</strong> は、リリースしたものを共有し、行き詰まったときに解決する場所です。あなたのリンクをそこに投稿してください。</li>
 </ul>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<h2 id="今週の演習"><a class="heading-anchor" href="#今週の演習">今週の演習</a></h2>
 <ol>
-<li>Go through the whole checklist for your app. Write down every item that is not done yet, and do them one request at a time.</li>
-<li>Ask Pi for the README, then give it to a friend and watch them run or use the app from it.</li>
-<li>Tag the version with <code>git tag v1.0</code> and push it.</li>
-<li>Send the link to one real person who might use it. Write down their first question.</li>
+<li>アプリのチェックリストをすべて確認してください。まだ完了していない項目を書き出し、1回に1つのリクエストとして実行して完了させます。</li>
+<li>PiにREADMEを作成してもらい、それを友人に渡して、そこからアプリを実行・使用する様子を観察します。</li>
+<li><code>git tag v1.0</code> でバージョンにタグ付けし、プッシュします。</li>
+<li>アプリを使うかもしれない実在の人物1人にリンクを送ります。その人の最初の質問を書き留めておきます。</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="主なポイント"><a class="heading-anchor" href="#主なポイント">主なポイント</a></h2>
 <ul>
-<li>Shipping means someone else can find, open, understand and use your app without you there</li>
-<li>Check it works (tests, types, both languages, two sizes), is safe (no secrets, logins if shared, backups), and is usable (online, installable, a README)</li>
-<li>Tag versions so "what changed since v1.0?" has an answer</li>
-<li>Simple, pinned, plain-text choices keep an app running for years; the paperwork is the note to your future self</li>
-<li>Keep learning from the Tech, AI and Theory tracks, and give back with issues and in Discord</li>
+<li>リリースとは、あなたがそこにいなくても、他の人がアプリを見つけ、開き、理解し、使えるようにすることを意味します</li>
+<li>正しく動くか（テスト、型、両方の言語、2つの画面サイズ）、安全か（秘密情報なし、共有時のログイン、バックアップ）、そして使える状態か（オンライン、インストール可能、README）を確認する</li>
+<li>バージョンにタグ付けして、「v1.0から何が変わったか？」に答えられるようにする</li>
+<li>シンプルで、バージョン固定された、プレーンテキストの選択肢がアプリを何年もの間動き続けさせ、ペーパーワーク（記録）が未来の自分へのメモとなる</li>
+<li>テック、AI、理論の各トラックから学び続け、IssueやDiscordを通じて恩返しをする</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

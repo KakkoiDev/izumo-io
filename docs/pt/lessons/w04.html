@@ -48,64 +48,64 @@
           <a href="w05.html">Próxima</a>
         </div>
       </nav>
-      <h1 id="w04-your-first-app-from-the-starter"><a class="heading-anchor" href="#w04-your-first-app-from-the-starter">W04: Your First App from the Starter</a></h1>
-<p class="lesson-intro">New cooks do not invent a kitchen. They walk into one that already works: the stove is lit, the knives are in the drawer, the fridge is labelled. Their first job is to cook one dish in it and learn where everything lives. The <strong>starter</strong> is that kitchen. It is a small notes app that already runs, already has tests that pass, and already follows every rule of the stack. You and Pi change it, piece by piece, into your app.</p>
-<h2 id="make-your-copy"><a class="heading-anchor" href="#make-your-copy">Make Your Copy</a></h2>
-<p>The starter lives in the Pi Workbench project, in <code>kit/starter/</code>. A small script copies it into a new folder and adds the pinned libraries (htmx and Basecoat) beside it. In a terminal, from the folder where you downloaded pi-local-harness:</p>
+      <h1 id="w04-seu-primeiro-aplicativo-a-partir-do-starter"><a class="heading-anchor" href="#w04-seu-primeiro-aplicativo-a-partir-do-starter">W04: Seu Primeiro Aplicativo a Partir do Starter</a></h1>
+<p class="lesson-intro">Novos cozinheiros não inventam uma cozinha. Eles entram em uma que já funciona: o fogão está aceso, as facas estão na gaveta, a geladeira está etiquetada. O primeiro trabalho deles é cozinhar um prato nela e aprender onde cada coisa fica. O <strong>starter</strong> é essa cozinha. É um pequeno aplicativo de notas que já roda, já tem testes que passam e já segue todas as regras da pilha (stack). Você e o Pi o mudam, peça por peça, no seu aplicativo.</p>
+<h2 id="fa-a-sua-c-pia"><a class="heading-anchor" href="#fa-a-sua-c-pia">Faça Sua Cópia</a></h2>
+<p>O starter vive no projeto Pi Workbench, em <code>kit/starter/</code>. Um pequeno script o copia para uma nova pasta e adiciona as bibliotecas fixadas (htmx e Basecoat) ao lado dela. Em um terminal, a partir da pasta onde você baixou o pi-local-harness:</p>
 <pre><code>python3 kit/new_project.py ~/Projects/notes
 </code></pre>
-<p>The folder must be new or empty. Then go into it and install what it needs, once:</p>
+<p>A pasta deve ser nova ou vazia. Em seguida, entre nela e instale o que ela precisa, uma única vez:</p>
 <pre><code>cd ~/Projects/notes
 uv sync
 </code></pre>
-<p><code>uv</code> reads <code>pyproject.toml</code>, the list of what the project needs, and installs it into a private <code>.venv</code> folder (<a href="t45.html">T45</a> explains uv).</p>
-<h2 id="run-it"><a class="heading-anchor" href="#run-it">Run It</a></h2>
-<p>Two commands: one builds the styles, one starts the server.</p>
+<p>O <code>uv</code> lê o <code>pyproject.toml</code>, a lista do que o projeto precisa, e o instala em uma pasta <code>.venv</code> privada (<a href="t45.html">T45</a> explica o uv).</p>
+<h2 id="execute-o"><a class="heading-anchor" href="#execute-o">Execute-o</a></h2>
+<p>Dois comandos: um compila os estilos, outro inicia o servidor.</p>
 <pre><code>TAILWINDCSS_VERSION=v4.3.3 uv run tailwindcss -i styles/input.css -o static/app.css --minify
 uv run uvicorn app.main:app --reload
 </code></pre>
-<p>Open <a href="http://127.0.0.1:8000" target="_blank" rel="noopener">http://127.0.0.1:8000</a>. Add a note. Delete it. Click 日本語 and the page switches to Japanese. Stop the server with Ctrl+C.</p>
-<p>Now run the checks:</p>
+<p>Abra <a href="http://127.0.0.1:8000" target="_blank" rel="noopener">http://127.0.0.1:8000</a>. Adicione uma nota. Exclua-a. Clique em 日本語 e a página muda para japonês. Pare o servidor com Ctrl+C.</p>
+<p>Agora execute as verificações:</p>
 <pre><code>uv run pytest
 uv run pyright
 </code></pre>
-<p><code>pytest</code> runs the tests. <code>pyright</code> checks the types (<a href="w09.html">W09</a>). Both should pass before you change anything. That is your baseline.</p>
-<h2 id="give-it-to-pi"><a class="heading-anchor" href="#give-it-to-pi">Give It to Pi</a></h2>
-<p>In the workbench, choose <strong>Add Existing Folder…</strong> and pick <code>~/Projects/notes</code>. Open it. In the Plan section you will see "No roadmap or tasks in this folder" and a <strong>Create Roadmap</strong> button. Click it: it adds <code>ROADMAP.md</code> and <code>tasks/001-first-task.md</code>, nothing else. The harness needs those two to keep its paperwork.</p>
-<p>The folder is already a git repository: <code>kit/new_project.py</code> made it and saved a first commit, "Start from the Pi Workbench starter", so the harness can commit verified work from the very first request (<a href="w11.html">W11</a> explains this). Check with <code>git log --oneline</code>.</p>
-<p>Pi Workbench will do this step for you soon: <strong>New Project…</strong> will offer a "Web app" kind that makes all of this in one click, and a <strong>Preview</strong> beside the chat will run the app and the styles for you, so you can watch each change appear.</p>
-<h2 id="a-walk-through-the-folders"><a class="heading-anchor" href="#a-walk-through-the-folders">A Walk Through the Folders</a></h2>
+<p>O <code>pytest</code> executa os testes. O <code>pyright</code> verifica os tipos (<a href="w09.html">W09</a>). Ambos devem passar antes que você altere qualquer coisa. Essa é a sua linha de base.</p>
+<h2 id="entregue-para-o-pi"><a class="heading-anchor" href="#entregue-para-o-pi">Entregue para o Pi</a></h2>
+<p>No workbench, escolha <strong>Add Existing Folder…</strong> (Adicionar Pasta Existente...) e selecione <code>~/Projects/notes</code>. Abra-a. Na seção Plan, você verá "No roadmap or tasks in this folder" (Nenhum roteiro ou tarefas nesta pasta) e um botão <strong>Create Roadmap</strong> (Criar Roteiro). Clique nele: ele adiciona <code>ROADMAP.md</code> e <code>tasks/001-first-task.md</code>, e mais nada. O harness precisa desses dois para manter sua papelada em ordem.</p>
+<p>A pasta já é um repositório git: o <code>kit/new_project.py</code> a criou e salvou um primeiro commit, "Start from the Pi Workbench starter", para que o harness possa registrar o trabalho verificado desde a primeira requisição (<a href="w11.html">W11</a> explica isso). Verifique com <code>git log --oneline</code>.</p>
+<p>O Pi Workbench fará esta etapa para você em breve: <strong>New Project…</strong> (Novo Projeto...) oferecerá um tipo "Web app" que cria tudo isso com um clique, e uma <strong>Preview</strong> (Visualização) ao lado do chat executará o aplicativo e os estilos para você, para que possa assistir a cada alteração aparecer.</p>
+<h2 id="um-passeio-pelas-pastas"><a class="heading-anchor" href="#um-passeio-pelas-pastas">Um Passeio Pelas Pastas</a></h2>
 <pre><code>notes/
   app/
-    main.py          the routes: which address shows what
-    db.py            the data: open the database, one function per question
-    i18n.py          the two languages: t(&quot;key&quot;)
+    main.py          as rotas: qual endereço exibe o quê
+    db.py            os dados: abre o banco de dados, uma função por pergunta
+    i18n.py          os dois idiomas: t(&quot;key&quot;)
     logic/
-      notes.py       the rules, as pure functions
+      notes.py       as regras, como funções puras
     templates/
-      base.html      the frame every page shares
-      pages/         whole pages
-      fragments/     pieces htmx swaps into a page
+      base.html      o frame que todas as páginas compartilham
+      pages/         páginas inteiras
+      fragments/     pedaços que o htmx insere em uma página
   migrations/
-    001-notes.sql    the database's shape, one numbered step at a time
+    001-notes.sql    o formato do banco de dados, um passo numerado por vez
   messages/
-    en.json          every visible word, in English
-    ja.json          the same keys, in Japanese
-  static/            files sent as they are: htmx, the built CSS, the icon, the PWA files
-  styles/input.css   the Tailwind and Basecoat entry point
+    en.json          cada palavra visível, em inglês
+    ja.json          as mesmas chaves, em japonês
+  static/            arquivos enviados como estão: htmx, o CSS compilado, o ícone, os arquivos PWA
+  styles/input.css   o ponto de entrada do Tailwind e Basecoat
   tests/             test_app.py, test_logic.py, test_i18n.py
-  pyproject.toml     what the project needs
+  pyproject.toml     o que o projeto precisa
 </code></pre>
-<p>The big idea is that <strong>each kind of thing has one home</strong>:</p>
+<p>A grande ideia é que <strong>cada tipo de coisa tem um único lugar</strong>:</p>
 <ul>
-<li>A new address? <code>app/main.py</code>.</li>
-<li>A rule, like "a title cannot be empty"? <code>app/logic/</code>.</li>
-<li>A new kind of data? A new file in <code>migrations/</code> and functions in <code>app/db.py</code>.</li>
-<li>A new word on the page? <code>messages/en.json</code> and <code>messages/ja.json</code>.</li>
+<li>Um novo endereço? <code>app/main.py</code>.</li>
+<li>Uma regra, como "um título não pode estar vazio"? <code>app/logic/</code>.</li>
+<li>Um novo tipo de dado? Um novo arquivo em <code>migrations/</code> e funções em <code>app/db.py</code>.</li>
+<li>Uma nova palavra na página? <code>messages/en.json</code> e <code>messages/ja.json</code>.</li>
 </ul>
-<p>This is why the app stays maintainable. You, Pi, or another person can open it in a year and know where to look.</p>
-<h2 id="follow-one-note"><a class="heading-anchor" href="#follow-one-note">Follow One Note</a></h2>
-<p>Here is what happens when you type "buy milk" and click <strong>Add Note</strong>:</p>
+<p>É por isso que o aplicativo continua sustentável. Você, o Pi ou outra pessoa podem abri-lo daqui a um ano e saber onde procurar.</p>
+<h2 id="acompanhe-uma-nota"><a class="heading-anchor" href="#acompanhe-uma-nota">Acompanhe uma Nota</a></h2>
+<p>Aqui está o que acontece quando você digita "buy milk" e clica em <strong>Add Note</strong>:</p>
 <div class="mermaid">
 sequenceDiagram
     participant B as Browser + htmx
@@ -120,26 +120,26 @@ sequenceDiagram
     M->>B: the form again + the new note (a fragment)
 
 </div>
-<p>The route in <code>main.py</code> is short on purpose. It asks the logic whether the title is fine, asks the database to save it, and renders a fragment. Each piece does one thing. The next lessons open each piece in turn.</p>
-<h2 id="your-first-request"><a class="heading-anchor" href="#your-first-request">Your First Request</a></h2>
-<p>Back in the workbench chat, try a small, safe change:</p>
+<p>A rota em <code>main.py</code> é curta de propósito. Ela pergunta à lógica se o título está bom, pede ao banco de dados para salvá-lo e renderiza um fragmento. Cada peça faz uma única coisa. As próximas lições abrem cada peça, uma por uma.</p>
+<h2 id="sua-primeira-requisi-o"><a class="heading-anchor" href="#sua-primeira-requisi-o">Sua Primeira Requisição</a></h2>
+<p>De volta ao chat do workbench, tente uma alteração pequena e segura:</p>
 <p><em>"Change the app's name from Notes to My Notes, in English and Japanese (マイメモ)."</em></p>
-<p>Watch the "Pi sees:" line, wait for the answer, then open the task file (<a href="w03.html">W03</a>). Restart the server and reload the page to see it. If it says "Not verified", read why. Here the likely reason is that the tests pass without the change too: nothing tests the name yet. The fix is a follow-up request: <em>"Add a test that checks the page title says My Notes."</em></p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>Observe a linha "Pi sees:", aguarde a resposta e, em seguida, abra o arquivo de tarefa (<a href="w03.html">W03</a>). Reinicie o servidor e recarregue a página para vê-lo. Se disser "Not verified", leia o porquê. Aqui, o motivo provável é que os testes passam sem a alteração também: nada testa o nome ainda. A correção é uma solicitação de acompanhamento: <em>"Add a test that checks the page title says My Notes."</em></p>
+<h2 id="o-exerc-cio-desta-semana"><a class="heading-anchor" href="#o-exerc-cio-desta-semana">O Exercício desta Semana</a></h2>
 <ol>
-<li>Make your copy of the starter, run it, and run <code>uv run pytest</code> and <code>uv run pyright</code>.</li>
-<li>Add the folder to the workbench, click <strong>Create Roadmap</strong>, and look at the first commit with <code>git log --oneline</code>.</li>
-<li>Open each file in <code>app/</code> once. For each, write one sentence: what is it for?</li>
-<li>Send the "My Notes" request, then read its task file and its commit with <code>git log --oneline</code>.</li>
+<li>Faça sua cópia do starter, execute-a e rode <code>uv run pytest</code> e <code>uv run pyright</code>.</li>
+<li>Adicione a pasta ao workbench, clique em <strong>Create Roadmap</strong> e olhe o primeiro commit com <code>git log --oneline</code>.</li>
+<li>Abra cada arquivo em <code>app/</code> uma vez. Para cada um, escreva uma frase: para que ele serve?</li>
+<li>Envie a solicitação "My Notes", depois leia seu arquivo de tarefa e seu commit com <code>git log --oneline</code>.</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="pontos-principais"><a class="heading-anchor" href="#pontos-principais">Pontos Principais</a></h2>
 <ul>
-<li>Pi never starts from nothing: kit/new_project.py copies the starter, a working notes app with tests</li>
-<li>uv sync installs; Tailwind builds the CSS; uv run uvicorn app.main:app --reload runs it on port 8000</li>
-<li>uv run pytest and uv run pyright must pass before you change anything</li>
-<li>In the workbench: Add Existing Folder…, then Create Roadmap; the repository and its first commit come with the starter</li>
-<li>Each kind of thing has one home: routes in main.py, rules in logic/, data in db.py and migrations/, words in messages/</li>
+<li>O Pi nunca começa do zero: kit/new_project.py copia o starter, um aplicativo de notas funcional com testes</li>
+<li>uv sync instala; o Tailwind compila o CSS; uv run uvicorn app.main:app --reload o executa na porta 8000</li>
+<li>uv run pytest e uv run pyright devem passar antes de você alterar qualquer coisa</li>
+<li>No workbench: Add Existing Folder…, depois Create Roadmap; o repositório e seu primeiro commit vêm com o starter</li>
+<li>Cada tipo de coisa tem um único lugar: rotas em main.py, regras em logic/, dados em db.py e migrations/, palavras em messages/</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

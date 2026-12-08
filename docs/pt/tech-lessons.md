@@ -55,9 +55,9 @@ Rastreie cada mudança, colabore sem pisar no pé um do outro
 - [T19: Fundamentos de Git](lessons/t19.md) - A máquina do tempo: três áreas, commits, branches, desfazer sem medo.
 - [T20: GitHub e Colaboração](lessons/t20.md) - A oficina compartilhada: remotes, push/pull, GitHub Flow, pull requests.
 - [T41: Your GitHub Account](lessons/t41.md) - The key to the shared workshop: sign up, pick a username, turn on two-factor, public vs private.
-- [T42: Connect Your Computer to GitHub](lessons/t42.md) - The key for the door: the GitHub CLI, your name and email in git, SSH keys, fixing 'Permission denied'.
-- [T43: Your First Repository](lessons/t43.md) - From a folder on your computer to GitHub: .gitignore first, one command to publish, secrets kept out, a README.
-- [T48: Your First Website on GitHub Pages](lessons/t48.md) - Five steps from an empty folder to a live web address: create the repository, push a page, switch on Pages, check it, put the link in the description.
+- [T42: Conecte seu Computador ao GitHub](lessons/t42.md) - A chave para a porta: o GitHub CLI, seu nome e e-mail no git, chaves SSH, corrigindo 'Permission denied'.
+- [T43: Seu Primeiro Repositório](lessons/t43.md) - De uma pasta no seu computador para o GitHub: .gitignore primeiro, um comando para publicar, segredos protegidos, um README.
+- [T48: Seu Primeiro Site no GitHub Pages](lessons/t48.md) - Cinco passos de uma pasta vazia até um endereço web no ar: crie o repositório, envie uma página, ative o Pages, verifique-o, coloque o link na descrição.
 
 ## Fase 6: A Cozinha (Backend)
 
@@ -70,9 +70,9 @@ Servidores, APIs e bancos de dados
 - [T23: Banco JSON](lessons/t23.md) - O livro de receitas: ler/escrever arquivos, CRUD com JSON.
 - [T24: SQLite](lessons/t24.md) - O arquivo suspenso: SQL, tabelas, CRUD, schema, chaves estrangeiras.
 - [T25: Autenticação](lessons/t25.md) - A conferência de identidade: sessões, cookies, hashing de senha, login/logout.
-- [T44: Putting a Server Online](lessons/t44.md) - Your kitchen needs a building: your own machine with Tailscale Funnel, a small VPS with Caddy, or a platform. Costs, trade-offs, what changes in production.
-- [T45: A Python Server with FastAPI](lessons/t45.md) - The same kitchen in Python: uv, routes that return HTML and JSON, typed parameters, tests with TestClient.
-- [T46: HTML over the Wire with htmx](lessons/t46.md) - The kitchen sends finished plates: the server returns HTML pieces, htmx swaps them into the page. A FastAPI list with add and delete.
+- [T44: Colocando um Servidor Online](lessons/t44.md) - Sua cozinha precisa de um prédio: sua própria máquina com o Tailscale Funnel, uma pequena VPS com Caddy ou uma plataforma. Custos, concessões e o que muda em produção.
+- [T45: Um Servidor Python com FastAPI](lessons/t45.md) - A mesma cozinha em Python: uv, rotas que retornam HTML e JSON, parâmetros tipados, testes com TestClient.
+- [T46: HTML over the Wire com htmx](lessons/t46.md) - A cozinha envia pratos prontos: o servidor retorna pedaços de HTML, e o htmx os insere na página. Uma lista em FastAPI com adição e exclusão.
 
 ## Fase 7: O Chef Robô (IA)
 

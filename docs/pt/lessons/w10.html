@@ -48,12 +48,12 @@
           <a href="w11.html">Próxima</a>
         </div>
       </nav>
-      <h1 id="w10-two-languages-english-and-japanese"><a class="heading-anchor" href="#w10-two-languages-english-and-japanese">W10: Two Languages: English and Japanese</a></h1>
-<p class="lesson-intro">A museum that welcomes visitors from many countries does not paint its signs in one language and repaint them later. Each sign has a number, and there is a booklet for each language: sign 12 in the English booklet says "Ancient pottery", in the Japanese booklet "古代の陶器". Adding a language means writing one more booklet, not repainting the museum. Your app works like that from day one. Each piece of text has a <strong>key</strong>, and there is one dictionary file per language.</p>
-<h2 id="why-from-the-start"><a class="heading-anchor" href="#why-from-the-start">Why From the Start</a></h2>
-<p>Adding a second language to a finished app is painful: the words are scattered through every page, glued into the HTML. Many people this course is for read Japanese more comfortably than English, and many of their users do too. So in the stack, <strong>every visible word goes through one function, <code>t("key")</code></strong>, from the very first page. A Japanese app costs almost nothing extra.</p>
-<h2 id="the-two-dictionaries"><a class="heading-anchor" href="#the-two-dictionaries">The Two Dictionaries</a></h2>
-<p>The words live in <code>messages/en.json</code> and <code>messages/ja.json</code>. Same keys, different words:</p>
+      <h1 id="w10-dois-idiomas-ingl-s-e-japon-s"><a class="heading-anchor" href="#w10-dois-idiomas-ingl-s-e-japon-s">W10: Dois Idiomas: Inglês e Japonês</a></h1>
+<p class="lesson-intro">Um museu que recebe visitantes de muitos países não pinta seus placas em um idioma para depois pintá-las novamente. Cada placa tem um número, e há um folheto para cada idioma: a placa 12 no folheto em inglês diz "Ancient pottery", no folheto em japonês, "古代の陶器". Adicionar um idioma significa escrever mais um folheto, e não repintar o museu. Seu aplicativo funciona assim desde o primeiro dia. Cada pedaço de texto tem uma <strong>chave</strong>, e há um arquivo de dicionário por idioma.</p>
+<h2 id="por-que-desde-o-in-cio"><a class="heading-anchor" href="#por-que-desde-o-in-cio">Por Que Desde o Início</a></h2>
+<p>Adicionar um segundo idioma a um aplicativo finalizado é doloroso: as palavras estão espalhadas por cada página, coladas no HTML. Muitas das pessoas para quem este curso foi feito leem japonês com mais conforto do que inglês, e muitos de seus usuários também. Portanto, na stack, <strong>cada palavra visível passa por uma única função, <code>t("key")</code></strong>, desde a primeira página. Um aplicativo em japonês custa quase nada a mais.</p>
+<h2 id="os-dois-dicion-rios"><a class="heading-anchor" href="#os-dois-dicion-rios">Os Dois Dicionários</a></h2>
+<p>As palavras ficam em <code>messages/en.json</code> e <code>messages/ja.json</code>. Mesmas chaves, palavras diferentes:</p>
 <pre><code>{
  &quot;app.name&quot;: &quot;Notes&quot;,
  &quot;notes.add&quot;: &quot;Add Note&quot;,
@@ -66,62 +66,62 @@
  &quot;error.title_empty&quot;: &quot;何か書いてください。&quot;
 }
 </code></pre>
-<p>Keys are written like <code>area.thing</code>: <code>notes.add</code>, <code>error.title_empty</code>. They say where the word is used, so you can find it later.</p>
-<h2 id="t-in-a-template"><a class="heading-anchor" href="#t-in-a-template">t() in a Template</a></h2>
-<p>In every template, <code>t</code> is ready to use:</p>
+<p>As chaves são escritas como <code>area.thing</code>: <code>notes.add</code>, <code>error.title_empty</code>. Elas indicam onde a palavra é usada, para que você possa encontrá-la depois.</p>
+<h2 id="t-em-um-template"><a class="heading-anchor" href="#t-em-um-template">t() em um Template</a></h2>
+<p>Em cada template, <code>t</code> está pronto para ser usado:</p>
 <pre><code>&lt;button class=&quot;btn&quot;&gt;{{ t(&quot;notes.add&quot;) }}&lt;/button&gt;
 </code></pre>
-<p>An English visitor sees "Add Note"; a Japanese visitor sees "メモを追加". The template is the same file.</p>
-<p>Words can have blanks too. If a message is <code>"Hello, {name}"</code>, the template writes <code>{{ t("greeting", name=user) }}</code>. In Japanese the blank can sit wherever Japanese grammar wants it: <code>"{name}さん、こんにちは"</code>. That is why you never build sentences by gluing pieces together in the code: the order of words changes between languages.</p>
-<h2 id="how-the-language-is-chosen"><a class="heading-anchor" href="#how-the-language-is-chosen">How the Language Is Chosen</a></h2>
-<p>In <code>app/i18n.py</code>, the function <code>choose</code> decides, in this order:</p>
+<p>Um visitante em inglês vê "Add Note"; um visitante em japonês vê "メモを追加". O template é o mesmo arquivo.</p>
+<p>As palavras também podem ter lacunas. Se uma mensagem for <code>"Hello, {name}"</code>, o template escreve <code>{{ t("greeting", name=user) }}</code>. Em japonês, a lacuna pode ficar onde a gramática japonesa desejar: <code>"{name}さん、こんにちは"</code>. É por isso que você nunca constrói frases colando pedaços no código: a ordem das palavras muda entre os idiomas.</p>
+<h2 id="como-o-idioma-escolhido"><a class="heading-anchor" href="#como-o-idioma-escolhido">Como o Idioma é Escolhido</a></h2>
+<p>Em <code>app/i18n.py</code>, a função <code>choose</code> decide, nesta ordem:</p>
 <ol>
-<li><strong>The person's choice.</strong> The 日本語 and English buttons at the top post to <code>/language</code>, which saves a cookie called <code>lang</code> for a year and reloads the page.</li>
-<li><strong>The browser's language.</strong> If there is no cookie, the app reads the <code>Accept-Language</code> header the browser sends, and takes the first language it knows.</li>
-<li><strong>English</strong>, if nothing else matches.</li>
+<li><strong>A escolha da pessoa.</strong> Os botões 日本語 e English no topo enviam uma requisição POST para <code>/language</code>, que salva um cookie chamado <code>lang</code> por um ano e recarrega a página.</li>
+<li><strong>O idioma do navegador.</strong> Se não houver cookie, o aplicativo lê o cabeçalho <code>Accept-Language</code> enviado pelo navegador e pega o primeiro idioma que conhece.</li>
+<li><strong>Inglês</strong>, se nada mais corresponder.</li>
 </ol>
-<p>The person's choice always wins over the browser. The starter has a test for exactly that, in <code>tests/test_app.py</code>: a browser that prefers Japanese, but a person who clicked English, gets English.</p>
-<p>If a key is missing in Japanese, <code>translate</code> falls back to the English text, then to the key itself. The page never breaks, but a missing word shows up in English, which is a bug to fix.</p>
-<h2 id="the-test-that-keeps-both-in-step"><a class="heading-anchor" href="#the-test-that-keeps-both-in-step">The Test That Keeps Both in Step</a></h2>
-<p><code>tests/test_i18n.py</code> checks two things every time the tests run:</p>
+<p>A escolha da pessoa sempre vence o navegador. O projeto inicial tem um teste exatamente para isso, em <code>tests/test_app.py</code>: um navegador que prefere japonês, mas uma pessoa que clicou em inglês, recebe inglês.</p>
+<p>Se uma chave estiver faltando em japonês, <code>translate</code> recorre ao texto em inglês e, em seguida, à própria chave. A página nunca quebra, mas uma palavra ausente aparece em inglês, o que é um bug a ser corrigido.</p>
+<h2 id="o-teste-que-mant-m-ambos-sincronizados"><a class="heading-anchor" href="#o-teste-que-mant-m-ambos-sincronizados">O Teste que Mantém Ambos Sincronizados</a></h2>
+<p><code>tests/test_i18n.py</code> verifica duas coisas toda vez que os testes são executados:</p>
 <ul>
-<li>Every language file has <strong>exactly the same keys</strong>.</li>
-<li>Every <code>t("...")</code> key used in a template <strong>exists</strong> in English.</li>
+<li>Cada arquivo de idioma tem <strong>exatamente as mesmas chaves</strong>.</li>
+<li>Cada chave <code>t("...")</code> usada em um template <strong>existe</strong> em inglês.</li>
 </ul>
-<p>So if Pi adds a button with <code>t("notes.edit")</code> but forgets <code>ja.json</code>, the tests fail. This is the harness's Red and Green working for languages too (<a href="w03.html">W03</a>). Pi Workbench will do this step for you soon: a check after every edit that also finds visible text written straight into a template, without <code>t()</code>.</p>
-<h2 id="adding-a-word"><a class="heading-anchor" href="#adding-a-word">Adding a Word</a></h2>
-<p>Three steps, always together:</p>
+<p>Portanto, se o Pi adicionar um botão com <code>t("notes.edit")</code>, mas esquecer o <code>ja.json</code>, os testes falham. Este é o Vermelho e Verde do harness funcionando para idiomas também (<a href="w03.html">W03</a>). O Pi Workbench fará esta etapa para você em breve: uma verificação após cada edição que também encontra texto visível escrito diretamente em um template, sem <code>t()</code>.</p>
+<h2 id="adicionando-uma-palavra"><a class="heading-anchor" href="#adicionando-uma-palavra">Adicionando uma Palavra</a></h2>
+<p>Três passos, sempre juntos:</p>
 <ol>
-<li>Use the key in the template: <code>{{ t("notes.edit") }}</code>.</li>
-<li>Add it to <code>messages/en.json</code>: <code>"notes.edit": "Edit"</code>.</li>
-<li>Add it to <code>messages/ja.json</code>: <code>"notes.edit": "編集"</code>.</li>
+<li>Use a chave no template: <code>{{ t("notes.edit") }}</code>.</li>
+<li>Adicione-a a <code>messages/en.json</code>: <code>"notes.edit": "Edit"</code>.</li>
+<li>Adicione-a a <code>messages/ja.json</code>: <code>"notes.edit": "編集"</code>.</li>
 </ol>
-<p>When you ask Pi for a change with new words, say so, and give the Japanese if you know it:</p>
-<p><em>"Add an Edit button next to Delete. In Japanese it says 編集."</em></p>
-<p>If you do not know the Japanese, Pi will write some. Machine translation is fine for a first version; ask a Japanese speaker to read it before you ship. The same goes for error messages: they are words too, so the logic returns a key (like <code>error.title_empty</code>, see <a href="w09.html">W09</a>) and the page translates it.</p>
-<h2 id="small-things-that-matter"><a class="heading-anchor" href="#small-things-that-matter">Small Things That Matter</a></h2>
+<p>Quando pedir uma alteração ao Pi com novas palavras, diga isso e forneça a tradução em japonês se a conhecer:</p>
+<p><em>"Adicione um botão Edit ao lado de Delete. Em japonês, escreve-se 編集."</em></p>
+<p>Se você não souber o japonês, o Pi escreverá algo. A tradução automática é boa para uma primeira versão; peça a um falante de japonês para ler antes de publicar. O mesmo vale para mensagens de erro: elas também são palavras, então a lógica retorna uma chave (como <code>error.title_empty</code>, veja <a href="w09.html">W09</a>) e a página a traduz.</p>
+<h2 id="pequenas-coisas-que-importam"><a class="heading-anchor" href="#pequenas-coisas-que-importam">Pequenas Coisas que Importam</a></h2>
 <ul>
-<li><code>&lt;html lang="..."&gt;</code> in <code>base.html</code> is set to the chosen language, so screen readers and browsers pronounce and format correctly.</li>
-<li>Japanese text has no spaces between words, so long lines wrap differently. Check your pages in Japanese at phone width.</li>
-<li>Dates are written differently too (15 Oct 2026 or 2026年10月15日): ask Pi to format them per language.</li>
+<li><code>&lt;html lang="..."&gt;</code> em <code>base.html</code> é definido como o idioma escolhido, para que leitores de tela e navegadores pronunciem e formatem corretamente.</li>
+<li>O texto em japonês não tem espaços entre as palavras, portanto, linhas longas quebram de maneira diferente. Verifique suas páginas em japonês na largura de um telefone.</li>
+<li>As datas também são escritas de forma diferente (15 Oct 2026 ou 2026年10月15日): peça ao Pi para formatá-las por idioma.</li>
 </ul>
-<h2 id="the-rest-of-this-school"><a class="heading-anchor" href="#the-rest-of-this-school">The Rest of This School</a></h2>
-<p>This site is in English, Japanese and Portuguese, and it is built the same way: the English is the source, and the other languages sit beside it. <a href="t40.html">T40</a> tells the story of a real English and Japanese site, including how to break Japanese lines nicely.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<h2 id="o-resto-destes-estudos"><a class="heading-anchor" href="#o-resto-destes-estudos">O Resto Destes Estudos</a></h2>
+<p>Este site está em inglês, japonês e português, e foi construído da mesma maneira: o inglês é a fonte, e os outros idiomas ficam ao lado. <a href="t40.html">T40</a> conta a história de um site real em inglês e japonês, incluindo como quebrar linhas em japonês de forma agradável.</p>
+<h2 id="o-exerc-cio-desta-semana"><a class="heading-anchor" href="#o-exerc-cio-desta-semana">O Exercício desta Semana</a></h2>
 <ol>
-<li>Open both message files side by side. Find each key in the templates.</li>
-<li>Click 日本語 in your app, then clear the site's cookies and set your browser to prefer Japanese. Does the app still open in Japanese?</li>
-<li>Ask Pi for the Edit button with its Japanese word. Check all three places changed.</li>
-<li>Remove one key from <code>ja.json</code> by hand and run <code>uv run pytest</code>. Read the failure, then put the key back.</li>
+<li>Abra ambos os arquivos de mensagens lado a lado. Encontre cada chave nos templates.</li>
+<li>Clique em 日本語 no seu aplicativo, limpe os cookies do site e configure seu navegador para preferir japonês. O aplicativo ainda abre em japonês?</li>
+<li>Peça ao Pi o botão Edit com sua palavra em japonês. Verifique se todos os três lugares foram alterados.</li>
+<li>Remova uma chave de <code>ja.json</code> manualmente e execute <code>uv run pytest</code>. Leia a falha e, em seguida, coloque a chave de volta.</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="conclus-es-principais"><a class="heading-anchor" href="#conclus-es-principais">Conclusões Principais</a></h2>
 <ul>
-<li>Every visible word goes through t("key"); the words live in messages/en.json and messages/ja.json with the same keys</li>
-<li>The language comes from the person's choice (a cookie), else the browser's Accept-Language, else English</li>
-<li>Never glue sentences together in code: use blanks like {name}, because word order changes between languages</li>
-<li>test_i18n.py fails when a language misses a key or a template uses an unknown key</li>
-<li>A new word means three changes together: the template, en.json and ja.json</li>
+<li>Cada palavra visível passa por t("key"); as palavras ficam em messages/en.json e messages/ja.json com as mesmas chaves</li>
+<li>O idioma vem da escolha da pessoa (um cookie), senão do Accept-Language do navegador, senão do inglês</li>
+<li>Nunca cole frases no código: use lacunas como {name}, porque a ordem das palavras muda entre os idiomas</li>
+<li>test_i18n.py falha quando falta uma chave em um idioma ou um template usa uma chave desconhecida</li>
+<li>Uma nova palavra significa três alterações juntas: o template, en.json e ja.json</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

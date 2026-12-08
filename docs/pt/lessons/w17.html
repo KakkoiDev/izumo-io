@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Logins and Accounts - KakkoiSchool</title>
+  <title>Logins e Contas - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,19 +48,19 @@
           <a href="w18.html">Próxima</a>
         </div>
       </nav>
-      <h1 id="w17-logins-and-accounts"><a class="heading-anchor" href="#w17-logins-and-accounts">W17: Logins and Accounts</a></h1>
-<p class="lesson-intro">An office building has two checks. At the front door, a guard looks at your badge: <em>who are you?</em> Upstairs, each door has its own lock: <em>may you enter this room?</em> Your app needs both once more than one person uses it: <strong>authentication</strong> (who you are) and <strong>authorization</strong> (what you may do). Logins are the part of an app to build most carefully.</p>
-<h2 id="first-your-app-is-open-right-now"><a class="heading-anchor" href="#first-your-app-is-open-right-now">First: Your App Is Open Right Now</a></h2>
-<p>The starter has no login. On your own computer that is fine. But the moment you share it with <code>tailscale funnel</code> (<a href="w16.html">W16</a>), <strong>anyone with the address can read, add and delete notes.</strong> Before sharing a real app publicly, decide who should get in.</p>
-<h2 id="do-you-need-accounts"><a class="heading-anchor" href="#do-you-need-accounts">Do You Need Accounts?</a></h2>
-<p>Often, no. Ask:</p>
+      <h1 id="w17-logins-e-contas"><a class="heading-anchor" href="#w17-logins-e-contas">W17: Logins e Contas</a></h1>
+<p class="lesson-intro">Um prédio de escritórios tem duas verificações. Na porta da frente, um segurança olha o seu crachá: <em>quem é você?</em> No andar de cima, cada porta tem sua própria fechadura: <em>você pode entrar nesta sala?</em> Seu aplicativo precisa de ambas assim que mais de uma pessoa o utiliza: <strong>autenticação</strong> (quem você é) e <strong>autorização</strong> (o que você pode fazer). Logins são a parte de um aplicativo que deve ser construída com mais cuidado.</p>
+<h2 id="primeiro-seu-aplicativo-est-aberto-agora-mesmo"><a class="heading-anchor" href="#primeiro-seu-aplicativo-est-aberto-agora-mesmo">Primeiro: Seu Aplicativo Está Aberto Agora Mesmo</a></h2>
+<p>O inicializador não tem login. No seu próprio computador, tudo bem. Mas no momento em que você o compartilha com o <code>tailscale funnel</code> (<a href="w16.html">W16</a>), <strong>qualquer pessoa com o endereço pode ler, adicionar e excluir notas.</strong> Antes de compartilhar um aplicativo real publicamente, decida quem deve ter acesso.</p>
+<h2 id="voc-precisa-de-contas"><a class="heading-anchor" href="#voc-precisa-de-contas">Você Precisa de Contas?</a></h2>
+<p>Frequentemente, não. Pergunte:</p>
 <ul>
-<li><strong>Only you, on your own devices?</strong> Use <code>tailscale serve</code> instead of Funnel (<a href="w13.html">W13</a>). Only devices signed in to your Tailscale network can open it. That is already a strong login, and you wrote no code. (The workbench uses exactly this for your phone.)</li>
-<li><strong>No shared data at all?</strong> An app with no server (<a href="w14.html">W14</a>) keeps each person's data on their own device. No accounts needed.</li>
-<li><strong>Several people, each with their own data, or different permissions?</strong> Then you need accounts. Read on.</li>
+<li><strong>Apenas você, nos seus próprios dispositivos?</strong> Use <code>tailscale serve</code> em vez de Funnel (<a href="w13.html">W13</a>). Apenas dispositivos conectados à sua rede Tailscale podem abri-lo. Isso já é um login forte, e você não escreveu nenhum código. (A bancada de trabalho usa exatamente isso para o seu telefone.)</li>
+<li><strong>Nenhum dado compartilhado?</strong> Um aplicativo sem servidor (<a href="w14.html">W14</a>) mantém os dados de cada pessoa no seu próprio dispositivo. Nenhuma conta necessária.</li>
+<li><strong>Várias pessoas, cada uma com seus próprios dados, ou permissões diferentes?</strong> Então você precisa de contas. Continue lendo.</li>
 </ul>
-<h2 id="how-a-login-works"><a class="heading-anchor" href="#how-a-login-works">How a Login Works</a></h2>
-<p><a href="t25.html">T25: Authentication</a> shows the pieces, in JavaScript. The ideas are the same in Python:</p>
+<h2 id="como-funciona-um-login"><a class="heading-anchor" href="#como-funciona-um-login">Como Funciona um Login</a></h2>
+<p><a href="t25.html">T25: Authentication</a> mostra as peças, em JavaScript. As ideias são as mesmas em Python:</p>
 <div class="mermaid">
 sequenceDiagram
     participant B as Browser
@@ -74,42 +74,42 @@ sequenceDiagram
 
 </div>
 <ol>
-<li><strong>Never store passwords.</strong> Store a <strong>hash</strong>: a one-way scramble. At login, scramble what was typed the same way and compare. If your database leaks, the passwords do not. Use a slow, salted hash made for passwords (Python's standard library has <code>hashlib.scrypt</code>), never a fast one like plain SHA-256.</li>
-<li><strong>A session</strong> is a long random id the server remembers ("this id is Ana, until Friday"). The browser keeps it in a cookie and sends it with every request. The cookie should be <code>HttpOnly</code> (page scripts cannot read it), <code>Secure</code> (HTTPS only) and <code>SameSite=Lax</code>.</li>
-<li><strong>HTTPS always.</strong> A password sent over plain <code>http://</code> can be read on the way. All three hosting ways in W16 give you HTTPS.</li>
+<li><strong>Nunca armazene senhas.</strong> Armazene um <strong>hash</strong>: uma embaralhação de mão única. No login, embaralhe o que foi digitado da mesma forma e compare. Se o seu banco de dados vazar, as senhas não vazarão. Use um hash lento com salt feito para senhas (a biblioteca padrão do Python tem <code>hashlib.scrypt</code>), nunca um rápido como o SHA-256 puro.</li>
+<li><strong>Uma sessão</strong> é um ID longo e aleatório que o servidor lembra ("este ID é a Ana, até sexta-feira"). O navegador o mantém em um cookie e o envia a cada requisição. O cookie deve ser <code>HttpOnly</code> (scripts de página não podem lê-lo), <code>Secure</code> (somente HTTPS) e <code>SameSite=Lax</code>.</li>
+<li><strong>HTTPS sempre.</strong> Uma senha enviada por <code>http://</code> puro pode ser lida no caminho. As três formas de hospedagem em W16 fornecem HTTPS.</li>
 </ol>
-<h2 id="authorization-each-door-has-a-lock"><a class="heading-anchor" href="#authorization-each-door-has-a-lock">Authorization: Each Door Has a Lock</a></h2>
-<p>Knowing it is Ana is not enough. Every route that reads or changes data must check that <strong>this</strong> note belongs to <strong>Ana</strong>. The classic bug: <code>DELETE /notes/7</code> deletes note 7, whoever asks. The fix is in the data, not the page: in <code>app/db.py</code>, each query also says <code>where owner = ?</code>. Hiding a button is not security; the route must refuse.</p>
-<p>Some apps also need <strong>roles</strong>: an admin may delete anyone's post, a member only their own. A role is a column on the user, checked by the route.</p>
-<h2 id="csrf-the-forged-form"><a class="heading-anchor" href="#csrf-the-forged-form">CSRF: the Forged Form</a></h2>
-<p>Here is an attack few beginners know. Ana is logged in to your app. She visits a bad website, which secretly sends a form to <em>your</em> app's <code>/notes/7</code> delete route. Her browser attaches her session cookie, and your app obeys. That is <strong>CSRF</strong> (cross-site request forgery).</p>
-<p>The defences: the <code>SameSite=Lax</code> cookie above blocks most of it, and a <strong>CSRF token</strong> (a secret value in each form, checked by the server) blocks the rest. With htmx, the token travels in a header on every request.</p>
-<h2 id="simpler-than-passwords"><a class="heading-anchor" href="#simpler-than-passwords">Simpler Than Passwords</a></h2>
-<p>Passwords are a burden: people forget them and reuse them. Two modern options avoid them:</p>
+<h2 id="autoriza-o-cada-porta-tem-uma-fechadura"><a class="heading-anchor" href="#autoriza-o-cada-porta-tem-uma-fechadura">Autorização: Cada Porta Tem uma Fechadura</a></h2>
+<p>Saber que é a Ana não basta. Cada rota que lê ou altera dados deve verificar se <strong>esta</strong> nota pertence à <strong>Ana</strong>. O bug clássico: <code>DELETE /notes/7</code> exclui a nota 7, seja quem for que pedir. A correção está nos dados, não na página: em <code>app/db.py</code>, cada consulta também diz <code>where owner = ?</code>. Ocultar um botão não é segurança; a rota deve recusar.</p>
+<p>Alguns aplicativos também precisam de <strong>papéis (roles)</strong>: um administrador pode excluir a postagem de qualquer pessoa, um membro apenas a sua própria. Um papel é uma coluna no usuário, verificada pela rota.</p>
+<h2 id="csrf-o-formul-rio-falsificado"><a class="heading-anchor" href="#csrf-o-formul-rio-falsificado">CSRF: O Formulário Falsificado</a></h2>
+<p>Aqui está um ataque que poucos iniciantes conhecem. A Ana está logada no seu aplicativo. Ela visita um site malicioso, que envia secretamente um formulário para a rota de exclusão <code>/notes/7</code> do <em>seu</em> aplicativo. O navegador dela anexa o cookie de sessão dela, e seu aplicativo obedece. Isso é <strong>CSRF</strong> (falsificação de solicitação entre sites).</p>
+<p>As defesas: o cookie <code>SameSite=Lax</code> mencionado acima bloqueia a maior parte, e um <strong>token CSRF</strong> (um valor secreto em cada formulário, verificado pelo servidor) bloqueia o resto. Com o htmx, o token viaja em um cabeçalho (header) em cada requisição.</p>
+<h2 id="mais-simples-do-que-senhas"><a class="heading-anchor" href="#mais-simples-do-que-senhas">Mais Simples do Que Senhas</a></h2>
+<p>Senhas são um fardo: as pessoas as esquecem e as reutilizam. Duas opções modernas evitam isso:</p>
 <ul>
-<li><strong>An email link:</strong> type your email, click the one-time link you receive.</li>
-<li><strong>Passkeys:</strong> the phone or computer proves who you are with a fingerprint or face, and no secret ever crosses the network.</li>
+<li><strong>Um link por e-mail:</strong> digite seu e-mail, clique no link de uso único que você recebe.</li>
+<li><strong>Chaves de acesso (Passkeys):</strong> o telefone ou computador prova quem você é com uma impressão digital ou rosto, e nenhum segredo cruza a rede.</li>
 </ul>
-<p>Pi Workbench will do this step for you soon: a sign-in block for the stack (passkeys or an email link, sessions, roles, and CSRF protection for htmx forms), written once, tested, and reused by every project.</p>
-<h2 id="building-it-today-carefully"><a class="heading-anchor" href="#building-it-today-carefully">Building It Today, Carefully</a></h2>
-<p>Login code is where a small mistake becomes a real harm to real people. If you build one now, keep it small and check everything:</p>
-<p><em>"Add accounts: sign up and log in with email and password. Hash passwords with hashlib.scrypt and a random salt. Sessions in a sessions table with a random id in an HttpOnly, Secure, SameSite=Lax cookie. Each note has an owner, and every query filters by it. Add tests that one user cannot see or delete another user's notes."</em></p>
-<p>Then read the tests first. The test "Ben cannot delete Ana's note" is the one that matters most. Ask a friend who knows security to read the code before real people sign up. And never put a real password into the chat or a test: use made-up ones.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>O Pi Workbench fará esta etapa para você em breve: um bloco de login para a pilha (passkeys ou um link por e-mail, sessões, papéis e proteção CSRF para formulários htmx), escrito uma vez, testado e reutilizado por cada projeto.</p>
+<h2 id="construindo-hoje-com-cuidado"><a class="heading-anchor" href="#construindo-hoje-com-cuidado">Construindo Hoje, com Cuidado</a></h2>
+<p>O código de login é onde um pequeno erro se torna um dano real a pessoas reais. Se você construir um agora, mantenha-o pequeno e verifique tudo:</p>
+<p><em>"Adicionar contas: cadastre-se e faça login com e-mail e senha. Faça o hash das senhas com hashlib.scrypt e um salt aleatório. Sessões em uma tabela de sessões com um ID aleatório em um cookie HttpOnly, Secure, SameSite=Lax. Cada nota tem um proprietário e cada consulta faz o filtro por ele. Adicione testes de que um usuário não pode ver ou excluir as notas de outro usuário."</em></p>
+<p>Então leia os testes primeiro. O teste "Ben não pode excluir a nota da Ana" é o que mais importa. Peça a um amigo que entenda de segurança para ler o código antes que pessoas reais se cadastrem. E nunca coloque uma senha real no chat ou em um teste: use senhas fictícias.</p>
+<h2 id="o-exerc-cio-desta-semana"><a class="heading-anchor" href="#o-exerc-cio-desta-semana">O Exercício desta Semana</a></h2>
 <ol>
-<li>Read <a href="t25.html">T25</a>.</li>
-<li>For your app, answer: who should get in? Which of the three cases above is it?</li>
-<li>Share your app with <code>tailscale serve</code> and check that a device outside your Tailscale network cannot open it.</li>
-<li>Explain CSRF to a friend in three sentences, using the forged form story.</li>
+<li>Leia <a href="t25.html">T25</a>.</li>
+<li>Para o seu aplicativo, responda: quem deve entrar? Qual dos três casos acima é o seu?</li>
+<li>Compartilhe seu aplicativo com <code>tailscale serve</code> e verifique se um dispositivo fora da sua rede Tailscale não pode abri-lo.</li>
+<li>Explique CSRF para um amigo em três frases, usando a história do formulário falsificado.</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="pontos-principais"><a class="heading-anchor" href="#pontos-principais">Pontos Principais</a></h2>
 <ul>
-<li>Authentication asks who you are; authorization asks what you may do. Every data route needs both</li>
-<li>A shared app with no login lets anyone change everything: decide who gets in before you share</li>
-<li>Only you? tailscale serve is already a login. No shared data? No accounts needed</li>
-<li>Store slow, salted password hashes, never passwords; sessions in HttpOnly, Secure, SameSite cookies; HTTPS always</li>
-<li>Check ownership in every query, and protect forms against CSRF</li>
+<li>A autenticação pergunta quem você é; a autorização pergunta o que você pode fazer. Toda rota de dados precisa de ambas</li>
+<li>Um aplicativo compartilhado sem login permite que qualquer pessoa altere tudo: decida quem entra antes de compartilhar</li>
+<li>Apenas você? O tailscale serve já é um login. Sem dados compartilhados? Nenhuma conta necessária</li>
+<li>Armazene hashes de senha lentos com salt, nunca senhas; sessões em cookies HttpOnly, Secure, SameSite; HTTPS sempre</li>
+<li>Verifique a propriedade em cada consulta e proteja os formulários contra CSRF</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

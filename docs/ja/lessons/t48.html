@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Your First Website on GitHub Pages - KakkoiSchool</title>
+  <title>GitHub Pages での初めてのウェブサイト - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,21 +48,21 @@
           
         </div>
       </nav>
-      <h1 id="t48-your-first-website-on-github-pages"><a class="heading-anchor" href="#t48-your-first-website-on-github-pages">T48: Your First Website on GitHub Pages</a></h1>
-<p class="lesson-intro">A website is a pile of files that a computer hands to anyone who asks. Usually you rent that computer. GitHub Pages is the free version: you keep your files in a GitHub repository, flip one switch, and GitHub hands them out for you at <code>https://your-username.github.io/your-repo/</code>. Think of a shop window: you arrange the display once, and everyone who walks past sees it. This lesson does it five times over, one small step at a time, and every step is shown twice: on screen in the browser, and in the terminal.</p>
-<p>You need a GitHub account (<a href="t41.html">T41</a>), the GitHub CLI logged in and connected to git (<a href="t42.html">T42</a>), and a folder you can turn into a repository (<a href="t43.html">T43</a>). The lesson uses a real demo that exists today: the repository <a href="https://github.com/KakkoiDev/gh-pages-demo" target="_blank" rel="noopener">KakkoiDev/gh-pages-demo</a> and its live page at <a href="https://kakkoidev.github.io/gh-pages-demo/" target="_blank" rel="noopener">kakkoidev.github.io/gh-pages-demo</a>. Wherever you see <code>KakkoiDev</code>, type your own username. Your hashes, times and file sizes will differ from the videos.</p>
-<h2 id="the-plan"><a class="heading-anchor" href="#the-plan">The Plan</a></h2>
+      <h1 id="t48-github-pages-での初めてのウェブサイト"><a class="heading-anchor" href="#t48-github-pages-での初めてのウェブサイト">T48: GitHub Pages での初めてのウェブサイト</a></h1>
+<p class="lesson-intro">ウェブサイトとは、コンピュータが要求された人に渡すファイルの束です。通常、そのコンピュータは有料でレンタルします。GitHub Pages はその無料バージョンであり、ファイルを GitHub リポジトリに保存し、1 つのスイッチをオンにするだけで、<code>https://your-username.github.io/your-repo/</code> という URL で GitHub がファイルを配信してくれます。ショップのウィンドウを思い浮かべてください。一度ディスプレイを整えれば、通りかかる人は全員それを見ることができます。このレッスンでは、小さなステップを 1 つずつ実行しながら、これを 5 回繰り返します。それぞれのステップは、ブラウザ画面とターミナルの両方で 2 回ずつ示されます。</p>
+<p>必要なものは、GitHub アカウント（<a href="t41.html">T41</a>）、git にログインして接続された GitHub CLI（<a href="t42.html">T42</a>）、およびリポジトリに変換できるフォルダ（<a href="t43.html">T43</a>）です。このレッスンでは、現在実際に存在するデモであるリポジトリ <a href="https://github.com/KakkoiDev/gh-pages-demo" target="_blank" rel="noopener">KakkoiDev/gh-pages-demo</a> とその公開ページ <a href="https://kakkoidev.github.io/gh-pages-demo/" target="_blank" rel="noopener">kakkoidev.github.io/gh-pages-demo</a> を使用します。<code>KakkoiDev</code> と書かれている箇所はすべて、ご自身のユーザー名に置き換えてください。ハッシュ値、時刻、ファイルサイズは動画とは異なります。</p>
+<h2 id="計画"><a class="heading-anchor" href="#計画">計画</a></h2>
 <div class="mermaid">
 flowchart LR
-    A[1. Create<br/>the repository] --> B[2. Push<br/>your page]
-    B --> C[3. Switch on<br/>GitHub Pages]
-    C --> D[4. Check<br/>the page]
-    D --> E[5. Put the link<br/>in the description]
+    A[1. リポジトリを<br/>作成する] --> B[2. ページを<br/>プッシュする]
+    B --> C[3. GitHub Pagesを<br/>オンにする]
+    C --> D[4. ページを<br/>確認する]
+    D --> E[5. 説明に<br/>リンクを貼る]
 
 </div>
-<p>Each step has two ways to do it. The <strong>terminal</strong> way is a command you can copy, repeat and one day automate. The <strong>screen</strong> way is what you click in the browser. Both end in the same place. Watch the one you prefer, and try the other once.</p>
-<h2 id="the-page-you-will-publish"><a class="heading-anchor" href="#the-page-you-will-publish">The Page You Will Publish</a></h2>
-<p>Make a folder called <code>gh-pages-demo</code> with two files. The first is <code>index.html</code>. The name matters: when someone opens your address, GitHub Pages looks for a file called exactly <code>index.html</code> at the top of the repository and shows it.</p>
+<p>各ステップには 2 つの実行方法があります。<strong>ターミナル</strong>を使った方法は、コピーして繰り返し実行でき、いつかは自動化できるコマンドです。<strong>画面</strong>を使った方法は、ブラウザ上でクリックして操作する方法です。どちらの方法でも同じ結果になります。好みのほうを見て、もう一方の方法も一度試してみてください。</p>
+<h2 id="公開するページ"><a class="heading-anchor" href="#公開するページ">公開するページ</a></h2>
+<p><code>gh-pages-demo</code> という名前のフォルダを作り、2 つのファイルを作成します。1つ目は <code>index.html</code> です。名前が重要です。誰かがあなたのウェブアドレスを開いたとき、GitHub Pages はリポジトリのルートにある <code>index.html</code> という正確な名前のファイルを探してそれを表示します。</p>
 <pre><code>&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
@@ -83,32 +83,32 @@ flowchart LR
 &lt;/body&gt;
 &lt;/html&gt;
 </code></pre>
-<p>The second is <code>README.md</code>, the note GitHub shows on the repository page (<a href="t43.html">T43</a>):</p>
+<p>2つ目は <code>README.md</code> です。これはリポジトリのページに GitHub が表示するメモです（<a href="t43.html">T43</a>）：</p>
 <pre><code># gh-pages-demo
 
 A one-page demo site for the KakkoiSchool GitHub Pages lesson.
 </code></pre>
-<p>Open <code>index.html</code> in your browser first. If it looks right on your own computer, it will look the same online.</p>
-<h2 id="step-1-create-the-repository"><a class="heading-anchor" href="#step-1-create-the-repository">Step 1: Create the Repository</a></h2>
-<p>A <strong>repository</strong> is a project folder that lives on GitHub. Pages publishes one repository at a time, so the page gets its own.</p>
-<p><strong>Terminal.</strong> Open a terminal and run:</p>
+<p>最初に <code>index.html</code> をブラウザで開きましょう。自分のコンピュータ上で正しく表示されるなら、オンラインでも同じように表示されます。</p>
+<h2 id="ステップ-1-リポジトリを作成する"><a class="heading-anchor" href="#ステップ-1-リポジトリを作成する">ステップ 1: リポジトリを作成する</a></h2>
+<p><strong>リポジトリ</strong>とは、GitHub 上に存在するプロジェクトフォルダのことです。Pages は一度に 1 つのリポジトリを公開するため、専用のリポジトリが必要になります。</p>
+<p><strong>ターミナル。</strong> ターミナルを開き、以下を実行します：</p>
 <pre><code>gh repo create gh-pages-demo --public
 </code></pre>
 <ul>
-<li><code>gh-pages-demo</code> is the name. It becomes part of your web address, so use lowercase letters, numbers and hyphens.</li>
-<li><code>--public</code> lets everyone see it. On the free plan, GitHub Pages only works for public repositories, so do not use <code>--private</code> here.</li>
+<li><code>gh-pages-demo</code> は名前です。ウェブアドレスの一部になるため、小文字、数字、ハイフンを使用してください。</li>
+<li><code>--public</code> は、誰でも見られるようにするための設定です。無料プランでは、GitHub Pages はパブリックリポジトリでしか機能しないため、ここでは <code>--private</code> を使用しないでください。</li>
 </ul>
-<p>gh prints the new repository's address. To double-check that it really is public, ask GitHub:</p>
+<p>gh は新しいリポジトリのアドレスを表示します。本当にパブリックになっているか二重確認するには、GitHub に問い合わせます：</p>
 <pre><code>gh api repos/KakkoiDev/gh-pages-demo --jq .private
 </code></pre>
-<p><code>false</code> means not private, so public.</p>
+<p><code>false</code> はプライベートではない（つまりパブリックである）ことを意味します。</p>
 <video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step1-terminal.mp4#t=0.1"></video>
 
-<p><strong>Screen.</strong> In the browser, click the <strong>+</strong> at the top right of github.com, then <strong>New repository</strong>. Type the name, choose <strong>Public</strong>, and click <strong>Create repository</strong>. The video below shows the page you end up on: the repository name with a <strong>Public</strong> badge, and the <strong>Code</strong> menu, which holds the address of the repository.</p>
+<p><strong>画面。</strong> ブラウザで github.com の右上にある <strong>+</strong> をクリックし、<strong>New repository</strong> をクリックします。名前を入力し、<strong>Public</strong> を選択して、<strong>Create repository</strong> をクリックします。以下の動画は、到達するページを示しています。リポジトリ名に <strong>Public</strong> バッジが表示され、リポジトリのアドレスが格納されている <strong>Code</strong> メニューがあります。</p>
 <video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step1-screen.mp4#t=0.1"></video>
 
-<h2 id="step-2-push-your-project"><a class="heading-anchor" href="#step-2-push-your-project">Step 2: Push Your Project</a></h2>
-<p>The repository exists but is empty. Now you send your folder to it. In the terminal, inside the <code>gh-pages-demo</code> folder with your two files:</p>
+<h2 id="ステップ-2-プロジェクトをプッシュする"><a class="heading-anchor" href="#ステップ-2-プロジェクトをプッシュする">ステップ 2: プロジェクトをプッシュする</a></h2>
+<p>リポジトリは存在しますが、今は空です。ここにフォルダを送信します。ターミナルで、2 つのファイルが入った <code>gh-pages-demo</code> フォルダ内に移動し、以下を実行します：</p>
 <pre><code>git init -b main
 git add .
 git commit -m &quot;My first page&quot;
@@ -116,71 +116,71 @@ git remote add origin https://github.com/KakkoiDev/gh-pages-demo.git
 git push -u origin main
 </code></pre>
 <ol>
-<li><code>git init -b main</code> turns the folder into a repository whose first branch is called <code>main</code>.</li>
-<li><code>git add .</code> and <code>git commit</code> save a snapshot of both files (<a href="t19.html">T19</a>).</li>
-<li><code>git remote add origin</code> tells git where the copy on GitHub lives.</li>
-<li><code>git push -u origin main</code> sends the snapshot up. The last line of the output, <code>branch 'main' set up to track 'origin/main'</code>, means git now knows where <code>main</code> goes.</li>
+<li><code>git init -b main</code> は、フォルダを最初のブランチが <code>main</code> という名前のリポジトリに変換します。</li>
+<li><code>git add .</code> と <code>git commit</code> は、両方のファイルののスナップショットを保存します（<a href="t19.html">T19</a>）。</li>
+<li><code>git remote add origin</code> は、GitHub 上のコピーがどこにあるかを git に伝えます。</li>
+<li><code>git push -u origin main</code> はスナップショットをアップロードします。出力の最後の行にある <code>branch 'main' set up to track 'origin/main'</code> は、<code>main</code> がどこに向かうべきかを git が把握したことを意味します。</li>
 </ol>
-<p>If the push says <code>Authentication failed</code> or <code>Permission denied</code>, your computer is not connected to GitHub yet. Go back to <a href="t42.html">T42</a>.</p>
+<p>プッシュ時に <code>Authentication failed</code> や <code>Permission denied</code> と表示された場合、コンピュータがまだ GitHub に接続されていません。<a href="t42.html">T42</a> に戻ってください。</p>
 <video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step2-terminal.mp4#t=0.1"></video>
 
-<p><strong>Screen.</strong> Refresh the repository page. Both files are there, and each shows your commit message, <code>My first page</code>. Click <code>index.html</code> to read it on GitHub.</p>
+<p><strong>画面。</strong> リポジトリのページを再読み込みします。両方のファイルが存在し、それぞれにコミットメッセージ <code>My first page</code> が表示されています。<code>index.html</code> をクリックして GitHub 上で読んでみましょう。</p>
 <video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step2-screen.mp4#t=0.1"></video>
 
-<h2 id="step-3-switch-on-github-pages"><a class="heading-anchor" href="#step-3-switch-on-github-pages">Step 3: Switch On GitHub Pages</a></h2>
-<p>Your files are on GitHub, but a repository is a folder you can read, not a website. Pages is the switch that turns one into the other. You tell it which branch and which folder to publish.</p>
-<p><strong>Screen.</strong> On the repository page:</p>
+<h2 id="ステップ-3-github-pages-をオンにする"><a class="heading-anchor" href="#ステップ-3-github-pages-をオンにする">ステップ 3: GitHub Pages をオンにする</a></h2>
+<p>ファイルは GitHub にありますが、リポジトリは「読めるフォルダ」であって「ウェブサイト」ではありません。Pages は、その一方をもう一方に変えるスイッチです。どのブランチのどのフォルダを公開するかを指示します。</p>
+<p><strong>画面。</strong> リポジトリのページで：</p>
 <ol>
-<li>Click <strong>Settings</strong> (the last tab).</li>
-<li>In the left sidebar, under <strong>Code, planning, and automation</strong>, click <strong>Pages</strong>.</li>
-<li>Under <strong>Build and deployment</strong>, leave <strong>Source</strong> on <strong>Deploy from a branch</strong>.</li>
-<li>Under <strong>Branch</strong>, open the menu that says <strong>None</strong> and choose <strong>main</strong>. The folder next to it stays on <strong>/ (root)</strong>, which means "the top of the repository".</li>
-<li>Click <strong>Save</strong>.</li>
+<li><strong>Settings</strong>（最後のタブ）をクリックします。</li>
+<li>左側のサイドバーにある <strong>Code, planning, and automation</strong> の下の <strong>Pages</strong> をクリックします。</li>
+<li><strong>Build and deployment</strong> の下にある <strong>Source</strong> を <strong>Deploy from a branch</strong> のままにします。</li>
+<li><strong>Branch</strong> の下にある、<strong>None</strong> と表示されているメニューを開き、<strong>main</strong> を選択します。その隣のフォルダは <code>/(root)</code> のままにします。これは「リポジトリのトップ」を意味します。</li>
+<li><strong>Save</strong> をクリックします。</li>
 </ol>
-<p>GitHub starts building. Reload the Pages settings after a minute. A box at the top says <strong>Your site is live at</strong> followed by your address. The video skips the long pauses while it waits.</p>
+<p>GitHub がビルドを開始します。1 分ほど経ってから Pages の設定を再読み込みしてください。上部のボックスに <strong>Your site is live at</strong> とその後にアドレスが表示されます。待機中の長時間のポーズは動画ではカットされています。</p>
 <video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step3-screen.mp4#t=0.1"></video>
 
-<p><strong>Terminal.</strong> The same switch is one call to the GitHub API:</p>
+<p><strong>ターミナル。</strong> 同じスイッチを GitHub API への 1 回の呼び出しで行うこともできます：</p>
 <pre><code>gh api repos/KakkoiDev/gh-pages-demo/pages \
   -f &quot;source[branch]=main&quot; -f &quot;source[path]=/&quot; \
   --jq .html_url
 </code></pre>
-<p><code>gh api</code> talks to GitHub directly. The two <code>-f</code> options are the branch and folder you picked in the menu, and <code>--jq .html_url</code> picks the address out of GitHub's answer, so the only thing printed is your new web address. Do either the screen way or the terminal way. If you do both, the second one stops with <code>GitHub Pages is already enabled. (HTTP 409)</code>, which is harmless: it is already on.</p>
+<p><code>gh api</code> は GitHub と直接通信します。2 つの <code>-f</code> オプションはメニューで選択したブランチとフォルダであり、<code>--jq .html_url</code> は GitHub の応答からアドレスを抽出するため、出力されるのは新しいウェブアドレスのみになります。画面で行うか、ターミナルで行うか、どちらかを選んでください。両方行った場合、2回目には <code>GitHub Pages is already enabled. (HTTP 409)</code> で停止しますが、害はありません。すでにオンになっているということです。</p>
 <video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step3-terminal.mp4#t=0.1"></video>
 
-<h2 id="step-4-check-the-page"><a class="heading-anchor" href="#step-4-check-the-page">Step 4: Check the Page</a></h2>
-<p>Never assume a publish worked. Check it at three levels, from GitHub's side to a visitor's side.</p>
+<h2 id="ステップ-4-ページを確認する"><a class="heading-anchor" href="#ステップ-4-ページを確認する">ステップ 4: ページを確認する</a></h2>
+<p>公開が成功したと勝手に思い込んではいけません。GitHub 側から訪問者側までの 3 つのレベルで確認します。</p>
 <ol>
-<li><strong>Did the build run?</strong> On the repository, click the <strong>Actions</strong> tab. A workflow called <strong>pages build and deployment</strong> appears with a green tick when the build finished.</li>
-<li><strong>What does Settings say?</strong> On <strong>Settings</strong>, <strong>Pages</strong>, the box <strong>Your site is live at</strong> shows the address. The <strong>Visit site</strong> button opens it.</li>
-<li><strong>What does a visitor see?</strong> Open the address. You should see your page.</li>
+<li><strong>ビルドは実行されたか？</strong> リポジトリで <strong>Actions</strong> タブをクリックします。ビルドが完了すると、<strong>pages build and deployment</strong> というワークフローに緑色のチェックマークが表示されます。</li>
+<li><strong>Settings に何と表示されているか？</strong> <strong>Settings</strong> の <strong>Pages</strong> で、<strong>Your site is live at</strong> のボックスにアドレスが表示されます。<strong>Visit site</strong> ボタンを押すとページが開きます。</li>
+<li><strong>訪問者には何が見えるか？</strong> アドレスを開きます。自分のページが表示されるはずです。</li>
 </ol>
 <video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step4-screen.mp4#t=0.1"></video>
 
-<p>The terminal can do the same three checks:</p>
+<p>ターミナルでも同じ 3 つのチェックを実行できます：</p>
 <pre><code>gh api repos/KakkoiDev/gh-pages-demo/pages --jq .status
 curl -sI https://kakkoidev.github.io/gh-pages-demo/ | head -n 1
 curl -s https://kakkoidev.github.io/gh-pages-demo/ | grep &quot;&lt;h1&gt;&quot;
 </code></pre>
 <ul>
-<li>The first asks GitHub for the build status. <code>built</code> means done. <code>building</code> means wait a moment. <code>errored</code> means the build failed, so open the <strong>Actions</strong> tab to see why.</li>
-<li>The second asks the website for just its first header line. <code>HTTP/2 200</code> means "found it, here it is". <code>404</code> means the page is not there.</li>
-<li>The third downloads the page and keeps the line with your heading, proof that visitors get your words and not a placeholder.</li>
+<li>1つ目は GitHub にビルドステータスを問い合わせます。<code>built</code> は完了を意味します。<code>building</code> は少し待つことを意味します。<code>errored</code> はビルドが失敗したことを意味するので、<strong>Actions</strong> タブを開いて理由を確認してください。</li>
+<li>2つ目はウェブサイトに最初のヘッダー行だけを要求します。<code>HTTP/2 200</code> は「見つかりました、ここにあります」を意味します。<code>404</code> はページが存在しないことを意味します。</li>
+<li>3つ目はページをダウンロードし、見出しの行を抽出します。これは、訪問者がプレースホルダーではなくあなたの書いた言葉を受け取っているという証明になります。</li>
 </ul>
 <video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step4-terminal.mp4#t=0.1"></video>
 
-<p>Notice that the address is all lowercase, <code>kakkoidev.github.io</code>, even though the account is <code>KakkoiDev</code>. GitHub lowercases it.</p>
-<h2 id="step-5-put-the-link-in-the-repository-description"><a class="heading-anchor" href="#step-5-put-the-link-in-the-repository-description">Step 5: Put the Link in the Repository Description</a></h2>
-<p>Open the repository page and look at the top right. The <strong>About</strong> box is the first place a visitor looks, and right now it says "No description, website, or topics provided". Put the address there, so nobody has to hunt for it.</p>
-<p><strong>Screen.</strong></p>
+<p>アカウント名が <code>KakkoiDev</code> であるにもかかわらず、アドレスがすべて小文字の <code>kakkoidev.github.io</code> になっていることに注意してください。GitHub が小文字に変換します。</p>
+<h2 id="ステップ-5-リポジトリの説明にリンクを貼る"><a class="heading-anchor" href="#ステップ-5-リポジトリの説明にリンクを貼る">ステップ 5: リポジトリの説明にリンクを貼る</a></h2>
+<p>リポジトリのページを開き、右上を見てください。<strong>About</strong> ボックスは訪問者が最初に見る場所ですが、現在は「No description, website, or topics provided」と表示されています。誰もが探さずに済むように、そこにアドレスを配置しましょう。</p>
+<p><strong>画面。</strong></p>
 <ol>
-<li>Click the <strong>gear</strong> icon next to <strong>About</strong>.</li>
-<li>In <strong>Description</strong>, paste your address. In <strong>Website</strong>, paste it again. The <strong>Website</strong> field turns it into a clickable link under the description.</li>
-<li>Click <strong>Save changes</strong>.</li>
+<li><strong>About</strong> の隣にある<strong>歯車</strong>アイコンをクリックします。</li>
+<li><strong>Description</strong> にアドレスを貼り付けます。<strong>Website</strong> にも再度貼り付けます。<strong>Website</strong> フィールドにより、説明の下にクリック可能なリンクに変換されます。</li>
+<li><strong>Save changes</strong> をクリックします。</li>
 </ol>
 <video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step5-screen.mp4#t=0.1"></video>
 
-<p><strong>Terminal.</strong> One command sets both fields, and a second reads the description back:</p>
+<p><strong>ターミナル。</strong> 1 つのコマンドで両方のフィールドを設定し、2 つ目のコマンドで説明を読み戻します：</p>
 <pre><code>gh repo edit KakkoiDev/gh-pages-demo \
   --description &quot;https://kakkoidev.github.io/gh-pages-demo/&quot; \
   --homepage &quot;https://kakkoidev.github.io/gh-pages-demo/&quot;
@@ -189,73 +189,73 @@ gh api repos/KakkoiDev/gh-pages-demo --jq .description
 </code></pre>
 <video controls preload="metadata" style="max-width:100%" src="/static/video/t48/step5-terminal.mp4#t=0.1"></video>
 
-<h2 id="from-now-on-pushing-publishes"><a class="heading-anchor" href="#from-now-on-pushing-publishes">From Now On, Pushing Publishes</a></h2>
-<p>You are done with the setup, and you only do it once. After this, the loop is the one from <a href="t20.html">T20</a>: edit <code>index.html</code>, then</p>
+<h2 id="今後-プッシュすれば公開される"><a class="heading-anchor" href="#今後-プッシュすれば公開される">今後、プッシュすれば公開される</a></h2>
+<p>セットアップはこれで完了であり、行うのは一度だけです。これ以降は、<a href="t20.html">T20</a> と同じループになります：<code>index.html</code> を編集し、次を実行します。</p>
 <pre><code>git add .
 git commit -m &quot;Change the heading&quot;
 git push
 </code></pre>
-<p>GitHub rebuilds on every push. Give it a minute, then refresh your address. Nothing else to do.</p>
-<h2 id="when-it-goes-wrong"><a class="heading-anchor" href="#when-it-goes-wrong">When It Goes Wrong</a></h2>
+<p>GitHub はプッシュのたびにリビルドします。1分ほど待ってからアドレスを再読み込みしてください。ほかにやるべきことはありません。</p>
+<h2 id="うまくいかないとき"><a class="heading-anchor" href="#うまくいかないとき">うまくいかないとき</a></h2>
 <table>
 <thead>
 <tr>
-<th>What you see</th>
-<th>Likely cause</th>
-<th>What to do</th>
+<th>表示される内容</th>
+<th>考えられる原因</th>
+<th>対処法</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>The address shows <strong>404</strong> right after Save</td>
-<td>The build is still running</td>
-<td>Wait one or two minutes, reload. Check <strong>Actions</strong> for the green tick</td>
+<td>保存直後にアドレスが <strong>404</strong> と表示される</td>
+<td>ビルドがまだ実行中である</td>
+<td>1〜2分待ってから再読み込みする。<strong>Actions</strong> で緑色のチェックマークを確認する</td>
 </tr>
 <tr>
-<td>The address shows 404 and the build is green</td>
-<td>There is no <code>index.html</code> at the top of the repository, or it is spelled <code>Index.html</code></td>
-<td>Rename it to exactly <code>index.html</code> and push again</td>
+<td>アドレスが 404 を示し、ビルドは緑色になっている</td>
+<td>リポジトリのトップに <code>index.html</code> がない、または <code>Index.html</code> のように綴りが間違っている</td>
+<td>正確に <code>index.html</code> にリネームして再度プッシュする</td>
 </tr>
 <tr>
-<td>No <strong>Pages</strong> entry in Settings, or it asks you to upgrade</td>
-<td>The repository is private and your plan is Free</td>
-<td>Make the repository public in <strong>Settings</strong>, <strong>General</strong>, at the bottom</td>
+<td>Settings に <strong>Pages</strong> の項目がない、またはアップグレードを求められる</td>
+<td>リポジトリがプライベートで、プランが Free である</td>
+<td><strong>Settings</strong> の <strong>General</strong> の一番下で、リポジトリをパブリックに変更する</td>
 </tr>
 <tr>
-<td><code>gh: Not Found (HTTP 404)</code> when you read <code>.../pages</code></td>
-<td>Pages has never been switched on for that repository, or the name in the command is wrong</td>
-<td>Do step 3, and check the owner and repository name in the command</td>
+<td><code>.../pages</code> を読み取るときに <code>gh: Not Found (HTTP 404)</code> が発生する</td>
+<td>そのリポジトリで Pages が一度も有効化されていないか、コマンド内の名前が間違っている</td>
+<td>ステップ 3 を実行し、コマンド内のオーナー名とリポジトリ名を確認する</td>
 </tr>
 <tr>
 <td><code>GitHub Pages is already enabled. (HTTP 409)</code></td>
-<td>You ran step 3 twice</td>
-<td>Nothing. It is already on</td>
+<td>ステップ 3 を 2 回実行した</td>
+<td>何もしなくてよい。すでに有効になっている</td>
 </tr>
 <tr>
-<td>Your page loads but has no style</td>
-<td>A stylesheet link points to <code>/style.css</code>, which is the top of the whole domain, not your repository</td>
-<td>Link files with a path that has no leading slash: <code>style.css</code></td>
+<td>ページは読み込まれるがスタイルが適用されない</td>
+<td>スタイルシートのリンクが <code>/style.css</code> を指している。これはリポジトリではなくドメイン全体の一番上を指している</td>
+<td>先頭のスラッシュなしのパスでファイルをリンクする：<code>style.css</code></td>
 </tr>
 <tr>
-<td>The old version still shows after a push</td>
-<td>The build is not finished, or a copy is cached</td>
-<td>Check <strong>Actions</strong> for the green tick, then force-reload with <code>Ctrl+Shift+R</code> (<code>Cmd+Shift+R</code> on a Mac)</td>
+<td>プッシュ後も古いバージョンのまま表示される</td>
+<td>ビルドが完了していないか、コピーがキャッシュされている</td>
+<td><strong>Actions</strong> で緑色のチェックマークを確認し、<code>Ctrl+Shift+R</code>（Macの場合は <code>Cmd+Shift+R</code>）で強制再読み込みを行う</td>
 </tr>
 </tbody>
 </table>
-<p>The missing-style row catches nearly everyone. A project page lives at <code>/your-repo/</code>, not at <code>/</code>, so a link that starts with <code>/</code> leaves your folder. <a href="t40.html">T40</a> meets the same problem in a bigger site, where the <code>basePath</code> setting exists for exactly this reason.</p>
-<h2 id="where-this-fits"><a class="heading-anchor" href="#where-this-fits">Where This Fits</a></h2>
-<p>This was a <strong>project page</strong>: it lives under your repository's name, <code>your-username.github.io/your-repo/</code>. GitHub Pages also has a <strong>user page</strong>, which is a repository named exactly <code>your-username.github.io</code> and is served at <code>https://your-username.github.io/</code>. It works the same way, one per account. To see how Pages compares with hosting that can run a server, read <a href="t44.html">T44</a>.</p>
+<p>スタイルが欠落する現象は、ほぼすべての人が遭遇します。プロジェクトページは <code>/</code> ではなく <code>/your-repo/</code> の下に存在するため、<code>/</code> で始まるリンクはフォルダの外に出てしまいます。<a href="t40.html">T40</a> でも大規模なサイトで全く同じ問題に直面し、まさにこの理由のために <code>basePath</code> 設定が存在します。</p>
+<h2 id="このレッスンの位置づけ"><a class="heading-anchor" href="#このレッスンの位置づけ">このレッスンの位置づけ</a></h2>
+<p>これは<strong>プロジェクトページ</strong>でした。これはリポジトリ名の下（<code>your-username.github.io/your-repo/</code>）に配置されます。GitHub Pages には、名前が正確に <code>your-username.github.io</code> であるリポジトリで、<code>https://your-username.github.io/</code> で配信される<strong>ユーザーページ</strong>もあります。仕組みは同じで、アカウントごとに 1 つ作成できます。Pages とサーバーを実行できるホスティングの違いについては、<a href="t44.html">T44</a> を読んでください。</p>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="重要ポイント"><a class="heading-anchor" href="#重要ポイント">重要ポイント</a></h2>
 <ul>
-<li>GitHub Pages serves the files of a public repository as a website, for free</li>
-<li>Five steps: create the repository, push the files, switch on Pages (Settings, Pages, Deploy from a branch, main, / (root)), check it, put the address in the description</li>
-<li>The page GitHub shows is the file named exactly index.html at the top of the repository</li>
-<li>The address is https://your-username.github.io/your-repo/, all lowercase</li>
-<li>Check three levels: the Actions build, the Pages settings box, and what a visitor sees (status built, HTTP 200)</li>
-<li>After the first setup, every git push publishes the new version</li>
-<li>Do not start a link with a slash: a project page lives under /your-repo/, not at the root</li>
+<li>GitHub Pages は、パブリックリポジトリのファイルをウェブサイトとして無料で配信する</li>
+<li>5つのステップ: リポジトリの作成、ファイルのプッシュ、Pages の有効化（Settings、Pages、Deploy from a branch、main、/ (root)）、確認、説明へのアドレスの追加</li>
+<li>GitHub が表示するページは、リポジトリのトップにある正確に index.html という名前のファイルである</li>
+<li>アドレスはすべて小文字の https://your-username.github.io/your-repo/ である</li>
+<li>3つのレベルで確認する: Actions のビルド、Pages の設定ボックス、訪問者に見える画面（ステータスが built、HTTP 200）</li>
+<li>最初のセットアップ後は、git push するたびに新しいバージョンが公開される</li>
+<li>リンクをスラッシュで始めないこと: プロジェクトページはルートではなく /your-repo/ の下に存在する</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

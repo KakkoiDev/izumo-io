@@ -6,8 +6,8 @@
 
 > 鍵を渡す前に、新しい見習いと知り合う
 
-- [W01: What the Workbench Is (and the Three AI Risks)](lessons/w01.md) - Pi Workbench is a local workshop where an AI agent builds your app and a checker watches every move. What it does, what it does not do, and the three rules that keep you safe.
-- [W02: Asking Well: Requests, Context, Pi's Memory](lessons/w02.md) - A request is a work order. Say what you want and how you will know it works, point Pi at the right files, and keep standing instructions in AGENTS.md.
+- [W01: ワークベンチとは何か（そして3つのAIのリスク）](lessons/w01.md) - Pi Workbenchは、AIエージェントがアプリを作り、チェッカーがその全ての動きを見守るローカルの作業場です。何ができ、何ができず、あなたを安全に保つための3つのルールについて説明します。
+- [W02: 上手に頼む：リクエスト、コンテキスト、Piの記憶](lessons/w02.md) - リクエストは作業指示書です。何をしてほしいのか、どうなれば成功かを明確にし、適切なファイルをPiに示し、恒久的な指示はAGENTS.mdに記述します。
 - [W03: Reading What Pi Did](lessons/w03.md) - The foreman's notebook: the task file, a test that fails then passes, what 'verified' means, the commit the harness makes, and how to go back.
 
 ## パート2: はじめてのアプリ
@@ -17,12 +17,12 @@
 > 建てている家の部屋を一つずつ知る
 
 - [W04: Your First App from the Starter](lessons/w04.md) - Pi never starts from nothing: the starter is a small, working notes app with tests. Make your copy, run it, and learn what each folder is for.
-- [W05: Pages: HTML in Templates](lessons/w05.md) - A template is a form letter with blanks. Jinja fills the blanks, base.html is the shared frame, pages are whole pages and fragments are pieces. Add your first page.
-- [W06: Looking Good: Basecoat and Tailwind](lessons/w06.md) - Furniture and floor plan: Basecoat gives ready-made components as class names, Tailwind arranges them. The classes that are almost always right, and the build step behind them.
-- [W07: HTML over the Wire: htmx](lessons/w07.md) - The kitchen sends finished plates: the server returns HTML fragments and htmx 4 puts them in place. Read the starter's add, delete and error flows, and the htmx 4 rules Pi must follow.
+- [W05: ページ：テンプレート内の HTML](lessons/w05.md) - テンプレートは空欄のあるフォーマット済みの手紙です。Jinja が空欄を埋め、base.html は共有の枠組み、ページは全体の画面、フラグメントは部品です。最初のページを追加してみましょう。
+- [W06: 見た目を整える：Basecoat と Tailwind](lessons/w06.md) - 家具とフロアプラン：Basecoat はすぐに使えるコンポーネントをクラス名として提供し、Tailwind はそれらを配置します。ほとんどの場面で正しく機能するクラスと、その背景にあるビルドステップについて学びます。
+- [W07: ワイヤー上のHTML: htmx](lessons/w07.md) - キッチンは完成した皿を出す：サーバーはHTMLフラグメントを返し、htmx 4がそれを正しい位置に配置する。スターターの追加、削除、エラーのフローと、Piが従うべきhtmx 4のルールを読む。
 - [W08: Data That Stays: SQLite and Migrations](lessons/w08.md) - One file holds all your app's data. Migrations are the numbered renovation plans that change its shape safely, and db.py is the only door in.
-- [W09: Rules as Small Typed, Tested Functions](lessons/w09.md) - Keep the app's rules in pure functions: data in, data out, no surprises. Types let pyright catch mistakes before anything runs, and small tests check every rule completely.
-- [W10: Two Languages: English and Japanese](lessons/w10.md) - Every word on the page goes through t("key"), with one dictionary per language. How the language is chosen, how to add a word, and why the starter's test keeps both dictionaries in step.
+- [W09: 小さな型付き・テスト済み関数としてのルール](lessons/w09.md) - アプリのルールを純粋関数に閉じ込めます。データを渡し、データを受け取るだけで、予期せぬ動作はありません。型があることで、コードが実行される前に pyright がミスを発見し、小さなテストがすべてのルールを完全に検証します。
+- [W10: 2つの言語：英語と日本語](lessons/w10.md) - ページ上のすべての言葉は t("key") を経由し、言語ごとに1つの辞書が存在します。言語がどのように選択されるか、言葉を追加する方法、そしてスターターのテストが両方の辞書を同期させ続ける理由について学びます。
 
 ## パート3: 共有する
 
@@ -30,12 +30,12 @@
 
 > ドアを開けて、人が入れるようにする
 
-- [W11: Git, the Time Machine the Harness Drives](lessons/w11.md) - Git records every verified change as a snapshot. Set it up once, read the history, see exactly what changed, go back, and try ideas on a branch.
-- [W12: GitHub: Account, Connect, First Repository](lessons/w12.md) - Put a copy of your project's history on GitHub: a free account, your computer connected with gh, one command to publish, and the push you do after Pi's commits.
-- [W13: On the Phone: an Installable App (PWA)](lessons/w13.md) - Your app is already a PWA: a manifest, a service worker, an icon. Open it on your phone over HTTPS, add it to the home screen, and know what works offline.
-- [W14: An App with No Server at All](lessons/w14.md) - One question decides whether your app needs a server. If not, it runs entirely in the browser: free on GitHub Pages, works offline, nothing to keep on. What you gain, what you lose, and how people can still share live.
-- [W15: Native Phone Apps without a Store](lessons/w15.md) - When a PWA is not enough: Capacitor wraps the same app in a native shell. Installing it on Android (an APK, GitHub releases, Google's new verification) and on iPhone (what Apple allows, stated plainly).
-- [W16: Putting It Online](lessons/w16.md) - Three ways, one for each kind of app: GitHub Pages for apps with no server, Tailscale Funnel as the free default for server apps, Fly.io when it must be always on.
+- [W11: Git、ハーネスが駆動するタイムマシン](lessons/w11.md) - Gitは検証済みのすべての変更をスナップショットとして記録します。一度セットアップすれば、履歴を読み、何が変わったかを正確に確認し、過去に戻り、ブランチでアイデアを試すことができます。
+- [W12: GitHub: アカウント、接続、最初のリポジトリ](lessons/w12.md) - プロジェクト履歴のコピーをGitHubに保存します：無料アカウントの作成、ghコマンドによるパソコンの接続、1つのコマンドによる公開、そしてPiのコミット後に行うプッシュ作業。
+- [W13: スマホで動く：インストール可能なアプリ（PWA）](lessons/w13.md) - あなたのアプリはすでにPWA（マニフェスト、サービスワーカー、アイコン）になっています。HTTPS経由でスマホから開き、ホーム画面に追加して、オフラインで何が動くかを確認しましょう。
+- [W14: サーバーが一切ないアプリ](lessons/w14.md) - あなたのアプリにサーバーが必要かどうかは、たった1つの質問で決まります。不要であれば、すべてブラウザ上で動作します：GitHub Pagesで無料で公開でき、オフラインでも動き、維持管理するものは何もありません。得られるもの、失うもの、そしてサーバーなしでもリアルタイムで共有する方法を解説します。
+- [W15: ストア不要のネイティブスマホアプリ](lessons/w15.md) - PWAでは足りないとき：Capacitorが同じアプリをネイティブシェルで包み込む。Androidへのインストール（APK、GitHubリリース、Googleの新しい検証）およびiPhoneでの方法（Appleが許可していることの率直な説明）。
+- [W16: アプリをネットに公開する](lessons/w16.md) - アプリの種類に応じた3つの方法：サーバー不要のアプリにはGitHub Pages、サーバーありアプリの無料の標準手段にはTailscale Funnel、常に起動している必要がある場合にはFly.io。
 
 ## パート4: 育てる
 
@@ -43,7 +43,7 @@
 
 > 家は建った。住んで、直して、部屋を増やす
 
-- [W17: Logins and Accounts](lessons/w17.md) - Who are you, and what may you do? When an app needs accounts, the safest login you already have, and the rules for building one: hashed passwords, sessions, CSRF, HTTPS.
-- [W18: An App That Uses AI](lessons/w18.md) - Your computer already runs a model for Pi. Your app can ask it too: one typed function in the shell, pure logic around it, a test that never calls the real model, and the AI risks, now for your users.
-- [W19: Finding Bugs with Pi: Reproduce First](lessons/w19.md) - A doctor examines before prescribing. Report a bug with its conditions, have Pi see it fail before fixing it, and let a failing test prove the cause. A true story from the harness itself.
-- [W20: Shipping, and What Comes Next](lessons/w20.md) - Finishing is a skill: a shipping checklist for your app, keeping it simple so it still runs in two years, and where to go from here.
+- [W17: ログインとアカウント](lessons/w17.md) - あなたは誰で、何をしてよいのでしょうか？ アプリにアカウントが必要な場合、すでに持っている最も安全なログイン方法と、その構築ルール（ハッシュ化されたパスワード、セッション、CSRF、HTTPS）について。
+- [W18: AIを使用するアプリ](lessons/w18.md) - お使いのコンピュータですでにPi用のモデルが実行されています。あなたのアプリからも問い合わせが可能です：シェル内の1つの型付き関数、その周辺の純粋なロジック、実際のモデルを呼び出さないテスト、そしてAIのリスクが、今やあなたのユーザーにも関係してきます。
+- [W19: Piによるバグの発見：まずは再現から](lessons/w19.md) - 名医は処方する前に診察します。バグの条件を添えて報告し、修正する前にPiに失敗させ、失敗するテストに原因を証明してもらいましょう。ハーネス自体の実話です。
+- [W20: リリース、そしてその先へ](lessons/w20.md) - 作り終えることは一つのスキルです。アプリのリリースチェックリスト、2年後も動き続けるためのシンプルさの維持、そしてここからどこへ向かうかについて解説します。

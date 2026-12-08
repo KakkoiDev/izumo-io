@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Data That Stays: SQLite and Migrations - KakkoiSchool</title>
+  <title>Dados que Permanecem: SQLite e Migrations - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,44 +48,44 @@
           <a href="w09.html">Próxima</a>
         </div>
       </nav>
-      <h1 id="w08-data-that-stays-sqlite-and-migrations"><a class="heading-anchor" href="#w08-data-that-stays-sqlite-and-migrations">W08: Data That Stays: SQLite and Migrations</a></h1>
-<p class="lesson-intro">A shop keeps its records in one filing cabinet. When the shop starts selling a new kind of product, nobody throws the cabinet away. They add a new drawer and write in the logbook: "15 October: added a drawer for gift cards." Anyone who opens the logbook knows how the cabinet came to look the way it does. Your app's data works the same way. <strong>SQLite</strong> is the cabinet, one file on disk. <strong>Migrations</strong> are the logbook of changes to its shape. And <code>app/db.py</code> is the shop assistant who is the only one allowed to open the drawers.</p>
-<h2 id="sqlite-in-one-minute"><a class="heading-anchor" href="#sqlite-in-one-minute">SQLite in One Minute</a></h2>
-<p>SQLite is a database in a single file. No server to install, nothing to keep running. In the starter, that file is <code>data.sqlite3</code>, made the first time the app starts. You talk to it with <strong>SQL</strong>: <code>create table</code>, <code>insert</code>, <code>select</code>, <code>update</code>, <code>delete</code>. <a href="t24.html">T24: SQLite</a> teaches SQL with clear examples; read its first two sections now if SQL is new.</p>
-<p>Python has SQLite built in, through the <code>sqlite3</code> module. The stack uses it directly, with no extra library: nothing to learn beyond SQL.</p>
-<h2 id="migrations-the-logbook"><a class="heading-anchor" href="#migrations-the-logbook">Migrations: the Logbook</a></h2>
-<p>The shape of the data (which tables, which columns) is written in numbered SQL files in <code>migrations/</code>. The starter has one:</p>
+      <h1 id="w08-dados-que-permanecem-sqlite-e-migrations"><a class="heading-anchor" href="#w08-dados-que-permanecem-sqlite-e-migrations">W08: Dados que Permanecem: SQLite e Migrations</a></h1>
+<p class="lesson-intro">Uma loja guarda seus registros em um único arquivo de fichário. Quando a loja começa a vender um novo tipo de produto, ninguém joga o fichário fora. Eles adicionam uma nova gaveta e escrevem no livro de registros: "15 de outubro: adicionada uma gaveta para cartões-presente." Qualquer pessoa que abra o livro de registros entende como o fichário chegou ao seu formato atual. Os dados do seu aplicativo funcionam da mesma maneira. O <strong>SQLite</strong> é o fichário, um único arquivo no disco. As <strong>Migrations</strong> são o livro de registros das alterações em seu formato. E o arquivo <code>app/db.py</code> é o assistente de loja que é o único autorizado a abrir as gavetas.</p>
+<h2 id="o-sqlite-em-um-minuto"><a class="heading-anchor" href="#o-sqlite-em-um-minuto">O SQLite em um Minuto</a></h2>
+<p>O SQLite é um banco de dados em um único arquivo. Nenhum servidor para instalar, nada rodando em segundo plano. No código inicial, esse arquivo é o <code>data.sqlite3</code>, criado na primeira vez que o aplicativo é iniciado. Você se comunica com ele usando <strong>SQL</strong>: <code>create table</code>, <code>insert</code>, <code>select</code>, <code>update</code>, <code>delete</code>. <a href="t24.html">T24: SQLite</a> ensina SQL com exemplos claros; leia suas duas primeiras seções agora caso o SQL seja novidade para você.</p>
+<p>O Python possui suporte nativo ao SQLite por meio do módulo <code>sqlite3</code>. O stack o utiliza diretamente, sem nenhuma biblioteca extra: nada além de SQL para aprender.</p>
+<h2 id="migrations-o-livro-de-registros"><a class="heading-anchor" href="#migrations-o-livro-de-registros">Migrations: o Livro de Registros</a></h2>
+<p>O formato dos dados (quais tabelas, quais colunas) está escrito em arquivos SQL numerados dentro da pasta <code>migrations/</code>. O código inicial tem um:</p>
 <pre><code>create table notes (
   id integer primary key,
   title text not null,
   created text not null default (datetime('now'))
 );
 </code></pre>
-<p>That is <code>migrations/001-notes.sql</code>. When the app starts, <code>connect()</code> in <code>app/db.py</code>:</p>
+<p>Esse é o arquivo <code>migrations/001-notes.sql</code>. Quando o aplicativo inicia, a função <code>connect()</code> em <code>app/db.py</code>:</p>
 <ol>
-<li>Makes a small <code>migrations</code> table, if there is none, to remember what was already done.</li>
-<li>Looks at every file in <code>migrations/</code>, in number order.</li>
-<li>Runs each one that is not in that table yet, and writes its name there.</li>
+<li>Cria uma pequena tabela chamada <code>migrations</code>, caso ela ainda não exista, para lembrar o que já foi executado.</li>
+<li>Analisa cada arquivo na pasta <code>migrations/</code> em ordem numérica.</li>
+<li>Executa cada migration que ainda não está registrada nessa tabela e escreve o nome dela lá.</li>
 </ol>
-<p>So a new copy of the app builds the whole database from zero, and an existing one only gets the steps it is missing. Your data stays.</p>
+<p>Dessa forma, uma nova cópia do aplicativo constrói o banco de dados inteiro do zero, e uma cópia existente aplica apenas as etapas que estão faltando. Seus dados permanecem intactos.</p>
 <div class="mermaid">
 flowchart LR
-    S[App starts] --> C{Each file in migrations/}
-    C -->|already done| N[Skip]
-    C -->|new| R[Run it, write its name down]
-    R --> U[Database up to date]
+    S[App inicia] --> C{Cada arquivo em migrations/}
+    C -->|já executado| N[Pular]
+    C -->|novo| R[Executar e anotar o nome]
+    R --> U[Banco de dados atualizado]
     N --> U
 
 </div>
-<p><strong>The one rule:</strong> never edit a migration that has already run. It will not run again, so your change will never reach the database. Write a new numbered file instead.</p>
-<h2 id="adding-a-column"><a class="heading-anchor" href="#adding-a-column">Adding a Column</a></h2>
-<p>Say each note should have a "done" tick. That is a new migration, <code>migrations/002-notes-done.sql</code>:</p>
+<p><strong>A regra de ouro:</strong> nunca edite uma migration que já foi executada. Ela não será executada novamente, portanto sua alteração nunca chegará ao banco de dados. Em vez disso, crie um novo arquivo numerado.</p>
+<h2 id="adicionando-uma-coluna"><a class="heading-anchor" href="#adicionando-uma-coluna">Adicionando uma Coluna</a></h2>
+<p>Digamos que cada nota deva ter uma marcação de "concluído" (done). Isso exige uma nova migration, chamada <code>migrations/002-notes-done.sql</code>:</p>
 <pre><code>alter table notes add column done integer not null default 0;
 </code></pre>
-<p>SQLite has no true/false type, so <code>0</code> means no and <code>1</code> means yes. Existing notes get <code>0</code>.</p>
-<p>Then the code that reads notes learns about the new column, in <code>app/db.py</code>.</p>
-<h2 id="db-py-the-only-door"><a class="heading-anchor" href="#db-py-the-only-door">db.py: the Only Door</a></h2>
-<p>Every question the app asks the database is one small typed function in <code>app/db.py</code>:</p>
+<p>O SQLite não possui um tipo booleano verdadeiro/falso nativo, então <code>0</code> significa não e <code>1</code> significa sim. As notas existentes recebem o valor <code>0</code>.</p>
+<p>Em seguida, o código que lê as notas precisa aprender sobre a nova coluna, o que é feito em <code>app/db.py</code>.</p>
+<h2 id="db-py-a-nica-porta"><a class="heading-anchor" href="#db-py-a-nica-porta">db.py: a Única Porta</a></h2>
+<p>Cada pergunta que o aplicativo faz ao banco de dados corresponde a uma pequena função tipada em <code>app/db.py</code>:</p>
 <pre><code>@dataclass(frozen=True)
 class Note:
     id: int
@@ -98,38 +98,38 @@ def notes(connection: sqlite3.Connection) -&gt; list[Note]:
     rows = connection.execute(&quot;select id, title, created from notes order by created desc, id desc&quot;).fetchall()
     return [Note(int(row[0]), str(row[1]), str(row[2])) for row in rows]
 </code></pre>
-<p>Three habits are visible here:</p>
+<p>Três hábitos são evidentes aqui:</p>
 <ul>
-<li><strong>Data has a type.</strong> A <code>Note</code> is a dataclass with named fields, not a loose dictionary. The rest of the app writes <code>note.title</code>, and the type checker knows it is text (<a href="w09.html">W09</a>).</li>
-<li><strong>One function per question.</strong> <code>notes</code>, <code>add_note</code>, <code>delete_note</code>. Routes call these; they never write SQL themselves.</li>
-<li><strong>Placeholders, always.</strong> <code>add_note</code> writes <code>values (?)</code> and passes the title separately. Never glue user input into SQL text: with <code>?</code>, a title like <code>'); drop table notes; --</code> is just a strange note, not an attack.</li>
+<li><strong>Os dados têm um tipo.</strong> Uma <code>Note</code> (nota) é uma dataclass com campos nomeados, e não um dicionário solto. O restante do aplicativo escreve <code>note.title</code>, e o verificador de tipos sabe que se trata de texto (<a href="w09.html">W09</a>).</li>
+<li><strong>Uma função por pergunta.</strong> <code>notes</code>, <code>add_note</code>, <code>delete_note</code>. As rotas chamam essas funções; elas nunca escrevem comandos SQL diretamente.</li>
+<li><strong>Uso de placeholders sempre.</strong> <code>add_note</code> escreve <code>values (?)</code> e passa o título separadamente. Nunca concatene a entrada do usuário diretamente no texto SQL: usando <code>?</code>, um título como <code>'); drop table notes; --</code> é apenas uma nota estranha, e não um ataque.</li>
 </ul>
-<p>For the "done" tick, <code>Note</code> gains <code>done: bool</code>, the <code>select</code> reads the new column, and a new function marks a note done.</p>
-<h2 id="asking-pi"><a class="heading-anchor" href="#asking-pi">Asking Pi</a></h2>
-<p><em>"Let me tick a note as done. Done notes show with a line through them. Keep the existing notes."</em></p>
-<p>Then read what Pi made. You should find: a new file <code>migrations/002-...sql</code> (not an edit to <code>001</code>), changes in <code>app/db.py</code> only for SQL, a route and a fragment for the tick, and tests. If you see SQL inside <code>app/main.py</code>, ask Pi to move it into <code>app/db.py</code>.</p>
-<h2 id="tests-use-their-own-database"><a class="heading-anchor" href="#tests-use-their-own-database">Tests Use Their Own Database</a></h2>
-<p>Look at <code>tests/test_app.py</code>: every test makes the app with a fresh database in a temporary folder (<code>tmp_path</code>). Tests never touch your real <code>data.sqlite3</code>. Each one starts empty, so they cannot disturb each other or your notes.</p>
-<h2 id="your-data-is-precious"><a class="heading-anchor" href="#your-data-is-precious">Your Data Is Precious</a></h2>
-<p><code>data.sqlite3</code> is listed in <code>.gitignore</code>, so it is never committed or pushed to GitHub. Good for privacy, but it means git is <strong>not</strong> a backup of your data. To copy it safely, even while the app runs:</p>
+<p>Para a marcação de "concluído", a classe <code>Note</code> ganha o campo <code>done: bool</code>, a consulta <code>select</code> passa a ler a nova coluna e uma nova função marca uma nota como concluída.</p>
+<h2 id="perguntando-pi"><a class="heading-anchor" href="#perguntando-pi">Perguntando à Pi</a></h2>
+<p><em>"Permita-me marcar uma nota como concluída. Notas concluídas aparecem com um risco no meio do texto. Mantenha as notas existentes."</em></p>
+<p>Em seguida, examine o que a Pi gerou. Você deve encontrar: um novo arquivo <code>migrations/002-...sql</code> (e não uma edição do arquivo <code>001</code>), alterações em <code>app/db.py</code> restritas ao código SQL, uma rota e um fragmento HTML para a marcação, além dos testes. Se você vir código SQL dentro de <code>app/main.py</code>, peça à Pi para movê-lo para <code>app/db.py</code>.</p>
+<h2 id="os-testes-usam-o-pr-prio-banco-de-dados"><a class="heading-anchor" href="#os-testes-usam-o-pr-prio-banco-de-dados">Os Testes Usam o Próprio Banco de Dados</a></h2>
+<p>Veja o arquivo <code>tests/test_app.py</code>: cada teste inicializa o aplicativo com um banco de dados totalmente novo em uma pasta temporária (<code>tmp_path</code>). Os testes nunca mexem no seu arquivo real <code>data.sqlite3</code>. Cada teste começa vazio, garantindo que eles não interfiram uns nos outros nem afetem as suas notas.</p>
+<h2 id="seus-dados-s-o-preciosos"><a class="heading-anchor" href="#seus-dados-s-o-preciosos">Seus Dados São Preciosos</a></h2>
+<p>O arquivo <code>data.sqlite3</code> está listado no <code>.gitignore</code>, portanto ele nunca é enviado (committed) ou publicado (pushed) para o GitHub. Isso é ótimo para a privacidade, mas significa que o git <strong>não</strong> funciona como um backup dos seus dados. Para copiá-lo de forma segura, mesmo com o aplicativo em execução:</p>
 <pre><code>sqlite3 data.sqlite3 &quot;.backup 'backup-2026-10-15.sqlite3'&quot;
 </code></pre>
-<p>Keep copies on another disk. <a href="t44.html">T44</a> explains backups in production.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>Guarde cópias em outro disco. O tópico <a href="t44.html">T44</a> explica sobre backups em ambiente de produção.</p>
+<h2 id="o-exerc-cio-desta-semana"><a class="heading-anchor" href="#o-exerc-cio-desta-semana">O Exercício desta Semana</a></h2>
 <ol>
-<li>Read <a href="t24.html">T24</a>, then open <code>app/db.py</code> and explain <code>connect()</code> in three sentences.</li>
-<li>Ask Pi for the "done" tick. Check that it wrote a new migration and did not edit <code>001-notes.sql</code>.</li>
-<li>Run the app, tick a note, stop the server, start it again. Is the tick still there?</li>
-<li>Make a backup of <code>data.sqlite3</code> with the command above.</li>
+<li>Leia o tópico <a href="t24.html">T24</a>, depois abra o arquivo <code>app/db.py</code> e explique a função <code>connect()</code> em três frases.</li>
+<li>Peça à Pi para implementar a marcação de "concluído". Verifique se ela criou uma nova migration em vez de editar o arquivo <code>001-notes.sql</code>.</li>
+<li>Execute o aplicativo, marque uma nota como concluída, encerre o servidor e inicie-o novamente. A marcação ainda está lá?</li>
+<li>Faça um backup do arquivo <code>data.sqlite3</code> usando o comando apresentado acima.</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="conclus-es-principais"><a class="heading-anchor" href="#conclus-es-principais">Conclusões Principais</a></h2>
 <ul>
-<li>SQLite is the whole database in one file; Python's built-in sqlite3 talks to it</li>
-<li>Migrations are numbered SQL files; connect() runs the ones not done yet and remembers them</li>
-<li>Never edit a migration that already ran: add a new numbered one</li>
-<li>app/db.py is the only door: typed dataclasses, one function per question, ? placeholders always</li>
-<li>Tests use a fresh database; your data.sqlite3 is not in git, so back it up yourself</li>
+<li>O SQLite armazena todo o banco de dados em um único arquivo; o módulo nativo sqlite3 do Python se comunica com ele</li>
+<li>Migrations são arquivos SQL numerados; a função connect() executa as que ainda não rodaram e registra isso</li>
+<li>Nunca edite uma migration que já foi executada: crie uma nova migration numerada</li>
+<li>O arquivo app/db.py é a única porta: dataclasses tipadas, uma função por pergunta e uso constante de placeholders ?</li>
+<li>Os testes usam um banco de dados novo; o seu arquivo data.sqlite3 não está no git, portanto faça seus próprios backups</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

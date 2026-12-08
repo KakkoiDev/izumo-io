@@ -48,111 +48,111 @@
           <a href="w12.html">Próxima</a>
         </div>
       </nav>
-      <h1 id="w11-git-the-time-machine-the-harness-drives"><a class="heading-anchor" href="#w11-git-the-time-machine-the-harness-drives">W11: Git, the Time Machine the Harness Drives</a></h1>
-<p class="lesson-intro">A careful photographer keeps an album: after each good shot, a print goes in with a caption and a date. Years later they can find any moment, compare two, or start again from an old one. <strong>Git</strong> is that album for your project. In most projects, people paste the photos in themselves. In Pi Workbench, the harness does it for you, after each verified request. Your job is to set the album up once, and to know how to flip through it and go back.</p>
-<h2 id="git-in-two-minutes"><a class="heading-anchor" href="#git-in-two-minutes">Git in Two Minutes</a></h2>
-<p><a href="t19.html">T19: Git Basics</a> teaches git properly: the three areas, commits, branches, undo. Read it, it is ten minutes. The short version:</p>
+      <h1 id="w11-git-a-m-quina-do-tempo-conduzida-pelo-harness"><a class="heading-anchor" href="#w11-git-a-m-quina-do-tempo-conduzida-pelo-harness">W11: Git, a Máquina do Tempo Conduzida pelo Harness</a></h1>
+<p class="lesson-intro">Um fotógrafo cuidadoso mantém um álbum: após cada boa foto, uma cópia é guardada com uma legenda e uma data. Anos depois, ele pode encontrar qualquer momento, comparar dois ou recomeçar a partir de um antigo. O <strong>Git</strong> é esse álbum para o seu projeto. Na maioria dos projetos, as pessoas colam as fotos elas mesmas. No Pi Workbench, o harness faz isso por você, após cada requisição verificada. Seu trabalho é configurar o álbum uma vez e saber como folheá-lo e voltar no tempo.</p>
+<h2 id="o-git-em-dois-minutos"><a class="heading-anchor" href="#o-git-em-dois-minutos">O Git em Dois Minutos</a></h2>
+<p><a href="t19.html">T19: Noções Básicas do Git</a> ensina git de verdade: as três áreas, commits, branches, desfazer. Leia, leva dez minutos. A versão curta:</p>
 <ul>
-<li>A <strong>repository</strong> is a folder whose history git records (in a hidden <code>.git</code> folder).</li>
-<li>A <strong>commit</strong> is one snapshot: which files changed, how, when, by whom, and a message.</li>
-<li>The <strong>history</strong> is the chain of commits, newest on top.</li>
+<li>Um <strong>repositório</strong> é uma pasta cujo histórico o Git registra (em uma pasta oculta <code>.git</code>).</li>
+<li>Um <strong>commit</strong> é um instantâneo (snapshot): quais arquivos mudaram, como, quando, por quem e uma mensagem.</li>
+<li>O <strong>histórico</strong> é a cadeia de commits, com o mais recente no topo.</li>
 </ul>
-<h2 id="set-it-up-once"><a class="heading-anchor" href="#set-it-up-once">Set It Up Once</a></h2>
-<p>Tell git who you are, once per computer. Use the email you will use on GitHub (<a href="t42.html">T42</a> shows how to keep it private):</p>
-<pre><code>git config --global user.name &quot;Your Name&quot;
-git config --global user.email &quot;you@example.com&quot;
+<h2 id="configure-apenas-uma-vez"><a class="heading-anchor" href="#configure-apenas-uma-vez">Configure Apenas Uma Vez</a></h2>
+<p>Diga ao git quem você é, uma vez por computador. Use o e-mail que você usará no GitHub (<a href="t42.html">T42</a> mostra como mantê-lo privado):</p>
+<pre><code>git config --global user.name &quot;Seu Nome&quot;
+git config --global user.email &quot;voce@exemplo.com&quot;
 </code></pre>
-<p>A project made from the starter is already a repository (<a href="w04.html">W04</a>): <code>kit/new_project.py</code> ran these three commands for you. A folder you start yourself needs them once:</p>
+<p>Um projeto feito a partir do starter já é um repositório (<a href="w04.html">W04</a>): <code>kit/new_project.py</code> executou esses três comandos para você. Uma pasta que você inicia sozinho precisa deles uma vez:</p>
 <pre><code>git init -b main
 git add -A
-git commit -m &quot;The starter&quot;
+git commit -m &quot;O starter&quot;
 </code></pre>
-<p><code>-b main</code> names the main line of history <code>main</code>, the name GitHub uses. The first commit is the starting point every later snapshot builds on.</p>
-<p><strong>What stays out:</strong> the starter's <code>.gitignore</code> lists <code>data.sqlite3</code>, <code>.venv/</code> and <code>__pycache__/</code>. Your data, the installed packages and Python's caches are never recorded. Secrets never go in either (<a href="t43.html">T43</a>).</p>
-<h2 id="who-commits-what"><a class="heading-anchor" href="#who-commits-what">Who Commits What</a></h2>
+<p><code>-b main</code> nomeia a linha principal do histórico como <code>main</code>, o nome que o GitHub usa. O primeiro commit é o ponto de partida sobre o qual todos os instantâneos posteriores são construídos.</p>
+<p><strong>O que fica de fora:</strong> o <code>.gitignore</code> do starter lista <code>data.sqlite3</code>, <code>.venv/</code> e <code>__pycache__/</code>. Seus dados, os pacotes instalados e os caches do Python nunca são gravados. Segredos também nunca entram (<a href="t43.html">T43</a>).</p>
+<h2 id="quem-faz-commit-de-o-qu"><a class="heading-anchor" href="#quem-faz-commit-de-o-qu">Quem Faz Commit de O quê</a></h2>
 <table>
 <thead>
 <tr>
-<th>Who</th>
-<th>When</th>
-<th>What</th>
+<th>Quem</th>
+<th>Quando</th>
+<th>O quê</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>The harness</td>
-<td>A request is verified</td>
-<td>Only the files that request changed, its task and <code>ROADMAP.md</code></td>
+<td>O harness</td>
+<td>Uma requisição é verificada</td>
+<td>Apenas os arquivos que a requisição alterou, sua tarefa e <code>ROADMAP.md</code></td>
 </tr>
 <tr>
-<td>You</td>
-<td>When you choose</td>
-<td>Your own edits, from a terminal</td>
+<td>Você</td>
+<td>Quando você escolher</td>
+<td>Suas próprias edições, a partir de um terminal</td>
 </tr>
 <tr>
 <td>Pi</td>
-<td>Never during a request</td>
-<td>Gate sends <code>git commit</code> back (rule G-013)</td>
+<td>Nunca durante uma requisição</td>
+<td>O Gate envia <code>git commit</code> de volta (regra G-013)</td>
 </tr>
 </tbody>
 </table>
-<p>So when you edit a file yourself, in the Work view or your editor, the harness leaves your edit alone. Commit it yourself when you are happy:</p>
+<p>Portanto, quando você edita um arquivo sozinho, na visualização de Trabalho (Work) ou no seu editor, o harness deixa sua edição em paz. Faça o commit você mesmo quando estiver satisfeito:</p>
 <pre><code>git add messages/ja.json
-git commit -m &quot;Better Japanese for the empty list&quot;
+git commit -m &quot;Melhor japonês para a lista vazia&quot;
 </code></pre>
-<h2 id="flip-through-the-album"><a class="heading-anchor" href="#flip-through-the-album">Flip Through the Album</a></h2>
-<p>Four commands answer almost every question. Run them in a terminal in the project folder:</p>
-<pre><code>git log --oneline     # every snapshot, newest first, one line each
-git status            # what changed since the last snapshot
-git diff              # exactly which lines changed, not yet committed
-git show HEAD         # the newest snapshot: its message and every changed line
+<h2 id="folheie-o-lbum"><a class="heading-anchor" href="#folheie-o-lbum">Folheie o Álbum</a></h2>
+<p>Quatro comandos respondem a quase todas as perguntas. Execute-os em um terminal na pasta do projeto:</p>
+<pre><code>git log --oneline     # cada instantâneo, o mais recente primeiro, uma linha cada
+git status            # o que mudou desde o último instantâneo
+git diff              # exatamente quais linhas mudaram, ainda não confirmadas
+git show HEAD         # o instantâneo mais recente: sua mensagem e cada linha alterada
 </code></pre>
-<p><code>HEAD</code> means "the newest commit". You can use any commit's short id from <code>git log</code> instead, like <code>git show 3f2a91c</code>.</p>
-<p>In a diff, lines starting with <code>-</code> were removed and lines starting with <code>+</code> were added. Reading Pi's diffs is the best way to learn: you see exactly what a request did, in a few lines.</p>
+<p><code>HEAD</code> significa "o commit mais recente". Você pode usar o ID curto de qualquer commit do <code>git log</code> em vez disso, como <code>git show 3f2a91c</code>.</p>
+<p>Em um diff, as linhas que começam com <code>-</code> foram removidas e as linhas que começam com <code>+</code> foram adicionadas. Ler os diffs do Pi é a melhor maneira de aprender: você vê exatamente o que uma requisição fez, em poucas linhas.</p>
 <div class="mermaid">
 gitGraph
-    commit id: "The starter"
-    commit id: "My Notes (task 002)"
-    commit id: "Dates (task 003)"
-    commit id: "Revert dates"
+    commit id: "O starter"
+    commit id: "Minhas notas (tarefa 002)"
+    commit id: "Datas (tarefa 003)"
+    commit id: "Reverter datas"
 
 </div>
-<h2 id="go-back"><a class="heading-anchor" href="#go-back">Go Back</a></h2>
-<p>Every verified request is one commit, so undoing a request is one command:</p>
+<h2 id="volte-no-tempo"><a class="heading-anchor" href="#volte-no-tempo">Volte no Tempo</a></h2>
+<p>Cada requisição verificada é um commit, portanto, desfazer uma requisição é um único comando:</p>
 <pre><code>git revert --no-edit HEAD
 </code></pre>
-<p>It adds a new commit that undoes the newest one. History is kept, so you can undo the undo. To undo an older request, give its id instead of <code>HEAD</code>. <a href="w03.html">W03</a> showed the same, and the <strong>Undo This Request</strong> button that is coming.</p>
-<p>To throw away your own changes that you have <strong>not</strong> committed yet, in one file:</p>
+<p>Ele adiciona um novo commit que desfaz o mais recente. O histórico é mantido, para que você possa desfazer o "desfazer". Para desfazer uma requisição mais antiga, forneça o ID dela em vez de <code>HEAD</code>. <a href="w03.html">W03</a> mostrou o mesmo, e o botão <strong>Desfazer Esta Requisição</strong> está chegando.</p>
+<p>Para descartar suas próprias alterações que você <strong>ainda não</strong> confirmou, em um único arquivo:</p>
 <pre><code>git restore app/templates/pages/index.html
 </code></pre>
-<p>Careful: that edit is gone for good. Git can only bring back what was committed.</p>
-<h2 id="try-ideas-on-a-branch"><a class="heading-anchor" href="#try-ideas-on-a-branch">Try Ideas on a Branch</a></h2>
-<p>A <strong>branch</strong> is a parallel line of history. Use one to try something you might throw away:</p>
-<pre><code>git switch -c try-dark-mode    # a new branch, and move onto it
+<p>Cuidado: essa edição desaparece para sempre. O Git só consegue trazer de volta o que foi confirmado (commitado).</p>
+<h2 id="teste-ideias-em-um-branch"><a class="heading-anchor" href="#teste-ideias-em-um-branch">Teste Ideias em um Branch</a></h2>
+<p>Um <strong>branch</strong> (ramificação) é uma linha paralela de histórico. Use um para testar algo que você talvez queira descartar:</p>
+<pre><code>git switch -c try-dark-mode    # um novo branch e muda para ele
 </code></pre>
-<p>Now send Pi your requests as usual. The harness commits onto this branch. If you like the result, go back and bring it in:</p>
+<p>Agora envie suas requisições para o Pi como de costume. O harness faz o commit neste branch. Se gostar do resultado, volte e traga-o para cá:</p>
 <pre><code>git switch main
 git merge try-dark-mode
 </code></pre>
-<p>If you do not like it, go back to <code>main</code> and delete the branch with <code>git branch -D try-dark-mode</code>. <code>main</code> never saw the experiment.</p>
-<p>Always check which branch you are on before asking Pi for work: <code>git status</code> says it on its first line.</p>
-<h2 id="why-this-matters-so-much"><a class="heading-anchor" href="#why-this-matters-so-much">Why This Matters So Much</a></h2>
-<p>An AI changes code fast. Fast changes without history are frightening: one bad request could break something that worked yesterday, and you would not know what changed. With a snapshot per verified request, nothing is ever really lost, and every change has a reason (its task) and a proof (its tests). That is what makes it safe to let Pi work quickly.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>Se não gostar, volte para o <code>main</code> e exclua o branch com <code>git branch -D try-dark-mode</code>. O <code>main</code> nunca viu o experimento.</p>
+<p>Sempre verifique em qual branch você está antes de pedir trabalho ao Pi: <code>git status</code> mostra isso na primeira linha.</p>
+<h2 id="por-que-isso-importa-tanto"><a class="heading-anchor" href="#por-que-isso-importa-tanto">Por Que Isso Importa Tanto</a></h2>
+<p>Uma IA altera código rapidamente. Mudanças rápidas sem histórico são assustadoras: uma requisição ruim pode quebrar algo que funcionava ontem, e você não saberia o que mudou. Com um instantâneo por requisição verificada, nada é realmente perdido, e cada mudança tem um motivo (sua tarefa) e uma prova (seus testes). É isso que torna seguro deixar o Pi trabalhar rapidamente.</p>
+<h2 id="o-exerc-cio-desta-semana"><a class="heading-anchor" href="#o-exerc-cio-desta-semana">O Exercício desta Semana</a></h2>
 <ol>
-<li>Read <a href="t19.html">T19</a>. Then run <code>git log --oneline</code> in your notes project and match each commit to a task file.</li>
-<li>Run <code>git show</code> on Pi's latest commit and read the diff. Explain one <code>+</code> line in plain words.</li>
-<li>Make a branch, ask Pi for a small change on it, then switch back to <code>main</code> and see that the change is not there.</li>
-<li>Edit a word in <code>messages/en.json</code> yourself and commit it with your own message.</li>
+<li>Leia <a href="t19.html">T19</a>. Em seguida, execute <code>git log --oneline</code> no seu projeto de notas e associe cada commit a um arquivo de tarefa.</li>
+<li>Execute <code>git show</code> no último commit do Pi e leia o diff. Explique uma linha <code>+</code> com suas próprias palavras.</li>
+<li>Crie um branch, peça ao Pi uma pequena alteração nele, depois volte para o <code>main</code> e verifique que a alteração não está lá.</li>
+<li>Edite uma palavra em <code>messages/en.json</code> você mesmo e faça o commit com sua própria mensagem.</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="principais-aprendizados"><a class="heading-anchor" href="#principais-aprendizados">Principais Aprendizados</a></h2>
 <ul>
-<li>Set git up once: your name and email. A project from the starter already has its repository and first commit</li>
-<li>The harness commits each verified request; you commit your own edits; Pi never commits during a request</li>
-<li>git log, git status, git diff and git show answer almost every question about what changed</li>
-<li>git revert undoes a commit with a new commit; uncommitted work cannot be brought back</li>
-<li>Branches let you try an idea and throw it away without touching main</li>
+<li>Configure o git uma vez: seu nome e e-mail. Um projeto gerado pelo starter já possui seu repositório e primeiro commit</li>
+<li>O harness faz o commit de cada requisição verificada; você faz o commit das suas próprias edições; o Pi nunca faz commit durante uma requisição</li>
+<li>git log, git status, git diff e git show respondem a quase todas as perguntas sobre o que mudou</li>
+<li>git revert desfaz um commit criando um novo commit; o trabalho não confirmado não pode ser recuperado</li>
+<li>Os branches permitem que você teste uma ideia e a descarte sem tocar no main</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

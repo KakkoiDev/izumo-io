@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Asking Well: Requests, Context, Pi's Memory - KakkoiSchool</title>
+  <title>Pedindo Bem: Solicitações, Contexto e a Memória do Pi - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,63 +48,63 @@
           <a href="w03.html">Próxima</a>
         </div>
       </nav>
-      <h1 id="w02-asking-well-requests-context-pi-s-memory"><a class="heading-anchor" href="#w02-asking-well-requests-context-pi-s-memory">W02: Asking Well: Requests, Context, Pi's Memory</a></h1>
-<p class="lesson-intro">A carpenter who gets a note saying "make a table" will make <em>a</em> table. Maybe round, maybe too tall, maybe in the wrong wood. A good work order says what it is for, how big, and how you will check it: "a table for four, 75 cm high, it must not wobble". Your requests to Pi are work orders. This lesson makes them sharp, shows what Pi can see when it reads them, and gives Pi a notebook of standing instructions.</p>
-<h2 id="one-request-one-job"><a class="heading-anchor" href="#one-request-one-job">One Request, One Job</a></h2>
-<p>Each message you send in a project's chat becomes <strong>one request</strong>. The harness gives each request its own task file and, when it is verified, its own snapshot (<a href="w03.html">W03</a>). So keep one job per request:</p>
+      <h1 id="w02-pedindo-bem-solicita-es-contexto-e-a-mem-ria-do-pi"><a class="heading-anchor" href="#w02-pedindo-bem-solicita-es-contexto-e-a-mem-ria-do-pi">W02: Pedindo Bem: Solicitações, Contexto e a Memória do Pi</a></h1>
+<p class="lesson-intro">Um carpinteiro que recebe um bilhete dizendo "faça uma mesa" fará <em>uma</em> mesa. Talvez redonda, talvez alta demais, talvez na madeira errada. Uma boa ordem de serviço diz para que serve, qual o tamanho e como você vai conferir: "uma mesa para quatro pessoas, 75 cm de altura, não pode balançar". Suas solicitações ao Pi são ordens de serviço. Esta lição faz com que elas sejam precisas, mostra o que o Pi consegue ver quando as lê e dá ao Pi um caderno de instruções permanentes.</p>
+<h2 id="uma-solicita-o-uma-tarefa"><a class="heading-anchor" href="#uma-solicita-o-uma-tarefa">Uma Solicitação, Uma Tarefa</a></h2>
+<p>Cada mensagem que você envia no chat de um projeto se torna <strong>uma solicitação</strong>. O mecanismo (<em>harness</em>) dá a cada solicitação seu próprio arquivo de tarefa e, quando verificada, seu próprio instantâneo (<em>snapshot</em>) (<a href="w03.html">W03</a>). Portanto, mantenha um trabalho por solicitação:</p>
 <ul>
-<li>Weak: <em>"Make the notes app better and add dates and fix the delete thing."</em></li>
-<li>Strong: <em>"Show each note's date under its title, like 15 Oct 2026."</em></li>
+<li>Fraco: <em>"Melhore o aplicativo de notas, adicione datas e conserte aquela coisa de excluir."</em></li>
+<li>Forte: <em>"Mostre a data de cada nota abaixo do título, como 15 Out 2026."</em></li>
 </ul>
-<p>Small requests are easier for Pi to finish, easier for the harness to verify, and easier for you to undo.</p>
-<h2 id="the-four-levers-for-an-app"><a class="heading-anchor" href="#the-four-levers-for-an-app">The Four Levers, for an App</a></h2>
-<p><a href="a03.html">A03</a> taught four levers: task, audience, format, constraints. For an app, they become:</p>
+<p>Solicitações pequenas são mais fáceis de o Pi concluir, mais fáceis para o mecanismo verificar e mais fáceis para você desfazer.</p>
+<h2 id="as-quatro-alavancas-para-um-aplicativo"><a class="heading-anchor" href="#as-quatro-alavancas-para-um-aplicativo">As Quatro Alavancas, para um Aplicativo</a></h2>
+<p><a href="a03.html">A03</a> ensinou quatro alavancas: tarefa, público, formato, restrições. Para um aplicativo, elas se tornam:</p>
 <ul>
-<li><strong>What it should do</strong>, in the person's words: <em>"When I add a note with an empty title, show a message instead of saving it."</em></li>
-<li><strong>How you will know it works</strong>: <em>"Typing only spaces should show 'Write something first.'"</em> This sentence is almost a test already, and Pi will turn it into one.</li>
-<li><strong>Where</strong>: the page, the button, the file if you know it.</li>
-<li><strong>What not to change</strong>: <em>"Keep the current layout."</em></li>
+<li><strong>O que deve fazer</strong>, nas palavras da pessoa: <em>"Quando eu adicionar uma nota com título vazio, mostre uma mensagem em vez de salvá-la."</em></li>
+<li><strong>Como você saberá que funciona</strong>: <em>"Digitar apenas espaços deve mostrar 'Escreva algo primeiro'."</em> Esta frase já é quase um teste, e o Pi a transformará em um.</li>
+<li><strong>Onde</strong>: a página, o botão, o arquivo se você souber.</li>
+<li><strong>O que não mudar</strong>: <em>"Mantenha o layout atual."</em></li>
 </ul>
-<p>If you are unsure what you want, ask for options first: <em>"Give me three ways to show the date, and do not change any code yet."</em></p>
-<h2 id="what-pi-sees"><a class="heading-anchor" href="#what-pi-sees">What Pi Sees</a></h2>
-<p>Pi only knows what is in front of it (<a href="a04.html">A04</a>). With each request, the harness picks a small set of files for Pi: the plan (<code>ROADMAP.md</code> and the open tasks), the file you have open, files you mention by name, and a few related ones. It keeps this small on purpose, about 4,000 tokens, so Pi stays focused.</p>
-<p>You can see the list before you send. Under the chat box, the line <strong>"Pi sees:"</strong> names each file. After an answer, <strong>"Also read:"</strong> lists the files Pi opened by itself.</p>
-<p>So the best trick is simple: <strong>name the file.</strong></p>
+<p>Se você não tiver certeza do que quer, peça opções primeiro: <em>"Me dê três maneiras de mostrar a data e não altere nenhum código ainda."</em></p>
+<h2 id="o-que-o-pi-v"><a class="heading-anchor" href="#o-que-o-pi-v">O que o Pi Vê</a></h2>
+<p>O Pi só sabe o que está na frente dele (<a href="a04.html">A04</a>). A cada solicitação, o mecanismo escolhe um pequeno conjunto de arquivos para o Pi: o plano (<code>ROADMAP.md</code> e as tarefas abertas), o arquivo que você tem aberto, arquivos que você menciona pelo nome e alguns relacionados. Ele mantém isso pequeno de propósito, cerca de 4.000 tokens, para que o Pi permaneça focado.</p>
+<p>Você pode ver a lista antes de enviar. Abaixo da caixa de chat, a linha <strong>"Pi sees:"</strong> (O Pi vê:) nomeia cada arquivo. Após uma resposta, <strong>"Also read:"</strong> (Também leu:) lista os arquivos que o Pi abriu sozinho.</p>
+<p>Portanto, o melhor truque é simples: <strong>cite o arquivo pelo nome.</strong></p>
 <ul>
-<li><em>"In <code>app/templates/fragments/note_item.html</code>, put the date under the title."</em></li>
+<li><em>"Em <code>app/templates/fragments/note_item.html</code>, coloque a data abaixo do título."</em></li>
 </ul>
-<p>When Pi gets something wrong because it "did not know", look at the "Pi sees:" line first. The missing fact was probably not there.</p>
-<h2 id="comments-asking-about-one-passage"><a class="heading-anchor" href="#comments-asking-about-one-passage">Comments: Asking About One Passage</a></h2>
-<p>You do not have to ask everything in the chat. In the <strong>Work</strong> view, select some text in a file and choose <strong>Comment</strong> (⇧⌘M). Write your question and choose <strong>Ask Pi</strong>. The answer appears in that comment's thread, attached to the file, and it does not use up the project chat. <strong>Ask Pi about this whole file</strong>, at the bottom of Review, does the same for the entire page.</p>
-<p>This is great for "what does this line do?" and "explain this file to a beginner".</p>
-<h2 id="pi-s-memory-agents-md"><a class="heading-anchor" href="#pi-s-memory-agents-md">Pi's Memory: AGENTS.md</a></h2>
-<p><a href="a05.html">A05</a> introduced <code>AGENTS.md</code>: a plain text file of standing instructions the assistant reads every time. Pi Workbench keeps a shared one at <code>~/pi-local-harness-data/AGENTS.md</code>. The harness reloads it before every request, so a change applies to your next message.</p>
-<p>Good things to put there:</p>
-<pre><code># About me
-I am new to programming. Explain each change in two plain sentences.
-When you change a page, tell me which address to open to see it.
-Answer in Japanese, but keep code and file names in English.
+<p>Quando o Pi errar algo porque "não sabia", olhe primeiro para a linha "Pi sees:". O fato ausente provavelmente não estava lá.</p>
+<h2 id="coment-rios-perguntando-sobre-um-nico-trecho"><a class="heading-anchor" href="#coment-rios-perguntando-sobre-um-nico-trecho">Comentários: Perguntando Sobre um Único Trecho</a></h2>
+<p>Você não precisa perguntar tudo no chat. Na visualização <strong>Work</strong> (Trabalho), selecione um texto em um arquivo e escolha <strong>Comment</strong> (Comentar) (⇧⌘M). Escreva sua pergunta e escolha <strong>Ask Pi</strong> (Perguntar ao Pi). A resposta aparece no tópico daquele comentário, anexada ao arquivo, e não gasta o chat do projeto. <strong>Ask Pi about this whole file</strong> (Perguntar ao Pi sobre este arquivo inteiro), na parte inferior de Review (Revisão), faz o mesmo para a página inteira.</p>
+<p>Isso é ótimo para "o que esta linha faz?" e "explique este arquivo para um iniciante".</p>
+<h2 id="a-mem-ria-do-pi-agents-md"><a class="heading-anchor" href="#a-mem-ria-do-pi-agents-md">A Memória do Pi: AGENTS.md</a></h2>
+<p><a href="a05.html">A05</a> apresentou o <code>AGENTS.md</code>: um arquivo de texto simples com instruções permanentes que o assistente lê todas as vezes. O Pi Workbench mantém um arquivo compartilhado em <code>~/pi-local-harness-data/AGENTS.md</code>. O mecanismo o recarrega antes de cada solicitação, de modo que uma alteração se aplica à sua próxima mensagem.</p>
+<p>Coisas boas para colocar lá:</p>
+<pre><code># Sobre mim
+Sou iniciante em programação. Explique cada alteração em duas frases simples.
+Quando você alterar uma página, me diga qual endereço abrir para vê-la.
+Responda em japonês, mas mantenha o código e os nomes de arquivos em inglês.
 </code></pre>
-<p>Pi also adds short lessons to it after a confirmed mistake, so the same mistake is less likely next time. Read it now and then, and delete anything wrong. Keep it short: every line costs Pi attention on every request.</p>
-<p>Never put secrets there. It is sent to the model with every request.</p>
-<h2 id="keep-the-conversation-clean"><a class="heading-anchor" href="#keep-the-conversation-clean">Keep the Conversation Clean</a></h2>
-<p>Each project has one chat, and Pi remembers it. That is useful, but a long chat full of abandoned ideas confuses a small model. When you change topic completely, say so: <em>"New topic: forget the date idea."</em> And when a request goes badly, a fresh, better request often beats five corrections.</p>
-<p>Pi Workbench will soon show the right KakkoiSchool lesson under Pi's answer the first time you meet an idea, like "New to git? Lesson T19, 10 minutes". Until then, this course links them for you.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>O Pi também adiciona pequenas lições a ele após um erro confirmado, para que o mesmo erro seja menos provável na próxima vez. Leia-o de vez em quando e exclua qualquer coisa errada. Mantenha-o curto: cada linha custa atenção do Pi a cada solicitação.</p>
+<p>Nunca coloque segredos lá. Ele é enviado ao modelo a cada solicitação.</p>
+<h2 id="mantenha-a-conversa-limpa"><a class="heading-anchor" href="#mantenha-a-conversa-limpa">Mantenha a Conversa Limpa</a></h2>
+<p>Cada projeto tem um chat, e o Pi se lembra dele. Isso é útil, mas um chat longo cheio de ideias abandonadas confunde um modelo pequeno. Quando você mudar de assunto completamente, diga isso: <em>"Novo tópico: esqueça a ideia da data."</em> E quando uma solicitação der errado, uma solicitação nova e melhor geralmente supera cinco correções.</p>
+<p>O Pi Workbench em breve mostrará a lição correta da KakkoiSchool sob a resposta do Pi na primeira vez que você encontrar uma ideia, como "Novo no git? Lição T19, 10 minutos". Até lá, este curso as vincula para você.</p>
+<h2 id="o-exerc-cio-desta-semana"><a class="heading-anchor" href="#o-exerc-cio-desta-semana">O Exercício desta Semana</a></h2>
 <ol>
-<li>Take one thing you want from an app. Write the lazy one-line version.</li>
-<li>Rewrite it with the four levers: what, how you will know, where, what not to change.</li>
-<li>In your <code>hello</code> project, open <code>ROADMAP.md</code>, type a request in the chat, and read the "Pi sees:" line before sending. Is the right file there?</li>
-<li>Open <code>~/pi-local-harness-data/AGENTS.md</code> in a text editor and add two lines about how you like answers.</li>
+<li>Peguem uma coisa que vocês querem de um aplicativo. Escrevam a versão preguiçosa de uma linha.</li>
+<li>Reescrevam-na com as quatro alavancas: o quê, como saberão, onde, o que não mudar.</li>
+<li>No projeto <code>hello</code>, abra o <code>ROADMAP.md</code>, digite uma solicitação no chat e leia a linha "Pi sees:" antes de enviar. O arquivo certo está lá?</li>
+<li>Abra <code>~/pi-local-harness-data/AGENTS.md</code> em um editor de texto e adicione duas linhas sobre como você gosta das respostas.</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="principais-pontos"><a class="heading-anchor" href="#principais-pontos">Principais Pontos</a></h2>
 <ul>
-<li>Each message is one request with its own task and snapshot: one job per request</li>
-<li>Say what it should do, how you will know it works, where, and what not to change</li>
-<li>Pi sees only a small set of files: check the "Pi sees:" line, and name the file when you can</li>
-<li>Comments ask Pi about one passage without using up the chat</li>
-<li>AGENTS.md holds standing instructions, reloaded before every request. Keep it short, and never put secrets in it</li>
+<li>Cada mensagem é uma solicitação com sua própria tarefa e instantâneo: um trabalho por solicitação</li>
+<li>Diga o que deve fazer, como você saberá que funciona, onde e o que não mudar</li>
+<li>O Pi vê apenas um pequeno conjunto de arquivos: verifique a linha "Pi sees:" e cite o arquivo pelo nome sempre que puder</li>
+<li>Os comentários perguntam ao Pi sobre um único trecho sem gastar o chat</li>
+<li>O AGENTS.md armazena instruções permanentes, recarregadas antes de cada solicitação. Mantenha-o curto e nunca coloque segredos nele</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

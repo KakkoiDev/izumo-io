@@ -48,99 +48,99 @@
           <a href="w13.html">Próxima</a>
         </div>
       </nav>
-      <h1 id="w12-github-account-connect-first-repository"><a class="heading-anchor" href="#w12-github-account-connect-first-repository">W12: GitHub: Account, Connect, First Repository</a></h1>
-<p class="lesson-intro">Your git history is a diary kept on your desk. It works without the internet, and it is yours. But a desk can burn, a laptop can be stolen, and a friend cannot read a diary that never leaves your room. <strong>GitHub</strong> is a library across town that keeps a copy of your diary safe, and can share it with anyone you choose. This lesson gets you a library card, connects your computer to the library, and puts your notes app on the shelf.</p>
-<h2 id="git-and-github"><a class="heading-anchor" href="#git-and-github">Git and GitHub</a></h2>
-<p><strong>Git</strong> runs on your computer and records history (<a href="w11.html">W11</a>). <strong>GitHub</strong> is a website that stores git repositories online. Three new lessons in this school walk through every click; this one strings them together for your Pi Workbench project:</p>
+      <h1 id="w12-github-conta-conex-o-primeiro-reposit-rio"><a class="heading-anchor" href="#w12-github-conta-conex-o-primeiro-reposit-rio">W12: GitHub: Conta, Conexão, Primeiro Repositório</a></h1>
+<p class="lesson-intro">O seu histórico do git é um diário mantido na sua escrivaninha. Ele funciona sem internet e pertence a você. Mas uma escrivaninha pode pegar fogo, um notebook pode ser roubado e um amigo não pode ler um diário que nunca sai do seu quarto. O <strong>GitHub</strong> é uma biblioteca na outra ponta da cidade que guarda uma cópia do seu diário em segurança e pode compartilhá-la com quem você escolher. Esta lição dá a você um cartão da biblioteca, conecta o seu computador à biblioteca e coloca o seu aplicativo de notas na prateleira.</p>
+<h2 id="git-e-github"><a class="heading-anchor" href="#git-e-github">Git e GitHub</a></h2>
+<p>O <strong>Git</strong> roda no seu computador e registra o histórico (<a href="w11.html">W11</a>). O <strong>GitHub</strong> é um site que armazena repositórios git online. Três novas lições nesta escola percorrem cada clique; esta lição as une para o seu projeto Pi Workbench:</p>
 <ol>
-<li><a href="t41.html">T41: Your GitHub Account</a>: sign up, choose a username, turn on two-factor.</li>
-<li><a href="t42.html">T42: Connect Your Computer to GitHub</a>: the <code>gh</code> tool and your name in git.</li>
-<li><a href="t43.html">T43: Your First Repository</a>: <code>.gitignore</code> first, one command to publish, secrets kept out.</li>
+<li><a href="t41.html">T41: Your GitHub Account</a>: cadastre-se, escolha um nome de usuário, ative a autenticação de dois fatores.</li>
+<li><a href="t42.html">T42: Connect Your Computer to GitHub</a>: a ferramenta <code>gh</code> e seu nome no git.</li>
+<li><a href="t43.html">T43: Your First Repository</a>: <code>.gitignore</code> primeiro, um comando para publicar, segredos mantidos fora.</li>
 </ol>
-<h2 id="step-1-an-account"><a class="heading-anchor" href="#step-1-an-account">Step 1: An Account</a></h2>
-<p>Follow <a href="t41.html">T41</a>. Two things matter most:</p>
+<h2 id="passo-1-uma-conta"><a class="heading-anchor" href="#passo-1-uma-conta">Passo 1: Uma Conta</a></h2>
+<p>Siga a <a href="t41.html">T41</a>. Duas coisas importam mais:</p>
 <ul>
-<li><strong>A username you will be happy with in five years.</strong> It appears in every link to your work.</li>
-<li><strong>Two-factor authentication.</strong> Turn it on now. Your account will hold your code; protect it like your email.</li>
+<li><strong>Um nome de usuário com o qual você ficará feliz daqui a cinco anos.</strong> Ele aparece em cada link para o seu trabalho.</li>
+<li><strong>Autenticação de dois fatores.</strong> Ative-a agora. Sua conta guardará o seu código; proteja-a como o seu e-mail.</li>
 </ul>
-<p>The free plan is enough for everything in this course, including private repositories.</p>
-<h2 id="step-2-connect-this-computer"><a class="heading-anchor" href="#step-2-connect-this-computer">Step 2: Connect This Computer</a></h2>
-<p>GitHub has to know that your computer is allowed to push to your account. Follow <a href="t42.html">T42</a>'s recommended path. In short:</p>
+<p>O plano gratuito é suficiente para tudo neste curso, incluindo repositórios privados.</p>
+<h2 id="passo-2-conectar-este-computador"><a class="heading-anchor" href="#passo-2-conectar-este-computador">Passo 2: Conectar Este Computador</a></h2>
+<p>O GitHub precisa saber que o seu computador tem permissão para fazer <em>push</em> para a sua conta. Siga o caminho recomendado na <a href="t42.html">T42</a>. Em resumo:</p>
 <pre><code>gh auth login        # GitHub.com, HTTPS, Yes, Login with a web browser
-gh auth status       # check: &quot;Logged in to github.com account ...&quot;
+gh auth status       # verificação: &quot;Logged in to github.com account ...&quot;
 </code></pre>
-<p><code>gh</code> opens your browser, you sign in and paste a one-time code. The key is stored in your computer's keychain, never in your project. You type your password only into GitHub's own page, never into a chat with Pi.</p>
-<h2 id="step-3-publish-your-project"><a class="heading-anchor" href="#step-3-publish-your-project">Step 3: Publish Your Project</a></h2>
-<p>Your notes project is already a git repository with commits. One command creates the repository on GitHub, connects it, and pushes everything:</p>
+<p>O <code>gh</code> abre o seu navegador, você faz login e cola um código de uso único. A chave é armazenada no chaveiro do seu computador, nunca no seu projeto. Você digita sua senha apenas na página do próprio GitHub, nunca em um chat com o Pi.</p>
+<h2 id="passo-3-publicar-o-seu-projeto"><a class="heading-anchor" href="#passo-3-publicar-o-seu-projeto">Passo 3: Publicar o Seu Projeto</a></h2>
+<p>O seu projeto de notas já é um repositório git com commits. Um único comando cria o repositório no GitHub, o conecta e envia tudo:</p>
 <pre><code>gh repo create notes --private --source=. --push
 </code></pre>
 <ul>
-<li><code>notes</code> is the name on GitHub.</li>
-<li><code>--private</code> means only you (and people you invite) can see it. <code>--public</code> means everyone in the world can.</li>
-<li><code>--source=.</code> uses the repository in this folder. Run it from the project folder.</li>
-<li><code>--push</code> sends your commits up straight away.</li>
+<li><code>notes</code> é o nome no GitHub.</li>
+<li><code>--private</code> significa que apenas você (e as pessoas que você convidar) podem vê-lo. <code>--public</code> significa que todos no mundo podem.</li>
+<li><code>--source=.</code> usa o repositório nesta pasta. Execute-o a partir da pasta do projeto.</li>
+<li><code>--push</code> envia os seus commits imediatamente.</li>
 </ul>
-<p>Open it in the browser with <code>gh repo view --web</code>. You will see your files, and in the commit history, each verified request with its task number, signed by "Pi Workbench".</p>
-<h2 id="public-or-private"><a class="heading-anchor" href="#public-or-private">Public or Private?</a></h2>
+<p>Abra-o no navegador com <code>gh repo view --web</code>. Você verá os seus arquivos e, no histórico de commits, cada solicitação verificada com o seu número de tarefa, assinada por "Pi Workbench".</p>
+<h2 id="p-blico-ou-privado"><a class="heading-anchor" href="#p-blico-ou-privado">Público ou Privado?</a></h2>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>Private</th>
-<th>Public</th>
+<th>Privado</th>
+<th>Público</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Who can see the code</td>
-<td>You and people you invite</td>
-<td>Everyone</td>
+<td>Quem pode ver o código</td>
+<td>Você e as pessoas que você convidar</td>
+<td>Todo mundo</td>
 </tr>
 <tr>
-<td>Good for</td>
-<td>Personal apps, anything unfinished</td>
-<td>Sharing, portfolios, open source</td>
+<td>Bom para</td>
+<td>Aplicativos pessoais, qualquer coisa inacabada</td>
+<td>Compartilhamento, portfólios, código aberto</td>
 </tr>
 <tr>
-<td>Free GitHub Pages</td>
-<td>Not on the free plan</td>
-<td>Yes (<a href="w14.html">W14</a>)</td>
+<td>GitHub Pages gratuito</td>
+<td>Não no plano gratuito</td>
+<td>Sim (<a href="w14.html">W14</a>)</td>
 </tr>
 <tr>
-<td>Releases (downloads)</td>
-<td>Need a GitHub login</td>
-<td>Anyone can download (<a href="w15.html">W15</a>)</td>
+<td>Versões (downloads)</td>
+<td>É preciso um login no GitHub</td>
+<td>Qualquer um pode baixar (<a href="w15.html">W15</a>)</td>
 </tr>
 </tbody>
 </table>
-<p>Start private. Making a repository public later is one setting. Making a public one private again does not un-publish what people already copied.</p>
-<p><strong>Before anything goes public</strong>, read <a href="t43.html">T43</a>'s "Keeping Secrets Out". The rule is simple: no passwords, keys or personal data in any file, ever, because git remembers old versions too. Your <code>data.sqlite3</code> is already in <code>.gitignore</code>, so your notes stay on your computer.</p>
-<h2 id="the-daily-loop"><a class="heading-anchor" href="#the-daily-loop">The Daily Loop</a></h2>
-<p>The harness commits verified work on your computer. It <strong>never pushes</strong>. Sending your history to GitHub is always your decision:</p>
+<p>Comece como privado. Tornar um repositório público mais tarde é apenas uma configuração. Tornar um repositório público privado novamente não desfaz a publicação do que as pessoas já copiarão.</p>
+<p><strong>Antes que qualquer coisa se torne pública</strong>, leia "Mantendo Segredos Fora" na <a href="t43.html">T43</a>. A regra é simples: sem senhas, chaves ou dados pessoais em nenhum arquivo, nunca, porque o git também se lembra de versões antigas. O seu <code>data.sqlite3</code> já está no <code>.gitignore</code>, então as suas notas continuam no seu computador.</p>
+<h2 id="o-ciclo-di-rio"><a class="heading-anchor" href="#o-ciclo-di-rio">O Ciclo Diário</a></h2>
+<p>O <em>harness</em> faz commits de trabalho verificado no seu computador. Ele <strong>nunca faz <em>push</em></strong>. Enviar o seu histórico para o GitHub é sempre uma decisão sua:</p>
 <pre><code>git push
 </code></pre>
-<p>A good habit: push at the end of each working session. Then GitHub always has a copy of today's work. If your laptop dies, <code>gh repo clone notes</code> on a new computer brings everything back, minus the data file (which you back up separately, see <a href="w08.html">W08</a>).</p>
-<p>Pi Workbench will do this step for you soon: a recipe that creates the repository and pushes, asking for your yes before anything leaves your computer.</p>
-<h2 id="working-with-others"><a class="heading-anchor" href="#working-with-others">Working with Others</a></h2>
-<p>GitHub is where people work on the same project: branches, <strong>pull requests</strong> (a proposed change others can read and comment on before it joins <code>main</code>), and reviews. <a href="t20.html">T20: GitHub &amp; Collaboration</a> teaches that flow. You will not need it alone, but the moment a friend wants to help with your app, it is the way.</p>
-<p>The same applies to Pi Workbench itself: it is on GitHub too (<a href="https://github.com/KakkoiDev/pi-local-harness" target="_blank" rel="noopener">KakkoiDev/pi-local-harness</a>). If something in it does not work for you, opening an issue there is how you tell the people who build it.</p>
-<h2 id="when-push-fails"><a class="heading-anchor" href="#when-push-fails">When Push Fails</a></h2>
-<p>"Permission denied" or "Authentication failed" almost always means step 2 did not finish. Run <code>gh auth status</code>, and if it is not logged in, run <code>gh auth login</code> again. <a href="t42.html">T42</a>'s last section lists the other causes.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>Um bom hábito: faça <em>push</em> no final de cada sessão de trabalho. Assim, o GitHub sempre terá uma cópia do trabalho de hoje. Se o seu notebook pifar, <code>gh repo clone notes</code> em um computador novo traz tudo de volta, menos o arquivo de dados (que você faz backup separadamente, veja <a href="w08.html">W08</a>).</p>
+<p>O Pi Workbench fará esta etapa para você em breve: uma receita que cria o repositório e faz o <em>push</em>, pedindo o seu consentimento antes que qualquer coisa saia do seu computador.</p>
+<h2 id="trabalhando-com-outros"><a class="heading-anchor" href="#trabalhando-com-outros">Trabalhando com Outros</a></h2>
+<p>O GitHub é onde as pessoas trabalham no mesmo projeto: <em>branches</em>, <strong><em>pull requests</em></strong> (uma alteração proposta que outros podem ler e comentar antes de se juntar a <code>main</code>) e revisões. <a href="t20.html">T20: GitHub &amp; Collaboration</a> ensina esse fluxo. Você não precisará disso sozinho, mas no momento em que um amigo quiser ajudar com o seu aplicativo, esse é o caminho.</p>
+<p>O mesmo se aplica ao próprio Pi Workbench: ele também está no GitHub (<a href="https://github.com/KakkoiDev/pi-local-harness" target="_blank" rel="noopener">KakkoiDev/pi-local-harness</a>). Se algo nele não funcionar para você, abrir uma <em>issue</em> lá é a maneira de avisar as pessoas que o constroem.</p>
+<h2 id="quando-o-push-falha"><a class="heading-anchor" href="#quando-o-push-falha">Quando o Push Falha</a></h2>
+<p>"Permission denied" ou "Authentication failed" quase sempre significa que o passo 2 não foi concluído. Execute <code>gh auth status</code> e, se não estiver conectado, execute <code>gh auth login</code> novamente. A última seção da <a href="t42.html">T42</a> lista as outras causas.</p>
+<h2 id="o-exerc-cio-desta-semana"><a class="heading-anchor" href="#o-exerc-cio-desta-semana">O Exercício desta Semana</a></h2>
 <ol>
-<li>Make your GitHub account with two-factor (<a href="t41.html">T41</a>).</li>
-<li>Run <code>gh auth login</code>, then <code>gh auth status</code> (<a href="t42.html">T42</a>).</li>
-<li>Publish your notes project as a private repository with <code>gh repo create</code>.</li>
-<li>Ask Pi for one small change. When it is verified, run <code>git push</code> and find the new commit on GitHub.</li>
+<li>Crie a sua conta no GitHub com autenticação de dois fatores (<a href="t41.html">T41</a>).</li>
+<li>Execute <code>gh auth login</code> e, em seguida, <code>gh auth status</code> (<a href="t42.html">T42</a>).</li>
+<li>Publique o seu projeto de notas como um repositório privado com <code>gh repo create</code>.</li>
+<li>Peça ao Pi uma pequena alteração. Quando ela for verificada, execute <code>git push</code> e encontre o novo commit no GitHub.</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="pontos-principais"><a class="heading-anchor" href="#pontos-principais">Pontos Principais</a></h2>
 <ul>
-<li>Git keeps history on your computer; GitHub keeps a copy online and shares it</li>
-<li>Make an account with two-factor (T41), connect with gh auth login (T42), publish with gh repo create (T43)</li>
-<li>Start private; public means everyone, forever, so keep secrets out of every file</li>
-<li>The harness commits but never pushes: git push is always your decision</li>
-<li>Pull requests are how people work together on a project (T20)</li>
+<li>O Git mantém o histórico no seu computador; o GitHub guarda uma cópia online e a compartilha</li>
+<li>Crie uma conta com autenticação de dois fatores (T41), conecte com gh auth login (T42), publique com gh repo create (T43)</li>
+<li>Comece como privado; público significa todo mundo, para sempre, então mantenha segredos fora de qualquer arquivo</li>
+<li>O harness faz commits, mas nunca faz push: git push é sempre uma decisão sua</li>
+<li>Pull requests são a forma como as pessoas trabalham juntas em um projeto (T20)</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

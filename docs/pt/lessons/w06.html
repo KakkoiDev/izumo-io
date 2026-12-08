@@ -48,12 +48,12 @@
           <a href="w07.html">Próxima</a>
         </div>
       </nav>
-      <h1 id="w06-looking-good-basecoat-and-tailwind"><a class="heading-anchor" href="#w06-looking-good-basecoat-and-tailwind">W06: Looking Good: Basecoat and Tailwind</a></h1>
-<p class="lesson-intro">Furnishing a flat, you do not build a sofa. You buy one that already looks good, then decide where it goes: against this wall, two steps from the window. Your app's look works the same way. <strong>Basecoat</strong> is the furniture shop: buttons, cards, form fields and tables that already look good, each one a class name. <strong>Tailwind</strong> is the floor plan: small class names that place things, like "a grid with gaps" or "padding all around". Together they give you a clean app without writing CSS.</p>
-<h2 id="css-in-one-paragraph"><a class="heading-anchor" href="#css-in-one-paragraph">CSS in One Paragraph</a></h2>
-<p>The look of a web page comes from <strong>CSS</strong> rules. <a href="t07.html">T07: CSS Basics</a> and <a href="t08.html">T08: CSS Layout</a> teach how it works. In this stack you rarely write CSS yourself: you write class names in the HTML, and the CSS already exists for them.</p>
-<h2 id="basecoat-components-as-class-names"><a class="heading-anchor" href="#basecoat-components-as-class-names">Basecoat: Components as Class Names</a></h2>
-<p>The kit pins <strong>Basecoat 1.0.2</strong>. Its components are classes. These lines are almost always right:</p>
+      <h1 id="w06-apar-ncia-atraente-basecoat-e-tailwind"><a class="heading-anchor" href="#w06-apar-ncia-atraente-basecoat-e-tailwind">W06: Aparência Atraente: Basecoat e Tailwind</a></h1>
+<p class="lesson-intro">Ao mobiliar um apartamento, você não constrói um sofá. Você compra um que já é bonito e decide onde ele vai ficar: encostado nesta parede, a dois passos da janela. A aparência do seu aplicativo funciona da mesma forma. O <strong>Basecoat</strong> é a loja de móveis: botões, cartões, campos de formulário e tabelas que já são bonitos, cada um representado por um nome de classe. O <strong>Tailwind</strong> é a planta baixa: pequenos nomes de classe que posicionam as coisas, como "uma grade com espaçamento" ou "preenchimento em toda a volta". Juntos, eles fornecem um aplicativo limpo sem que você precise escrever CSS.</p>
+<h2 id="css-em-um-par-grafo"><a class="heading-anchor" href="#css-em-um-par-grafo">CSS em um Parágrafo</a></h2>
+<p>A aparência de uma página web vem de regras de <strong>CSS</strong>. <a href="t07.html">T07: CSS Basics</a> e <a href="t08.html">T08: CSS Layout</a> ensinam como isso funciona. Nesta stack, você raramente escreve CSS por conta própria: você escreve nomes de classes no HTML, e o CSS para eles já existe.</p>
+<h2 id="basecoat-componentes-como-nomes-de-classes"><a class="heading-anchor" href="#basecoat-componentes-como-nomes-de-classes">Basecoat: Componentes como Nomes de Classes</a></h2>
+<p>O kit fixa o <strong>Basecoat 1.0.2</strong>. Seus componentes são classes. Estas linhas quase sempre estão corretas:</p>
 <pre><code>&lt;button class=&quot;btn&quot;&gt;Save&lt;/button&gt;
 &lt;button class=&quot;btn&quot; data-variant=&quot;outline&quot;&gt;Cancel&lt;/button&gt;
 &lt;button class=&quot;btn&quot; data-variant=&quot;destructive&quot;&gt;Delete&lt;/button&gt;
@@ -70,98 +70,98 @@
 
 &lt;table class=&quot;table&quot;&gt;...&lt;/table&gt;
 </code></pre>
-<p>The ones you will use most:</p>
+<p>As que você mais usará:</p>
 <ul>
-<li><strong>Buttons:</strong> <code>btn</code>. Its look is an attribute, <code>data-variant</code>: <code>outline</code>, <code>secondary</code>, <code>ghost</code>, <code>destructive</code> (for dangerous actions) or <code>link</code>. Its size is <code>data-size</code>: <code>sm</code>, <code>lg</code>, or <code>icon</code> for a button that is only an icon.</li>
-<li><strong>Cards:</strong> <code>card</code>, with a <code>header</code>, a <code>section</code> and an optional <code>footer</code> inside.</li>
-<li><strong>Forms:</strong> <code>field</code> around each label and input; <code>label</code>, <code>input</code>, <code>select</code>, <code>textarea</code>.</li>
-<li><strong>Tables:</strong> <code>table</code>.</li>
-<li><strong>Small labels:</strong> <code>badge</code>, with the same <code>data-variant</code> values.</li>
-<li><strong>Messages:</strong> <code>alert</code>, and <code>data-variant="destructive"</code> for errors.</li>
+<li><strong>Botões:</strong> <code>btn</code>. Sua aparência é um atributo, <code>data-variant</code>: <code>outline</code>, <code>secondary</code>, <code>ghost</code>, <code>destructive</code> (para ações perigosas) ou <code>link</code>. Seu tamanho é <code>data-size</code>: <code>sm</code>, <code>lg</code>, ou <code>icon</code> para um botão que consiste apenas em um ícone.</li>
+<li><strong>Cartões:</strong> <code>card</code>, com um <code>header</code>, uma <code>section</code> e um <code>footer</code> opcional dentro.</li>
+<li><strong>Formulários:</strong> <code>field</code> envolvendo cada rótulo e entrada; <code>label</code>, <code>input</code>, <code>select</code>, <code>textarea</code>.</li>
+<li><strong>Tabelas:</strong> <code>table</code>.</li>
+<li><strong>Pequenos rótulos:</strong> <code>badge</code>, com os mesmos valores de <code>data-variant</code>.</li>
+<li><strong>Mensagens:</strong> <code>alert</code>, e <code>data-variant="destructive"</code> para erros.</li>
 </ul>
-<p>The starter already uses several. The note form is a <code>card</code> with a <code>field</code>, an <code>input</code> and a <code>btn</code>. Each note's Delete button is a quiet <code>btn</code> with <code>data-variant="ghost"</code>.</p>
-<p>Bigger components (dialogs, dropdown menus, tabs, toasts) come as ready-made Jinja macros, with Basecoat's small script, which <code>base.html</code> loads.</p>
-<p><strong>Variants are attributes in Basecoat 1.0.</strong> Most Basecoat examples online are older, and write <code>btn-outline</code> or <code>btn-ghost</code> as classes. Those do nothing in your project: the button renders as plain text. Write <code>class="btn" data-variant="outline"</code>.</p>
-<p><strong>One trap:</strong> a class name that does not exist does nothing, silently. When something looks unstyled, check the spelling against the list above. Pi Workbench will do this step for you soon: a check after every edit will catch class names that are not Basecoat's.</p>
-<h2 id="tailwind-arranging-things"><a class="heading-anchor" href="#tailwind-arranging-things">Tailwind: Arranging Things</a></h2>
-<p>Tailwind classes each do one small job. The starter's page frame is:</p>
+<p>O projeto inicial já usa vários deles. O formulário de notas é um <code>card</code> com um <code>field</code>, um <code>input</code> e um <code>btn</code>. O botão Excluir de cada nota é um <code>btn</code> discreto com <code>data-variant="ghost"</code>.</p>
+<p>Componentes maiores (diálogos, menus suspensos, abas, toasts) vêm como macros do Jinja prontas para uso, acompanhadas do pequeno script do Basecoat que o <code>base.html</code> carrega.</p>
+<p><strong>As variantes são atributos no Basecoat 1.0.</strong> A maioria dos exemplos do Basecoat encontrados online é mais antiga e utiliza <code>btn-outline</code> ou <code>btn-ghost</code> como classes. Essas classes não fazem nada no seu projeto: o botão é renderizado como texto simples. Escreva <code>class="btn" data-variant="outline"</code>.</p>
+<p><strong>Uma armadilha:</strong> um nome de classe que não existe não faz nada, de forma silenciosa. Quando algo parecer sem estilo, verifique a ortografia comparando com a lista acima. O Pi Workbench fará essa etapa para você em breve: uma verificação após cada edição detectará nomes de classes que não pertencem ao Basecoat.</p>
+<h2 id="tailwind-organizando-as-coisas"><a class="heading-anchor" href="#tailwind-organizando-as-coisas">Tailwind: Organizando as Coisas</a></h2>
+<p>As classes do Tailwind realizam cada uma uma pequena tarefa. A estrutura da página do projeto inicial é:</p>
 <pre><code>&lt;main class=&quot;mx-auto max-w-2xl p-4 grid gap-6&quot;&gt;
 </code></pre>
-<p>Left to right: centred (<code>mx-auto</code>), a comfortable reading width (<code>max-w-2xl</code>), padding (<code>p-4</code>), a grid of rows (<code>grid</code>) with space between (<code>gap-6</code>).</p>
-<p>The handful that covers most layouts:</p>
+<p>Da esquerda para a direita: centralizado (<code>mx-auto</code>), uma largura de leitura confortável (<code>max-w-2xl</code>), preenchimento (<code>p-4</code>), uma grade de linhas (<code>grid</code>) com espaço entre elas (<code>gap-6</code>).</p>
+<p>O punhado de classes que cobre a maioria dos layouts:</p>
 <table>
 <thead>
 <tr>
-<th>Want</th>
+<th>O que você quer</th>
 <th>Classes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Items side by side</td>
+<td>Itens lado a lado</td>
 <td><code>flex items-center gap-4</code></td>
 </tr>
 <tr>
-<td>Push to both ends</td>
+<td>Empurrar para ambas as extremidades</td>
 <td><code>flex justify-between</code></td>
 </tr>
 <tr>
-<td>Rows with space</td>
+<td>Linhas com espaçamento</td>
 <td><code>grid gap-4</code></td>
 </tr>
 <tr>
-<td>Two columns on wide screens, one on phones</td>
+<td>Duas colunas em telas largas, uma em celulares</td>
 <td><code>grid gap-4 md:grid-cols-2</code></td>
 </tr>
 <tr>
-<td>Space inside</td>
+<td>Espaço interno</td>
 <td><code>p-4</code>, <code>px-4</code>, <code>py-2</code></td>
 </tr>
 <tr>
-<td>Bigger, bolder text</td>
+<td>Texto maior e mais destacado</td>
 <td><code>text-2xl font-semibold</code></td>
 </tr>
 <tr>
-<td>Quieter text</td>
+<td>Texto mais discreto</td>
 <td><code>text-muted-foreground text-sm</code></td>
 </tr>
 <tr>
-<td>Error text</td>
+<td>Texto de erro</td>
 <td><code>text-destructive</code></td>
 </tr>
 </tbody>
 </table>
-<p><code>md:</code> means "from medium screens up". Write the phone layout first, then add <code>md:</code> for wider screens. Every page should work at phone width (about 390 pixels) and on a big desktop screen.</p>
-<h2 id="the-build-step"><a class="heading-anchor" href="#the-build-step">The Build Step</a></h2>
-<p>Tailwind does not ship every possible class. It reads your templates, finds the class names you used, and writes only those into <code>static/app.css</code>. That is what this command from <a href="w04.html">W04</a> does:</p>
+<p><code>md:</code> significa "de telas médias para cima". Escreva primeiro o layout para celulares e, em seguida, adicione <code>md:</code> para telas maiores. Cada página deve funcionar na largura de um celular (cerca de 390 pixels) e em uma tela grande de desktop.</p>
+<h2 id="a-etapa-de-build-compila-o"><a class="heading-anchor" href="#a-etapa-de-build-compila-o">A Etapa de Build (Compilação)</a></h2>
+<p>O Tailwind não inclui todas as classes possíveis. Ele lê seus templates, encontra os nomes de classes que você utilizou e grava apenas esses nomes em <code>static/app.css</code>. É isso que este comando de <a href="w04.html">W04</a> faz:</p>
 <pre><code>TAILWINDCSS_VERSION=v4.3.3 uv run tailwindcss -i styles/input.css -o static/app.css --minify
 </code></pre>
-<p><code>styles/input.css</code> is short: it brings in Tailwind, then Basecoat, then tells Tailwind to look in <code>app/templates</code>. So <strong>a new class only works after the CSS is rebuilt.</strong> If you add <code>md:grid-cols-2</code> and nothing changes, rebuild and reload. To rebuild by itself every time a template changes, run it with <code>--watch</code> in a second terminal while you work.</p>
-<h2 id="your-own-few-rules"><a class="heading-anchor" href="#your-own-few-rules">Your Own Few Rules</a></h2>
-<p>Sometimes you need a rule Basecoat and Tailwind do not have. The stack's rule: no second CSS framework, and your own few rules stay in one place. In the starter, that place is the end of <code>styles/input.css</code>. Never edit <code>static/app.css</code> by hand: every build rewrites it. Most apps never need their own rules. Prefer a Tailwind class first.</p>
-<h2 id="asking-pi-for-a-look"><a class="heading-anchor" href="#asking-pi-for-a-look">Asking Pi for a Look</a></h2>
-<p>Name the components and the layout, as you would describe furniture:</p>
+<p><code>styles/input.css</code> é curto: ele importa o Tailwind, depois o Basecoat e, em seguida, instrui o Tailwind a procurar em <code>app/templates</code>. Portanto, <strong>uma nova classe só funciona após o CSS ser recompilado.</strong> Se você adicionar <code>md:grid-cols-2</code> e nada mudar, recompile e recarregue a página. Para recompilar automaticamente sempre que um template for alterado, execute o comando com <code>--watch</code> em um segundo terminal enquanto trabalha.</p>
+<h2 id="suas-pr-prias-poucas-regras"><a class="heading-anchor" href="#suas-pr-prias-poucas-regras">Suas Próprias Poucas Regras</a></h2>
+<p>Às vezes, você precisa de uma regra que o Basecoat e o Tailwind não possuem. A regra da stack: nenhum segundo framework CSS, e suas poucas regras personalizadas ficam em um único lugar. No projeto inicial, esse lugar é o final de <code>styles/input.css</code>. Nunca edite <code>static/app.css</code> manualmente: cada processo de build o reescreve por completo. A maioria dos aplicativos nunca precisa de regras próprias. Prefira usar uma classe do Tailwind primeiro.</p>
+<h2 id="pedindo-ajuda-ao-pi-para-o-visual"><a class="heading-anchor" href="#pedindo-ajuda-ao-pi-para-o-visual">Pedindo Ajuda ao Pi para o Visual</a></h2>
+<p>Descreva os componentes e o layout como se estivesse descrevendo móveis:</p>
 <ul>
-<li><em>"Show the notes as cards in two columns on wide screens and one column on phones."</em></li>
-<li><em>"Make the Delete button red, with Basecoat's destructive style."</em></li>
+<li><em>"Mostre as notas como cartões em duas colunas em telas largas e uma coluna em celulares."</em></li>
+<li><em>"Deixe o botão Excluir vermelho, usando o estilo destructive do Basecoat."</em></li>
 </ul>
-<p>After the change, check the page yourself at two sizes: drag your browser narrow, then wide.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>Após a alteração, verifique a página você mesmo em dois tamanhos: arraste o navegador para deixá-lo estreito e, em seguida, largo.</p>
+<h2 id="o-exerc-cio-desta-semana"><a class="heading-anchor" href="#o-exerc-cio-desta-semana">O Exercício desta Semana</a></h2>
 <ol>
-<li>Read <a href="t08.html">T08</a>'s flexbox and grid sections, ten minutes.</li>
-<li>In the starter, find every Basecoat class in <code>pages/index.html</code> and the fragments. Name what each does.</li>
-<li>Ask Pi for the two-column cards. Rebuild the CSS and check at phone width and full width.</li>
-<li>Change one button to the old style, <code>class="btn-outline"</code>. Rebuild and look. Then put it back.</li>
+<li>Leia as seções de flexbox e grid em <a href="t08.html">T08</a> por dez minutos.</li>
+<li>No projeto inicial, encontre cada classe do Basecoat em <code>pages/index.html</code> e nos fragments. Diga o que cada uma faz.</li>
+<li>Peça ao Pi os cartões em duas colunas. Recompile o CSS e verifique na largura de celular e na largura total.</li>
+<li>Altere um botão para o estilo antigo, <code>class="btn-outline"</code>. Recompile e observe. Em seguida, desfaça a alteração.</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="principais-conceitos"><a class="heading-anchor" href="#principais-conceitos">Principais Conceitos</a></h2>
 <ul>
-<li>Basecoat 1.0.2 gives components as classes: btn, card, field, label, input, select, textarea, table, badge, alert</li>
-<li>Variants and sizes are attributes: data-variant="outline", data-size="sm". Old examples with btn-outline are pre-1.0 and render plain</li>
-<li>Tailwind arranges them with small classes: flex, grid, gap-4, p-4, md: for wider screens</li>
-<li>A misspelled class does nothing, silently: check the name when something looks plain</li>
-<li>Tailwind writes only the classes you used into static/app.css, so rebuild after adding a new one</li>
-<li>Phone width first, then wider; your own rare rules go in one place, never in the built static/app.css</li>
+<li>O Basecoat 1.0.2 fornece componentes como classes: btn, card, field, label, input, select, textarea, table, badge, alert</li>
+<li>Variantes e tamanhos são atributos: data-variant="outline", data-size="sm". Exemplos antigos com btn-outline são anteriores à versão 1.0 e são renderizados como texto simples</li>
+<li>O Tailwind os organiza com pequenas classes: flex, grid, gap-4, p-4, md: para telas maiores</li>
+<li>Uma classe escrita incorretamente não faz nada, de forma silenciosa: verifique o nome quando algo parecer sem formatação</li>
+<li>O Tailwind grava apenas as classes que você usou em static/app.css, portanto, recompile após adicionar uma nova</li>
+<li>Largura de celular primeiro, depois telas maiores; suas poucas regras personalizadas ficam em um único lugar, nunca no arquivo gerado static/app.css</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

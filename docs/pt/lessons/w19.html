@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Finding Bugs with Pi: Reproduce First - KakkoiSchool</title>
+  <title>Encontrando Bugs com o Pi: Reproduza Primeiro - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,68 +48,68 @@
           <a href="w20.html">Próxima</a>
         </div>
       </nav>
-      <h1 id="w19-finding-bugs-with-pi-reproduce-first"><a class="heading-anchor" href="#w19-finding-bugs-with-pi-reproduce-first">W19: Finding Bugs with Pi: Reproduce First</a></h1>
-<p class="lesson-intro">A good doctor examines you and runs a test before treating. A bad doctor hears "my stomach hurts" and hands out the first pill that comes to mind. AI models, left alone, are often the bad doctor: they read a bug report, guess a likely cause, and write a confident fix for it. This lesson teaches the good doctor's order, <strong>reproduce first</strong>, and how to make Pi follow it.</p>
-<h2 id="understand-before-you-fix"><a class="heading-anchor" href="#understand-before-you-fix">Understand Before You Fix</a></h2>
-<p><a href="r03.html">R03: Problem Solving</a> says most software work is thinking, not typing: understand, plan, then implement. For a bug, "understand" has a very concrete meaning: <strong>see it happen, on purpose, every time.</strong> Until you can make the bug appear when you want, you do not know its cause. You only have a guess.</p>
-<h2 id="a-true-story"><a class="heading-anchor" href="#a-true-story">A True Story</a></h2>
-<p>This happened to Pi Workbench itself, in October 2026. A person reported: "Coming back to Chat from Activity leaves the view lifted, white at the bottom."</p>
-<p>Pi read the code and guessed a cause: the chat's scroll position. It changed two functions and added a test. Its answer sounded finished.</p>
-<p>The guess was wrong. The real cause was elsewhere: only between 761 and 1100 pixels wide, a hidden line of text for screen readers was placed at the very bottom of the whole page, which made the background scrollable. Any scroll then lifted every window. And the test Pi wrote clicked a button that did not exist on that screen, so it waited forever, with or without the fix.</p>
-<p>The real cause was found by <strong>looking</strong>, not reasoning: open the workbench at 1024 pixels wide, send a message, see the window lift, measure which element had scrolled and what it was placed against. Four measurements.</p>
-<p>The harness's own lesson file (L-008) lists what Pi lacked: a browser it could drive, the conditions (the width), a rule to reproduce first, and facts instead of guesses.</p>
-<h2 id="report-the-conditions"><a class="heading-anchor" href="#report-the-conditions">Report the Conditions</a></h2>
-<p>The report did not mention the width. People rarely think to. A good bug report answers:</p>
+      <h1 id="w19-encontrando-bugs-com-o-pi-reproduza-primeiro"><a class="heading-anchor" href="#w19-encontrando-bugs-com-o-pi-reproduza-primeiro">W19: Encontrando Bugs com o Pi: Reproduza Primeiro</a></h1>
+<p class="lesson-intro">Um bom médico examina você e faz um exame antes de tratar. Um médico ruim ouve "meu estômago dói" e entrega a primeira pílula que lhe vem à cabeça. Modelos de IA, deixados sozinhos, costumam ser o médico ruim: eles leem um relatório de bug, adivinham uma causa provável e escrevem uma correção confiante para ela. Esta lição ensina a ordem do bom médico, <strong>reproduzir primeiro</strong>, e como fazer o Pi segui-la.</p>
+<h2 id="entenda-antes-de-corrigir"><a class="heading-anchor" href="#entenda-antes-de-corrigir">Entenda Antes de Corrigir</a></h2>
+<p><a href="r03.html">R03: Resolução de Problemas</a> diz que a maior parte do trabalho de software é pensar, não digitar: entender, planejar, depois implementar. Para um bug, "entender" tem um significado muito concreto: <strong>veja acontecer, de propósito, todas as vezes.</strong> Até que você consiga fazer o bug aparecer quando quiser, você não sabe a causa dele. Você tem apenas um palpite.</p>
+<h2 id="uma-hist-ria-real"><a class="heading-anchor" href="#uma-hist-ria-real">Uma História Real</a></h2>
+<p>Isso aconteceu com o próprio Pi Workbench em outubro de 2026. Uma pessoa relatou: "Voltar para o Chat a partir da Atividade deixa a visualização elevada, branca na parte inferior."</p>
+<p>O Pi leu o código e adivinhou uma causa: a posição de rolagem do chat. Ele alterou duas funções e adicionou um teste. A resposta dele parecia finalizada.</p>
+<p>O palpite estava errado. A causa real estava em outro lugar: apenas entre 761 e 1100 pixels de largura, uma linha oculta de texto para leitores de tela era colocada bem na parte inferior de toda a página, o que tornava o fundo rolável. Qualquer rolagem então elevava todas as janelas. E o teste que o Pi escreveu clicava em um botão que não existia nessa tela, então ele esperava para sempre, com ou sem a correção.</p>
+<p>A causa real foi encontrada <strong>olhando</strong>, não raciocinando: abra a bancada de trabalho a 1024 pixels de largura, envie uma mensagem, veja a janela se elevar, meaure qual elemento havia rolado e contra o que ele estava posicionado. Quatro medições.</p>
+<p>O próprio arquivo de lição do harness (L-008) lista o que faltava ao Pi: um navegador que ele pudesse controlar, as condições (a largura), uma regra para reproduzir primeiro e fatos em vez de palpites.</p>
+<h2 id="relate-as-condi-es"><a class="heading-anchor" href="#relate-as-condi-es">Relate as Condições</a></h2>
+<p>O relatório não mencionava a largura. As pessoas raramente pensam nisso. Um bom bug report responde a:</p>
 <ul>
-<li><strong>What did you do?</strong> The steps, in order: "Open a note, click Edit, press Enter."</li>
-<li><strong>What did you expect?</strong> "The new title is saved."</li>
-<li><strong>What happened instead?</strong> "The old title comes back."</li>
-<li><strong>Where?</strong> Phone or computer, which browser, the window size if it is about layout. A screenshot helps: you can attach one in the chat.</li>
-<li><strong>Every time, or sometimes?</strong></li>
+<li><strong>O que você fez?</strong> Os passos, em ordem: "Abra uma nota, clique em Editar, pressione Enter."</li>
+<li><strong>O que você esperava?</strong> "O novo título é salvo."</li>
+<li><strong>O que aconteceu em vez disso?</strong> "O título antigo volta."</li>
+<li><strong>Onde?</strong> Telefone ou computador, qual navegador, o tamanho da janela se for sobre layout. Uma captura de tela ajuda: você pode anexar uma no chat.</li>
+<li><strong>Todas as vezes, ou às vezes?</strong></li>
 </ul>
-<h2 id="reproduce-then-fix"><a class="heading-anchor" href="#reproduce-then-fix">Reproduce, Then Fix</a></h2>
-<p>Ask for the order explicitly:</p>
-<p><em>"Bug: on my phone, the Delete button on a note deletes the note below it. Reproduce it first with a failing test, show me the test failing, then fix it."</em></p>
-<p>What happens then is the harness's Red and Green (<a href="w03.html">W03</a>), used for its best purpose:</p>
+<h2 id="reproduza-depois-corrija"><a class="heading-anchor" href="#reproduza-depois-corrija">Reproduza, Depois Corrija</a></h2>
+<p>Peça a ordem explicitamente:</p>
+<p><em>"Bug: no meu celular, o botão Excluir em uma nota exclui a nota abaixo dela. Reproduza primeiro com um teste falhando, me mostre o teste falhando, depois corrija."</em></p>
+<p>O que acontece em seguida é o Vermelho e Verde do harness (<a href="w03.html">W03</a>), usado para o seu melhor propósito:</p>
 <div class="mermaid">
 flowchart LR
-    R[Report with conditions] --> T[A test that does what the report says]
-    T --> F[It fails: the bug is real and caught]
-    F --> C[Fix the cause]
-    C --> P[The same test passes]
-    P --> V[Verified and committed]
+    R[Relatar com as condições] --> T[Um teste que faz o que o relatório diz]
+    T --> F[Ele falha: o bug é real e capturado]
+    F --> C[Corrigir a causa]
+    C --> P[O mesmo teste passa]
+    P --> V[Verificado e commitado]
 
 </div>
-<p>A test that reproduces the bug is a small proof: <em>this was broken, now it is not, and it will stay fixed</em>, because the test runs every time from now on.</p>
-<p>Watch for the trap from the story: a test that fails <strong>for the wrong reason</strong> (a timeout, a missing button) still counts as "failed". Read the test. Does it do what the report says?</p>
-<h2 id="the-help-the-harness-gives"><a class="heading-anchor" href="#the-help-the-harness-gives">The Help the Harness Gives</a></h2>
+<p>Um teste que reproduz o bug é uma pequena prova: <em>isso estava quebrado, agora não está, e continuará corrigido</em>, porque o teste roda todas as vezes a partir de agora.</p>
+<p>Fique atento à armadilha da história: um teste que falha <strong>pelo motivo errado</strong> (um tempo limite, um botão ausente) ainda conta como "falhou". Leia o teste. Ele faz o que o relatório diz?</p>
+<h2 id="a-ajuda-que-o-harness-fornece"><a class="heading-anchor" href="#a-ajuda-que-o-harness-fornece">A Ajuda que o Harness Fornece</a></h2>
 <ul>
-<li><strong>A bug guide.</strong> When your words sound like a bug ("broken", "instead of", "not working"), the harness adds a short guide to Pi's prompt: reproduce before fixing, never decide the cause from reading code alone.</li>
-<li><strong>A browser for page problems.</strong> When your words are about the page (layout, scroll, width, phone, hidden), Pi gets its <strong>browser</strong> tool and a guide: open the page at the size the problem needs (a phone is 390 pixels wide), do the steps, measure what moved and why, then read the code of exactly those elements. It can open pages running on your computer, like your app at <code>http://127.0.0.1:8000</code>.</li>
-<li><strong>Proof of Red.</strong> If Pi skipped the failing run, the harness puts the old code back and checks the test fails without the fix. If it passes anyway, the request is <strong>Not verified</strong>: the test does not test the bug.</li>
+<li><strong>Um guia de bugs.</strong> Quando suas palavras soam como um bug ("quebrado", "em vez de", "não está funcionando"), o harness adiciona um guia curto ao prompt do Pi: reproduza antes de corrigir, nunca decida a causa apenas lendo o código.</li>
+<li><strong>Um navegador para problemas de página.</strong> Quando suas palavras são sobre a página (layout, rolagem, largura, telefone, oculto), o Pi recebe sua ferramenta de <strong>navegador</strong> e um guia: abra a página no tamanho que o problema precisa (um telefone tem 390 pixels de largura), faça os passos, meça o que se moveu e por quê, depois leia o código exatamente desses elementos. Ele pode abrir páginas rodando no seu computador, como seu aplicativo em <code>http://127.0.0.1:8000</code>.</li>
+<li><strong>Prova de Vermelho.</strong> Se o Pi pulou a execução de falha, o harness coloca o código antigo de volta e verifica se o teste falha sem a correção. Se ele passar de qualquer maneira, a solicitação é <strong>Não verificada</strong>: o teste não testa o bug.</li>
 </ul>
-<h2 id="when-you-are-stuck"><a class="heading-anchor" href="#when-you-are-stuck">When You Are Stuck</a></h2>
+<h2 id="quando-voc-estiver-travado"><a class="heading-anchor" href="#quando-voc-estiver-travado">Quando Você Estiver Travado</a></h2>
 <ul>
-<li><strong>Shrink it.</strong> A two-step reproduction beats a ten-step one.</li>
-<li><strong>Find when it started.</strong> If it worked last week, <code>git log</code> lists every change since (<a href="w11.html">W11</a>). Check out an older commit to see whether the bug was there.</li>
-<li><strong>Ask for facts.</strong> "Which element scrolled?" is answerable. "Why is it broken?" invites a guess.</li>
-<li><strong>Doubt a quick "fixed"</strong> whose cause does not explain every condition (why only on phones?).</li>
+<li><strong>Reduza.</strong> Uma reprodução de dois passos supera uma de dez passos.</li>
+<li><strong>Encontre quando começou.</strong> Se funcionava na semana passada, o <code>git log</code> lista todas as alterações desde então (<a href="w11.html">W11</a>). Faça o checkout de um commit mais antigo para ver se o bug já estava lá.</li>
+<li><strong>Peça fatos.</strong> "Qual elemento rolou?" tem resposta. "Por que está quebrado?" convida a um palpite.</li>
+<li><strong>Duvide de um "corrigido" rápido</strong> cuja causa não explique todas as condições (por que apenas em telefones?).</li>
 </ul>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<h2 id="o-exerc-cio-desta-semana"><a class="heading-anchor" href="#o-exerc-cio-desta-semana">O Exercício desta Semana</a></h2>
 <ol>
-<li>Read <a href="r03.html">R03</a>. Write its three steps in your own words, for bugs.</li>
-<li>Break something small in your app on purpose (or find a real bug). Write a report with all five answers above.</li>
-<li>Send it to Pi with "reproduce it first with a failing test". Read the test before the fix: does it do what your report says?</li>
-<li>Find the task file and check it has a Red line before the Green line.</li>
+<li>Leia <a href="r03.html">R03</a>. Escreva seus três passos com suas próprias palavras, para bugs.</li>
+<li>Quebre algo pequeno em seu aplicativo de propósito (ou encontre um bug real). Escreva um relatório com todas as cinco respostas acima.</li>
+<li>Envie para o Pi com "reproduza primeiro com um teste falhando". Leia o teste antes da correção: ele faz o que seu relatório diz?</li>
+<li>Encontre o arquivo de tarefas e verifique se ele tem uma linha Vermelha antes da linha Verde.</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="pontos-principais"><a class="heading-anchor" href="#pontos-principais">Pontos Principais</a></h2>
 <ul>
-<li>Reproduce first: until you can make the bug appear on purpose, its cause is only a guess</li>
-<li>Report the conditions: steps, expected, actual, where (device, browser, width), every time or sometimes</li>
-<li>A failing test that does what the report says is the proof; the same test passing is the fix</li>
-<li>A test can fail for the wrong reason: read it</li>
-<li>The harness adds a bug guide, gives Pi a browser for page problems, and proves Red itself when Pi skipped it</li>
+<li>Reproduza primeiro: até que você consiga fazer o bug aparecer de propósito, sua causa é apenas um palpite</li>
+<li>Relate as condições: passos, esperado, real, onde (dispositivo, navegador, largura), todas as vezes ou às vezes</li>
+<li>Um teste falhando que faz o que o relatório diz é a prova; o mesmo teste passando é a correção</li>
+<li>Um teste pode falhar pelo motivo errado: leia-o</li>
+<li>O harness adiciona um guia de bugs, dá ao Pi um navegador para problemas de página e prova o Vermelho sozinho quando o Pi o pula</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

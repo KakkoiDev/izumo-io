@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Putting It Online - KakkoiSchool</title>
+  <title>アプリをネットに公開する - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,81 +48,81 @@
           <a href="w17.html">次へ</a>
         </div>
       </nav>
-      <h1 id="w16-putting-it-online"><a class="heading-anchor" href="#w16-putting-it-online">W16: Putting It Online</a></h1>
-<p class="lesson-intro">Selling at a market, you have three choices. Leave a stack of free leaflets on a public table: no one needs to stand there. Open your own front door and sell from home: free, but only while you are home. Or rent a stall in a covered market that is open every day: it costs rent, but it never closes. Putting your app online is the same choice. Pi Workbench's plan picks one way for each situation, so you do not have to compare twenty hosting companies.</p>
-<h2 id="which-way"><a class="heading-anchor" href="#which-way">Which Way?</a></h2>
+      <h1 id="w16-アプリをネットに公開する"><a class="heading-anchor" href="#w16-アプリをネットに公開する">W16: アプリをネットに公開する</a></h1>
+<p class="lesson-intro">マーケットで物を売る場合、3つの選択肢があります。公共のテーブルの上に無料のパンフレットの束を置いておく（誰もそこに立つ必要はありません）。自分の家の玄関を開けて家から売る（無料ですが、家にいる間だけです）。あるいは、毎日開いている屋内市場の店を借りる（家賃はかかりますが、決して閉まりません）。アプリをオンラインに公開するのも、これと同じ選択です。Pi Workbenchのプランでは、20ものホスティング会社を比較しなくて済むよう、状況ごとに1つの方法を選んでいます。</p>
+<h2 id="どの方法を選ぶか"><a class="heading-anchor" href="#どの方法を選ぶか">どの方法を選ぶか？</a></h2>
 <div class="mermaid">
 flowchart TD
-    Q{Does the app have a server?<br/>W14's one question}
-    Q -->|No| P[GitHub Pages<br/>free]
-    Q -->|Yes| A{Must it be up<br/>when your computer is off?}
-    A -->|No| F[Tailscale Funnel<br/>free, from your computer]
-    A -->|Yes| Y[Fly.io<br/>paid, always on]
+    Q{アプリにサーバーはあるか？<br/>W14の1つの質問}
+    Q -->|いいえ| P[GitHub Pages<br/>無料]
+    Q -->|はい| A{パソコンの電源を切っている間も<br/>稼働し続ける必要があるか？}
+    A -->|いいえ| F[Tailscale Funnel<br/>無料、自分のパソコンから]
+    A -->|はい| Y[Fly.io<br/>有料、常時稼働]
 
 </div>
-<p><a href="t44.html">T44: Putting a Server Online</a> compares the options in more depth, including a rented server (VPS) with Caddy. This lesson follows the plan's three.</p>
-<p><strong>Prices and free tiers change often.</strong> Everything below was true when this lesson was written; check each provider's own page before you rely on it.</p>
-<h2 id="1-github-pages-apps-with-no-server"><a class="heading-anchor" href="#1-github-pages-apps-with-no-server">1. GitHub Pages: Apps with No Server</a></h2>
-<p>An app with no server (<a href="w14.html">W14</a>) is just files. GitHub Pages hosts files for free:</p>
+<p><a href="t44.html">T44: サーバーをオンラインに公開する</a>では、Caddyを使用するレンタルサーバー（VPS）も含めて、各オプションをより深く比較しています。このレッスンでは、プランが提示する3つの方法に従います。</p>
+<p><strong>料金や無料枠は頻繁に変更されます。</strong> 以下の内容はすべて、このレッスンの執筆時点でのものです。実際に利用する前に、各プロバイダーの公式ページを必ず確認してください。</p>
+<h2 id="1-github-pages-サーバー不要のアプリ"><a class="heading-anchor" href="#1-github-pages-サーバー不要のアプリ">1. GitHub Pages: サーバー不要のアプリ</a></h2>
+<p>サーバーのないアプリ（<a href="w14.html">W14</a>）は、単なるファイルです。GitHub Pagesはファイルを無料でホスティングします：</p>
 <ol>
-<li>Push the project to a <strong>public</strong> repository on GitHub (<a href="w12.html">W12</a>).</li>
-<li>On the repository page: <strong>Settings → Pages</strong>, Source <strong>Deploy from a branch</strong>, branch <strong>main</strong>, folder <strong>/ (root)</strong>. Save.</li>
-<li>After a minute or two, open <code>https://YOUR-NAME.github.io/REPOSITORY/</code>.</li>
+<li>プロジェクトをGitHubの<strong>パブリック</strong>リポジトリにプッシュします（<a href="w12.html">W12</a>）。</li>
+<li>リポジトリのページで、<strong>Settings → Pages</strong>を開き、Sourceを <strong>Deploy from a branch</strong>、branchを <strong>main</strong>、folderを <strong>/ (root)</strong> に設定して保存します。</li>
+<li>1〜2分後、<code>https://YOUR-NAME.github.io/REPOSITORY/</code> を開きます。</li>
 </ol>
-<p>From then on, <code>git push</code> publishes. <a href="a18.html">A18</a> walks through exactly this.</p>
-<p>Pages cannot run Python, keep a SQLite file, or hide a secret. For that, read on.</p>
-<h2 id="2-tailscale-funnel-the-free-default-for-server-apps"><a class="heading-anchor" href="#2-tailscale-funnel-the-free-default-for-server-apps">2. Tailscale Funnel: the Free Default for Server Apps</a></h2>
-<p>Your app keeps running <strong>on your own computer</strong>, with its SQLite file right there, and <strong>Tailscale Funnel</strong> gives it a public HTTPS address anyone can open.</p>
-<p>You already use Tailscale for the phone (<a href="w13.html">W13</a>); <code>serve</code> shares with your own devices, <code>funnel</code> shares with everyone. With your app running on port 8000:</p>
+<p>これ以降は、<code>git push</code> するだけで公開されます。<a href="a18.html">A18</a>で、まさにこの手順を順に説明しています。</p>
+<p>Pagesでは、Pythonの実行、SQLiteファイルの維持、機密情報の隠蔽などはできません。それらを行うには、次をお読みください。</p>
+<h2 id="2-tailscale-funnel-サーバーありアプリのための無料の標準手段"><a class="heading-anchor" href="#2-tailscale-funnel-サーバーありアプリのための無料の標準手段">2. Tailscale Funnel: サーバーありアプリのための無料の標準手段</a></h2>
+<p>アプリはあなたの<strong>手元のパソコン上で実行し続け</strong>、SQLiteファイルもそこに置いたまま、<strong>Tailscale Funnel</strong>を使用することで、誰でもアクセスできるパブリックなHTTPSアドレスを付与できます。</p>
+<p>スマホ用にすでにTailscaleを使用しているはずです（<a href="w13.html">W13</a>）。<code>serve</code> は自分のデバイス間での共有、<code>funnel</code> はすべての人との共有を行います。アプリがポート8000で実行されている状態で：</p>
 <pre><code>tailscale funnel 8000
 </code></pre>
-<p>Tailscale prints an address like <code>https://my-laptop.your-tailnet.ts.net</code>. The first time, it may ask you to enable HTTPS and Funnel for your network, with a link. It lasts while the command runs.</p>
-<p>If the workbench's phone access already uses that main address, put your app on another port. Funnel allows only 443, 8443 and 10000:</p>
+<p>Tailscaleは <code>https://my-laptop.your-tailnet.ts.net</code> のようなアドレスを表示します。初回実行時には、リンクが表示されて、ネットワークのHTTPSとFunnelを有効にするよう求められる場合があります。これはコマンドを実行している間だけ持続します。</p>
+<p>ワークベンチのスマホからのアクセスですでにそのメインアドレスを使用している場合は、アプリを別のポートで起動してください。Funnelで使用できるのは、ポート443、8443、10000のみです：</p>
 <pre><code>tailscale funnel --https=8443 localhost:8000
 </code></pre>
 <ul>
-<li><strong>Cost:</strong> free for personal use.</li>
-<li><strong>Good:</strong> nothing to rent, nothing to upload. Your data never leaves your machine.</li>
-<li><strong>Bad:</strong> <strong>the machine must stay on</strong>, awake and online. When your laptop sleeps, your app is down. Funnel's bandwidth is limited, so it suits friends, a class or a small team, not a busy public site.</li>
+<li><strong>コスト：</strong> 個人利用は無料。</li>
+<li><strong>メリット：</strong> レンタルもアップロードも不要。データが自分のマシンの外に出ません。</li>
+<li><strong>デメリット：</strong> <strong>パソコンの電源を入れたまま</strong>、スリープさせず、オンラインにしておく必要があります。ノートPCがスリープすると、アプリも停止します。Funnelの帯域幅には制限があるため、忙しい公開サイト向けではなく、友人、クラス、小規模なチーム向けに適しています。</li>
 </ul>
-<p>Run the app without <code>--reload</code> when others use it, so a half-saved edit does not restart it under them:</p>
+<p>他の人が利用する際は、途中まで保存された編集内容によってアプリが勝手に再起動されないよう、<code>--reload</code> なしでアプリを実行してください：</p>
 <pre><code>uv run uvicorn app.main:app --port 8000
 </code></pre>
-<p>Pi Workbench will do this step for you soon: a "share publicly" recipe that starts the app and the Funnel and tells you the address.</p>
-<h2 id="3-fly-io-always-on"><a class="heading-anchor" href="#3-fly-io-always-on">3. Fly.io: Always On</a></h2>
-<p>When the app must be up while your computer is off, it needs a computer that is always on. The plan's choice is <strong>Fly.io</strong>, a platform that runs your app in a data centre.</p>
+<p>Pi Workbenchは、アプリとFunnelを起動してアドレスを通知してくれる「公開して共有する」レシピを、まもなくあなたのために実行できるようになります。</p>
+<h2 id="3-fly-io-常時稼働"><a class="heading-anchor" href="#3-fly-io-常時稼働">3. Fly.io: 常時稼働</a></h2>
+<p>パソコンの電源を切っている間もアプリを稼働させ続けなければならない場合は、常に稼働しているコンピュータが必要です。このプランで選ばれているのは、アプリをデータセンターで実行するプラットフォームである <strong>Fly.io</strong> です。</p>
 <ul>
-<li><strong>Cost:</strong> paid, by usage. For a small app with a small disk, a few dollars a month. There is no free tier for new accounts.</li>
-<li><strong>A volume for SQLite.</strong> Platforms wipe an app's disk on each deploy. Your <code>data.sqlite3</code> must live on a <strong>volume</strong>, a disk that survives deploys, or every update erases your data.</li>
-<li><strong>Good:</strong> always on, HTTPS included, restarts by itself if it crashes.</li>
-<li><strong>Bad:</strong> it costs money, and moving your app there takes a few changes (where the database file lives, how the app starts).</li>
+<li><strong>コスト：</strong> 従量課金制。小さなディスクを持つ小規模なアプリであれば、月額数ドル程度です。新規アカウント向けの無料枠はありません。</li>
+<li><strong>SQLite用のボリューム。</strong> プラットフォームはデプロイごとにアプリのディスクをワイプ（消去）します。あなたの <code>data.sqlite3</code> は、デプロイ後も消えずに残るディスクである<strong>ボリューム</strong>上に配置しなければなりません。そうしないと、アップデートのたびにデータが消去されます。</li>
+<li><strong>メリット：</strong> 常時稼働、HTTPS標準対応、クラッシュした場合は自動で再起動。</li>
+<li><strong>デメリット：</strong> 費用がかかり、アプリを移行するためにいくつかの変更が必要（データベースファイルの保存場所、アプリの起動方法など）。</li>
 </ul>
-<p>The steps today are in Fly.io's own documentation for Python apps: install their <code>fly</code> command, <code>fly launch</code> in your project, create a volume, and <code>fly deploy</code>. Ask Pi to prepare the project for it, and read every change.</p>
-<p>Pi Workbench will do this step for you soon: a Fly.io recipe with the volume for SQLite, migrations on deploy and backups set up.</p>
-<p>Checked and left out by the plan: platforms whose free tier sleeps and wipes the disk on deploy (SQLite is lost), and hosts that run only Node.js or static files.</p>
-<h2 id="what-changes-in-production"><a class="heading-anchor" href="#what-changes-in-production">What Changes in Production</a></h2>
-<p>"Production" is the real copy other people use. <a href="t44.html">T44</a>'s last section is required reading. The short version:</p>
+<p>本日の手順は、Pythonアプリに関するFly.ioの公式ドキュメントに記載されています：<code>fly</code> コマンドのインストール、プロジェクト内での <code>fly launch</code>、ボリュームの作成、そして <code>fly deploy</code> です。Piにプロジェクトの準備を依頼し、変更内容のすべてに目を通してください。</p>
+<p>Pi Workbenchはまもなく、SQLite用ボリュームの設定、デプロイ時のマイグレーション、バックアップの設定が行われたFly.ioレシピをあなたのために実行できるようになります。</p>
+<p>プランにおいて確認した上で除外されたもの：無料枠のプランでスリープし、デプロイ時にディスクがワイプされるプラットフォーム（SQLiteが失われます）、およびNode.jsや静的ファイルしか実行できないホスト。</p>
+<h2 id="本番環境で変わること"><a class="heading-anchor" href="#本番環境で変わること">本番環境で変わること</a></h2>
+<p>「本番環境（プロダクション）」とは、他の人々が実際に使用する本番のコピーのことです。<a href="t44.html">T44</a>の最後のセクションは必読です。要点をまとめると以下の通りです：</p>
 <ul>
-<li><strong>Secrets</strong> go in environment variables, never in the code.</li>
-<li><strong>HTTPS</strong> always. All three ways give it to you.</li>
-<li><strong>Backups</strong> of <code>data.sqlite3</code>, on another machine. Restore one once, to know it works (<a href="w08.html">W08</a> shows the command).</li>
-<li><strong>Logs</strong>: when someone says "it broke", the server's output tells you what happened.</li>
+<li><strong>機密情報（シークレット）</strong> は環境変数に格納し、コードには絶対に直接書かない。</li>
+<li><strong>HTTPS</strong> は必須。3つの方法すべてで標準提供されます。</li>
+<li><strong><code>data.sqlite3</code> のバックアップ</strong> を別のマシンに取る。動作することを確認するために、一度リストアしてみる（<a href="w08.html">W08</a>にコマンドが記載されています）。</li>
+<li><strong>ログ</strong>：「壊れた」と言われた際、サーバーの出力から何が起きたのかを把握できる。</li>
 </ul>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<h2 id="今週の演習"><a class="heading-anchor" href="#今週の演習">今週の演習</a></h2>
 <ol>
-<li>For each app on your list from W14, choose: Pages, Funnel or Fly.io. Write why in one line.</li>
-<li>Publish your no-server app on GitHub Pages, if you have not.</li>
-<li>Share your notes app with <code>tailscale funnel 8000</code>, open it on a phone using mobile data (not your Wi-Fi), then stop it with Ctrl+C.</li>
-<li>Read <a href="t44.html">T44</a>'s "What Changes in Production".</li>
+<li>W14のリストにあるアプリごとに、Pages、Funnel、Fly.ioのいずれかを選択し、その理由を1行で書きなさい。</li>
+<li>サーバー不要のアプリを、まだであればGitHub Pagesに公開しなさい。</li>
+<li><code>tailscale funnel 8000</code> を使ってメモアプリを共有し、（Wi-Fiではなく）モバイルデータ通信を使ってスマートフォンで開いた後、Ctrl+Cで停止しなさい。</li>
+<li><a href="t44.html">T44</a>の「本番環境で変わること」を読みなさい。</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="重要なポイント"><a class="heading-anchor" href="#重要なポイント">重要なポイント</a></h2>
 <ul>
-<li>No server: GitHub Pages, free, git push publishes</li>
-<li>A server app: Tailscale Funnel is the free default; the app and its SQLite file stay on your computer, which must stay on</li>
-<li>Always on: Fly.io, paid (a few dollars a month), with a volume so SQLite survives deploys</li>
-<li>Funnel allows ports 443, 8443 and 10000; its bandwidth is limited</li>
-<li>Prices and free tiers change: check before you rely on them. In production: secrets in the environment, HTTPS, backups, logs</li>
+<li>サーバー不要：GitHub Pages、無料、git pushで公開</li>
+<li>サーバーありアプリ：Tailscale Funnelが無料の標準手段。アプリとSQLiteファイルは自分のコンピュータ上に置くため、コンピュータの電源を入れておく必要がある</li>
+<li>常時稼働：Fly.io、有料（月額数ドル）、デプロイ後もSQLiteが消えないようにボリュームを使用する</li>
+<li>Funnelで使用できるのはポート443、8443、10000。帯域幅には制限がある</li>
+<li>料金や無料枠は変更されるため、利用前に確認すること。本番環境では：環境変数に機密情報を保持、HTTPS、バックアップ、ログの活用</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

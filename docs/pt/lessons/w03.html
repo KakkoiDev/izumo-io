@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Reading What Pi Did - KakkoiSchool</title>
+  <title>Lendo o que o Pi Fez - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,10 +48,10 @@
           <a href="w04.html">Próxima</a>
         </div>
       </nav>
-      <h1 id="w03-reading-what-pi-did"><a class="heading-anchor" href="#w03-reading-what-pi-did">W03: Reading What Pi Did</a></h1>
-<p class="lesson-intro">When a builder says "the wiring is done", a good inspector does not take their word for it. They switch the lights on. Then they check the logbook: what was changed, when, and who signed it off. Pi Workbench keeps that logbook for you. Pi does the work, and the harness writes down what happened and only signs off when a test proves it. This lesson teaches you to read the logbook in two minutes, and to roll back when something is wrong.</p>
-<h2 id="the-task-file"><a class="heading-anchor" href="#the-task-file">The Task File</a></h2>
-<p>The moment Pi changes its first file, the harness makes a <strong>task</strong> for your request: a new file in <code>tasks/</code>, and a line for it in <code>ROADMAP.md</code>. Pi does not write these. The harness does, so they cannot be faked. A finished one looks like this:</p>
+      <h1 id="w03-lendo-o-que-o-pi-fez"><a class="heading-anchor" href="#w03-lendo-o-que-o-pi-fez">W03: Lendo o que o Pi Fez</a></h1>
+<p class="lesson-intro">Quando um construtor diz "a fiação está pronta", um bom inspetor não acredita apenas na palavra dele. Ele acende as luzes. Depois, confere o registro: o que foi alterado, quando e quem assinou. O Pi Workbench mantém esse registro para você. O Pi faz o trabalho, o harness escreve o que aconteceu e só assina embaixo quando um teste comprova isso. Esta lição ensina a ler o registro em dois minutos e a reverter quando algo estiver errado.</p>
+<h2 id="o-arquivo-de-tarefas"><a class="heading-anchor" href="#o-arquivo-de-tarefas">O Arquivo de Tarefas</a></h2>
+<p>No momento em que o Pi altera seu primeiro arquivo, o harness cria uma <strong>tarefa</strong> para o seu pedido: um novo arquivo em <code>tasks/</code> e uma linha para ele no <code>ROADMAP.md</code>. O Pi não escreve isso. O harness o faz, para que não possam ser falsificados. Uma tarefa concluída fica assim:</p>
 <pre><code># 003: Show each note's date under its title
 
 Kind: code
@@ -64,22 +64,22 @@ Request 2026-10-15: “Show each note's date under its title”
 - [x] Green: `uv run pytest` passed at 14:07
 - [x] Done at 14:07: verified and committed
 </code></pre>
-<p>Read it top to bottom:</p>
+<p>Leia de cima para baixo:</p>
 <ul>
-<li><strong>Kind</strong> says what sort of job it is. <code>code</code> needs a failing and a passing test run. <code>docs</code> is only words and needs no runs.</li>
-<li><strong>Request</strong> quotes what you asked, word for word.</li>
-<li><strong>Started</strong> lists the files the request changed.</li>
-<li><strong>Red</strong> and <strong>Green</strong> are the proof. More on them below.</li>
-<li><strong>Done</strong> means the harness committed it.</li>
+<li><strong>Kind</strong> diz que tipo de trabalho é. <code>code</code> exige a execução de um teste que falha e outro que passa. <code>docs</code> é composto apenas por texto e não exige execuções de teste.</li>
+<li><strong>Request</strong> cita o que você pediu, palavra por palavra.</li>
+<li><strong>Started</strong> lista os arquivos que a solicitação alterou.</li>
+<li><strong>Red</strong> e <strong>Green</strong> são a comprovação. Mais detalhes abaixo.</li>
+<li><strong>Done</strong> significa que o harness fez o commit.</li>
 </ul>
-<p>You can open the task in the <strong>Work</strong> view like any file. <strong>Activity</strong> (⌘3) lists every request in every project, with its state: running, waiting, completed, stopped, failed.</p>
-<h2 id="red-then-green"><a class="heading-anchor" href="#red-then-green">Red, Then Green</a></h2>
-<p>A <strong>test</strong> is a small program that uses your app and checks one thing (<a href="t45.html">T45</a> showed pytest). The harness wants two runs:</p>
+<p>Você pode abrir a tarefa na aba <strong>Work</strong> como qualquer outro arquivo. <strong>Activity</strong> (⌘3) lista todas as solicitações em cada projeto, com seu respectivo estado: executando, aguardando, concluído, parado, falhou.</p>
+<h2 id="vermelho-depois-verde"><a class="heading-anchor" href="#vermelho-depois-verde">Vermelho, Depois Verde</a></h2>
+<p>Um <strong>teste</strong> é um pequeno programa que usa seu aplicativo e verifica uma única coisa (<a href="t45.html">T45</a> mostrou o pytest). O harness exige duas execuções:</p>
 <ol>
-<li><strong>Red:</strong> a test run that <strong>fails</strong>. It shows the test really checks the new behaviour, because without the change, the behaviour is missing.</li>
-<li><strong>Green:</strong> a test run that <strong>passes</strong>, on exactly the final code.</li>
+<li><strong>Red (Vermelho):</strong> uma execução de teste que <strong>falha</strong>. Isso mostra que o teste realmente verifica o novo comportamento, pois, sem a alteração, o comportamento está ausente.</li>
+<li><strong>Green (Verde):</strong> uma execução de teste que <strong>passa</strong>, exatamente no código final.</li>
 </ol>
-<p>Why both? A test that passes before and after a change proves nothing. It might not test the change at all. If Pi did not show a red run itself, the harness proves it: it puts the old code back, runs the tests, and expects them to fail. When they pass without the change too, the harness says so: the tests "do not test it".</p>
+<p>Por que ambos? Um teste que passa antes e depois de uma alteração não prova nada. Ele pode nem estar testando a alteração. Se o Pi não executou a fase vermelha por conta própria, o harness a comprova: ele coloca o código antigo de volta, executa os testes e espera que eles falhem. Quando eles passam mesmo sem a alteração, o harness avisa: os testes "não testam isso".</p>
 <div class="mermaid">
 flowchart LR
     T[Write a test] --> R[Run: it fails<br/>Red]
@@ -88,42 +88,42 @@ flowchart LR
     G --> V[Verified and committed]
 
 </div>
-<h2 id="verified-or-not-verified"><a class="heading-anchor" href="#verified-or-not-verified">Verified, or Not Verified</a></h2>
-<p>At the end of a request:</p>
+<h2 id="verificado-ou-n-o-verificado"><a class="heading-anchor" href="#verificado-ou-n-o-verificado">Verificado ou Não Verificado</a></h2>
+<p>No final de uma solicitação:</p>
 <ul>
-<li><strong>Verified:</strong> Red and Green both happened. The harness ticks the task, ticks <code>ROADMAP.md</code>, and commits.</li>
-<li><strong>Not verified:</strong> something is missing, for example no test passed on the final code. The task stays open with a line saying why, like <code>Not verified at 14:20: no test passed on the final code (Green). The task stays open.</code></li>
+<li><strong>Verificado:</strong> Vermelho e Verde aconteceram. O harness marca a tarefa, marca o <code>ROADMAP.md</code> e faz o commit.</li>
+<li><strong>Não verificado:</strong> algo está faltando; por exemplo, nenhum teste passou no código final. A tarefa permanece aberta com uma linha explicando o motivo, como <code>Not verified at 14:20: no test passed on the final code (Green). The task stays open.</code></li>
 </ul>
-<p>"Not verified" is not a disaster. It is honesty. Read the reason, then open the app and try the change yourself. Often the next request is just: <em>"Write a test for this and make it pass."</em></p>
-<p>Remember <a href="r20.html">R20</a>: what Pi <em>says</em> about its work is not evidence. The task file is.</p>
-<h2 id="the-commit"><a class="heading-anchor" href="#the-commit">The Commit</a></h2>
-<p>A <strong>commit</strong> is a saved snapshot of your project, with a message (<a href="t19.html">T19</a>). When a request is verified, the harness commits only the files that request changed, plus its task and <code>ROADMAP.md</code>. The message is the task's title and number, like <code>Show each note's date under its title (task 003)</code>, signed by "Pi Workbench". Your own unrelated edits stay out.</p>
-<p>Pi itself is not allowed to run <code>git commit</code> during a request (Gate rule G-013). Only the harness commits, and only verified work. The commit stays on your computer: nothing is pushed to the internet (<a href="w12.html">W12</a>).</p>
-<p>One requirement: the project must be a git repository. If yours is not yet, see <a href="w11.html">W11</a>.</p>
-<h2 id="gate-s-ledger"><a class="heading-anchor" href="#gate-s-ledger">Gate's Ledger</a></h2>
-<p><strong>Gate</strong> (⌘4) lists every command Pi tried, whether Gate allowed it or sent it back, and why. You do not need to read it daily. It is useful when something odd happened: "Why did Pi stop?" is usually answered there. In terminal Pi, <code>/gate rules</code> lists the rules, each with a short reason.</p>
-<h2 id="going-back"><a class="heading-anchor" href="#going-back">Going Back</a></h2>
-<p>Every verified request is one commit, so undoing one is a git command. In a terminal, in the project folder:</p>
-<pre><code>git log --oneline          # the snapshots, newest first
-git revert --no-edit HEAD  # undo the newest one with a new commit
+<p>"Não verificado" não é um desastre. É honestidade. Leia o motivo, abra o aplicativo e tente fazer a alteração você mesmo. Frequentemente, a próxima solicitação é apenas: <em>"Escreva um teste para isso e faça-o passar."</em></p>
+<p>Lembre-se de <a href="r20.html">R20</a>: o que o Pi <em>diz</em> sobre o seu trabalho não é evidência. O arquivo de tarefa é.</p>
+<h2 id="o-commit"><a class="heading-anchor" href="#o-commit">O Commit</a></h2>
+<p>Um <strong>commit</strong> é um instantâneo (snapshot) salvo do seu projeto, com uma mensagem (<a href="t19.html">T19</a>). Quando uma solicitação é verificada, o harness faz o commit apenas dos arquivos que essa solicitação alterou, além de seu arquivo de tarefa e do <code>ROADMAP.md</code>. A mensagem é o título e o número da tarefa, como <code>Show each note's date under its title (task 003)</code>, assinada por "Pi Workbench". Suas próprias edições não relacionadas ficam de fora.</p>
+<p>O Pi em si não tem permissão para executar <code>git commit</code> durante uma solicitação (Regra de Gate G-013). Apenas o harness faz o commit, e apenas para trabalhos verificados. O commit fica no seu computador: nada é enviado para a internet (<a href="w12.html">W12</a>).</p>
+<p>Um requisito: o projeto deve ser um repositório git. Se o seu ainda não for, consulte <a href="w11.html">W11</a>.</p>
+<h2 id="o-registro-do-gate"><a class="heading-anchor" href="#o-registro-do-gate">O Registro do Gate</a></h2>
+<p>O <strong>Gate</strong> (⌘4) lista todos os comandos que o Pi tentou, se o Gate permitiu ou rejeitou, e o motivo. Você não precisa lê-lo diariamente. Ele é útil quando algo estranho acontece: "Por que o Pi parou?" geralmente é respondido ali. No Pi de terminal, <code>/gate rules</code> lista as regras, cada uma com uma breve justificativa.</p>
+<h2 id="voltando-atr-s"><a class="heading-anchor" href="#voltando-atr-s">Voltando Atrás</a></h2>
+<p>Cada solicitação verificada é um único commit, portanto, desfazer uma delas é um comando do git. Em um terminal, na pasta do projeto:</p>
+<pre><code>git log --oneline          # os instantâneos, mais recentes primeiro
+git revert --no-edit HEAD  # desfaz o mais recente com um novo commit
 </code></pre>
-<p><code>git revert</code> does not erase history. It adds a new commit that undoes the old one, so you can change your mind again later. To undo an older request, use its id from <code>git log</code> instead of <code>HEAD</code>.</p>
-<p>Pi Workbench will do this step for you soon: an <strong>Undo This Request</strong> button under each verified answer.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>O <code>git revert</code> não apaga o histórico. Ele adiciona um novo commit que desfaz o anterior, permitindo que você mude de ideia novamente mais tarde. Para desfazer uma solicitação mais antiga, use o id dela obtido no <code>git log</code> em vez de <code>HEAD</code>.</p>
+<p>O Pi Workbench fará esta etapa para você em breve: um botão <strong>Undo This Request</strong> abaixo de cada resposta verificada.</p>
+<h2 id="o-exerc-cio-desta-semana"><a class="heading-anchor" href="#o-exerc-cio-desta-semana">O Exercício desta Semana</a></h2>
 <ol>
-<li>In any project with a finished request, open its task file. Find Kind, Red, Green and Done.</li>
-<li>Open <strong>Activity</strong> (⌘3) and find the same request.</li>
-<li>In a terminal in the project folder, run <code>git log --oneline</code> and match the commit to the task number.</li>
-<li>Find one "Not verified" answer (or ask Pi for a change without a test) and read the reason.</li>
+<li>Em qualquer projeto com uma solicitação concluída, abra o arquivo de tarefa correspondente. Encontre Kind, Red, Green e Done.</li>
+<li>Abra <strong>Activity</strong> (⌘3) e localize a mesma solicitação.</li>
+<li>Em um terminal na pasta do projeto, execute <code>git log --oneline</code> e associe o commit ao número da tarefa.</li>
+<li>Encontre uma resposta "Não verificada" (ou peça ao Pi uma alteração sem um teste) e leia o motivo.</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="principais-conceitos"><a class="heading-anchor" href="#principais-conceitos">Principais Conceitos</a></h2>
 <ul>
-<li>The harness, not Pi, writes each request's task in tasks/ and its line in ROADMAP.md</li>
-<li>Red is a test run that fails without the change; Green is a run that passes on the final code</li>
-<li>Verified means both happened; then the harness ticks the task and commits only that request's files</li>
-<li>Not verified comes with a reason: read it, then try the app yourself</li>
-<li>Each verified request is one commit, so git revert undoes it without erasing history</li>
+<li>O harness, e não o Pi, escreve a tarefa de cada solicitação em tasks/ e sua linha em ROADMAP.md</li>
+<li>Vermelho é uma execução de teste que falha sem a alteração; Verde é uma execução que passa no código final</li>
+<li>Verificado significa que ambos aconteceram; então o harness marca a tarefa e faz o commit apenas dos arquivos daquela solicitação</li>
+<li>Não verificado vem acompanhado de um motivo: leia-o e teste o aplicativo você mesmo</li>
+<li>Cada solicitação verificada é um único commit, então o git revert a desfaz sem apagar o histórico</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

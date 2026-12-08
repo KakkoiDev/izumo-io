@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Looking Good: Basecoat and Tailwind - KakkoiSchool</title>
+  <title>見た目を整える：Basecoat と Tailwind - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,12 +48,12 @@
           <a href="w07.html">次へ</a>
         </div>
       </nav>
-      <h1 id="w06-looking-good-basecoat-and-tailwind"><a class="heading-anchor" href="#w06-looking-good-basecoat-and-tailwind">W06: Looking Good: Basecoat and Tailwind</a></h1>
-<p class="lesson-intro">Furnishing a flat, you do not build a sofa. You buy one that already looks good, then decide where it goes: against this wall, two steps from the window. Your app's look works the same way. <strong>Basecoat</strong> is the furniture shop: buttons, cards, form fields and tables that already look good, each one a class name. <strong>Tailwind</strong> is the floor plan: small class names that place things, like "a grid with gaps" or "padding all around". Together they give you a clean app without writing CSS.</p>
-<h2 id="css-in-one-paragraph"><a class="heading-anchor" href="#css-in-one-paragraph">CSS in One Paragraph</a></h2>
-<p>The look of a web page comes from <strong>CSS</strong> rules. <a href="t07.html">T07: CSS Basics</a> and <a href="t08.html">T08: CSS Layout</a> teach how it works. In this stack you rarely write CSS yourself: you write class names in the HTML, and the CSS already exists for them.</p>
-<h2 id="basecoat-components-as-class-names"><a class="heading-anchor" href="#basecoat-components-as-class-names">Basecoat: Components as Class Names</a></h2>
-<p>The kit pins <strong>Basecoat 1.0.2</strong>. Its components are classes. These lines are almost always right:</p>
+      <h1 id="w06-見た目を整える-basecoat-と-tailwind"><a class="heading-anchor" href="#w06-見た目を整える-basecoat-と-tailwind">W06: 見た目を整える：Basecoat と Tailwind</a></h1>
+<p class="lesson-intro">アパートの家具を揃えるとき、ソファを自分で作る人はいません。すでに見た目の良いものを買い、それをどこに置くかを決めます――「この壁際に置こう」「窓から2歩離した場所にしよう」といった具合です。アプリの見た目もまったく同じように機能します。<strong>Basecoat</strong> は家具店であり、ボタン、カード、フォームフィールド、テーブルといった、すでに見た目の整った部品をそれぞれクラス名として提供します。<strong>Tailwind</strong> はフロアプランであり、「隙間のあるグリッド」や「全体的なパディング」のように、ものを配置するための小さなクラス名です。これらを組み合わせることで、CSSを自分で書かなくてもクリーンなアプリを作成できます。</p>
+<h2 id="一段落でわかる-css"><a class="heading-anchor" href="#一段落でわかる-css">一段落でわかる CSS</a></h2>
+<p>ウェブページの見た目は <strong>CSS</strong> のルールによって決まります。<a href="t07.html">T07: CSS の基礎</a> と <a href="t08.html">T08: CSS のレイアウト</a> でその仕組みを学びます。このスタックでは、自分で CSS を書くことはめったにありません。HTML にクラス名を記述すれば、対応する CSS がすでに存在するからです。</p>
+<h2 id="basecoat-クラス名としてのコンポーネント"><a class="heading-anchor" href="#basecoat-クラス名としてのコンポーネント">Basecoat：クラス名としてのコンポーネント</a></h2>
+<p>このキットでは <strong>Basecoat 1.0.2</strong> を固定しています。そのコンポーネントはクラスです。以下のコードは、ほとんどの場面で正しく機能します：</p>
 <pre><code>&lt;button class=&quot;btn&quot;&gt;Save&lt;/button&gt;
 &lt;button class=&quot;btn&quot; data-variant=&quot;outline&quot;&gt;Cancel&lt;/button&gt;
 &lt;button class=&quot;btn&quot; data-variant=&quot;destructive&quot;&gt;Delete&lt;/button&gt;
@@ -70,98 +70,98 @@
 
 &lt;table class=&quot;table&quot;&gt;...&lt;/table&gt;
 </code></pre>
-<p>The ones you will use most:</p>
+<p>もっとも頻繁に使用するものは以下の通りです：</p>
 <ul>
-<li><strong>Buttons:</strong> <code>btn</code>. Its look is an attribute, <code>data-variant</code>: <code>outline</code>, <code>secondary</code>, <code>ghost</code>, <code>destructive</code> (for dangerous actions) or <code>link</code>. Its size is <code>data-size</code>: <code>sm</code>, <code>lg</code>, or <code>icon</code> for a button that is only an icon.</li>
-<li><strong>Cards:</strong> <code>card</code>, with a <code>header</code>, a <code>section</code> and an optional <code>footer</code> inside.</li>
-<li><strong>Forms:</strong> <code>field</code> around each label and input; <code>label</code>, <code>input</code>, <code>select</code>, <code>textarea</code>.</li>
-<li><strong>Tables:</strong> <code>table</code>.</li>
-<li><strong>Small labels:</strong> <code>badge</code>, with the same <code>data-variant</code> values.</li>
-<li><strong>Messages:</strong> <code>alert</code>, and <code>data-variant="destructive"</code> for errors.</li>
+<li><strong>ボタン：</strong> <code>btn</code>。見た目は属性 <code>data-variant</code> で指定します：<code>outline</code>、<code>secondary</code>、<code>ghost</code>、<code>destructive</code>（危険な操作用）、または <code>link</code>。サイズは <code>data-size</code> で指定します：<code>sm</code>、<code>lg</code>、またはアイコンのみのボタン用の <code>icon</code>。</li>
+<li><strong>カード：</strong> <code>card</code>。内部に <code>header</code>、<code>section</code>、およびオプションの <code>footer</code> を持ちます。</li>
+<li><strong>フォーム：</strong> 各ラベルと入力欄を囲む <code>field</code>、<code>label</code>、<code>input</code>、<code>select</code>、<code>textarea</code>。</li>
+<li><strong>テーブル：</strong> <code>table</code>。</li>
+<li><strong>小さなラベル：</strong> <code>badge</code>（<code>data-variant</code> の値はボタンと同じ）。</li>
+<li><strong>メッセージ：</strong> <code>alert</code>。エラーには <code>data-variant="destructive"</code> を使用します。</li>
 </ul>
-<p>The starter already uses several. The note form is a <code>card</code> with a <code>field</code>, an <code>input</code> and a <code>btn</code>. Each note's Delete button is a quiet <code>btn</code> with <code>data-variant="ghost"</code>.</p>
-<p>Bigger components (dialogs, dropdown menus, tabs, toasts) come as ready-made Jinja macros, with Basecoat's small script, which <code>base.html</code> loads.</p>
-<p><strong>Variants are attributes in Basecoat 1.0.</strong> Most Basecoat examples online are older, and write <code>btn-outline</code> or <code>btn-ghost</code> as classes. Those do nothing in your project: the button renders as plain text. Write <code>class="btn" data-variant="outline"</code>.</p>
-<p><strong>One trap:</strong> a class name that does not exist does nothing, silently. When something looks unstyled, check the spelling against the list above. Pi Workbench will do this step for you soon: a check after every edit will catch class names that are not Basecoat's.</p>
-<h2 id="tailwind-arranging-things"><a class="heading-anchor" href="#tailwind-arranging-things">Tailwind: Arranging Things</a></h2>
-<p>Tailwind classes each do one small job. The starter's page frame is:</p>
+<p>スターターにはすでにいくつかのコンポーネントが使用されています。メモのフォームは、<code>card</code> の中に <code>field</code>、<code>input</code>、<code>btn</code> が配置されたものです。各メモの削除ボタンは、<code>data-variant="ghost"</code> を指定した控えめな <code>btn</code> です。</p>
+<p>より大きなコンポーネント（ダイアログ、ドロップダウンメニュー、タブ、トーストなど）は、Basecoat の小さなスクリプト（<code>base.html</code> が読み込みます）と共に、すぐに使える Jinja マクロとして提供されます。</p>
+<p><strong>Basecoat 1.0 では、バリエーションは属性です。</strong> オンラインにある Basecoat の古い例の多くは、<code>btn-outline</code> や <code>btn-ghost</code> をクラスとして記述しています。プロジェクト内でこれらを使用しても何も機能せず、ボタンはプレーンテキストとしてレンダリングされます。必ず <code>class="btn" data-variant="outline"</code> のように記述してください。</p>
+<p><strong>一つの罠：</strong> 存在しないクラス名は、何もエラーを出さずに無視されます。要素のデザインが崩れている（スタイルが適用されていない）場合は、上記のリストとスペルを突き合わせて確認してください。近いうちに、Pi Workbench がこの手順を自動化してくれます。編集のたびにチェックを行い、Basecoat に存在しないクラス名を見つけ出してくれるようになります。</p>
+<h2 id="tailwind-要素の配置"><a class="heading-anchor" href="#tailwind-要素の配置">Tailwind：要素の配置</a></h2>
+<p>Tailwind の各クラスは、1つの小さな役割を担います。スターターのページフレームは以下のようになっています：</p>
 <pre><code>&lt;main class=&quot;mx-auto max-w-2xl p-4 grid gap-6&quot;&gt;
 </code></pre>
-<p>Left to right: centred (<code>mx-auto</code>), a comfortable reading width (<code>max-w-2xl</code>), padding (<code>p-4</code>), a grid of rows (<code>grid</code>) with space between (<code>gap-6</code>).</p>
-<p>The handful that covers most layouts:</p>
+<p>左から順に：中央寄せ（<code>mx-auto</code>）、読みやすい最大幅（<code>max-w-2xl</code>）、パディング（<code>p-4</code>）、行のグリッド（<code>grid</code>）、要素間のスペース（<code>gap-6</code>）。</p>
+<p>ほとんどのレイアウトをカバーする少数のクラス：</p>
 <table>
 <thead>
 <tr>
-<th>Want</th>
-<th>Classes</th>
+<th>やりたいこと</th>
+<th>クラス</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Items side by side</td>
+<td>要素を横並びにする</td>
 <td><code>flex items-center gap-4</code></td>
 </tr>
 <tr>
-<td>Push to both ends</td>
+<td>両端に配置する</td>
 <td><code>flex justify-between</code></td>
 </tr>
 <tr>
-<td>Rows with space</td>
+<td>スペースのある行</td>
 <td><code>grid gap-4</code></td>
 </tr>
 <tr>
-<td>Two columns on wide screens, one on phones</td>
+<td>広い画面では2カラム、スマホでは1カラム</td>
 <td><code>grid gap-4 md:grid-cols-2</code></td>
 </tr>
 <tr>
-<td>Space inside</td>
+<td>内側のスペース</td>
 <td><code>p-4</code>, <code>px-4</code>, <code>py-2</code></td>
 </tr>
 <tr>
-<td>Bigger, bolder text</td>
+<td>大きく太いテキスト</td>
 <td><code>text-2xl font-semibold</code></td>
 </tr>
 <tr>
-<td>Quieter text</td>
+<td>控えめなテキスト</td>
 <td><code>text-muted-foreground text-sm</code></td>
 </tr>
 <tr>
-<td>Error text</td>
+<td>エラーテキスト</td>
 <td><code>text-destructive</code></td>
 </tr>
 </tbody>
 </table>
-<p><code>md:</code> means "from medium screens up". Write the phone layout first, then add <code>md:</code> for wider screens. Every page should work at phone width (about 390 pixels) and on a big desktop screen.</p>
-<h2 id="the-build-step"><a class="heading-anchor" href="#the-build-step">The Build Step</a></h2>
-<p>Tailwind does not ship every possible class. It reads your templates, finds the class names you used, and writes only those into <code>static/app.css</code>. That is what this command from <a href="w04.html">W04</a> does:</p>
+<p><code>md:</code> は「中画面（タブレットやPC）以上」を意味します。まずスマホ向けのレイアウトを記述し、より広い画面用に <code>md:</code> を追加します。すべてのページがスマホの幅（約390ピクセル）と大型のデスクトップ画面の両方で正しく動作する必要があります。</p>
+<h2 id="ビルドステップ"><a class="heading-anchor" href="#ビルドステップ">ビルドステップ</a></h2>
+<p>Tailwind は、考えられるすべてのクラスを最初からすべて含めているわけではありません。テンプレートを読み込んで使用されているクラス名を見つけ出し、実際に使用されているものだけを <code>static/app.css</code> に書き出します。<a href="w04.html">W04</a> で紹介した以下のコマンドがその処理を行います：</p>
 <pre><code>TAILWINDCSS_VERSION=v4.3.3 uv run tailwindcss -i styles/input.css -o static/app.css --minify
 </code></pre>
-<p><code>styles/input.css</code> is short: it brings in Tailwind, then Basecoat, then tells Tailwind to look in <code>app/templates</code>. So <strong>a new class only works after the CSS is rebuilt.</strong> If you add <code>md:grid-cols-2</code> and nothing changes, rebuild and reload. To rebuild by itself every time a template changes, run it with <code>--watch</code> in a second terminal while you work.</p>
-<h2 id="your-own-few-rules"><a class="heading-anchor" href="#your-own-few-rules">Your Own Few Rules</a></h2>
-<p>Sometimes you need a rule Basecoat and Tailwind do not have. The stack's rule: no second CSS framework, and your own few rules stay in one place. In the starter, that place is the end of <code>styles/input.css</code>. Never edit <code>static/app.css</code> by hand: every build rewrites it. Most apps never need their own rules. Prefer a Tailwind class first.</p>
-<h2 id="asking-pi-for-a-look"><a class="heading-anchor" href="#asking-pi-for-a-look">Asking Pi for a Look</a></h2>
-<p>Name the components and the layout, as you would describe furniture:</p>
+<p><code>styles/input.css</code> は非常にシンプルです：Tailwind を読み込み、次に Basecoat を読み込み、Tailwind に対して <code>app/templates</code> をスキャンするように指示します。そのため、<strong>新しいクラスを追加した場合、CSSを再ビルドするまでは機能しません。</strong> <code>md:grid-cols-2</code> を追加したのに何も変わらない場合は、再ビルドしてページを再読み込みしてください。テンプレートを変更するたびに自動で再ビルドを行いたい場合は、作業中にもう一つのターミナルで <code>--watch</code> オプションをつけて実行しておきます。</p>
+<h2 id="独自のカスタムルール"><a class="heading-anchor" href="#独自のカスタムルール">独自のカスタムルール</a></h2>
+<p>Basecoat や Tailwind には用意されていないルールが必要になることもあります。このスタックの方針は、第2の CSS フレームワークを持ち込まず、独自の数少ないルールは1箇所にまとめるというものです。スターターでは、その場所は <code>styles/input.css</code> の末尾です。<code>static/app.css</code> を直接手動で編集しないでください。ビルドのたびに上書きされてしまいます。ほとんどのアプリでは、独自のルールを書く必要すらありません。まずは Tailwind のクラスを使うことを優先しましょう。</p>
+<h2 id="pi-に見た目を依頼する"><a class="heading-anchor" href="#pi-に見た目を依頼する">Pi に見た目を依頼する</a></h2>
+<p>家具を説明するときのように、コンポーネントとレイアウトを指定します：</p>
 <ul>
-<li><em>"Show the notes as cards in two columns on wide screens and one column on phones."</em></li>
-<li><em>"Make the Delete button red, with Basecoat's destructive style."</em></li>
+<li><em>"Show the notes as cards in two columns on wide screens and one column on phones."（メモを、広い画面では2カラム、スマホでは1カラムのカードとして表示して。）</em></li>
+<li><em>"Make the Delete button red, with Basecoat's destructive style."（削除ボタンを、Basecoat の destructive スタイルを使って赤くして。）</em></li>
 </ul>
-<p>After the change, check the page yourself at two sizes: drag your browser narrow, then wide.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>変更を加えたら、ブラウザの幅を狭くしたり広くしたりして、2つのサイズで自分でページを確認してください。</p>
+<h2 id="今週の演習"><a class="heading-anchor" href="#今週の演習">今週の演習</a></h2>
 <ol>
-<li>Read <a href="t08.html">T08</a>'s flexbox and grid sections, ten minutes.</li>
-<li>In the starter, find every Basecoat class in <code>pages/index.html</code> and the fragments. Name what each does.</li>
-<li>Ask Pi for the two-column cards. Rebuild the CSS and check at phone width and full width.</li>
-<li>Change one button to the old style, <code>class="btn-outline"</code>. Rebuild and look. Then put it back.</li>
+<li><a href="t08.html">T08</a> の flexbox と grid のセクションを読む（10分）。</li>
+<li>スターターの <code>pages/index.html</code> およびフラグメント内にあるすべての Basecoat クラスを見つけ、それぞれの役割を説明できるようにする。</li>
+<li>Pi に2カラムのカードにするよう依頼する。CSSを再ビルドし、スマホ幅とフル幅で確認する。</li>
+<li>1つのボタンを古いスタイルの <code>class="btn-outline"</code> に変更してみる。ビルドして見た目を確認した後、元に戻す。</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="重要ポイント"><a class="heading-anchor" href="#重要ポイント">重要ポイント</a></h2>
 <ul>
-<li>Basecoat 1.0.2 gives components as classes: btn, card, field, label, input, select, textarea, table, badge, alert</li>
-<li>Variants and sizes are attributes: data-variant="outline", data-size="sm". Old examples with btn-outline are pre-1.0 and render plain</li>
-<li>Tailwind arranges them with small classes: flex, grid, gap-4, p-4, md: for wider screens</li>
-<li>A misspelled class does nothing, silently: check the name when something looks plain</li>
-<li>Tailwind writes only the classes you used into static/app.css, so rebuild after adding a new one</li>
-<li>Phone width first, then wider; your own rare rules go in one place, never in the built static/app.css</li>
+<li>Basecoat 1.0.2 は、btn, card, field, label, input, select, textarea, table, badge, alert などのコンポーネントをクラスとして提供します。</li>
+<li>バリエーションとサイズは属性で指定します：data-variant="outline", data-size="sm"。btn-outline のような古い記述法は 1.0 より前のものであり、プレーンなテキストとして表示されてしまいます。</li>
+<li>Tailwind は flex, grid, gap-4, p-4、およびより広い画面用の md: などの小さなクラスを使って要素を配置します。</li>
+<li>スペルミスのあるクラスは何もエラーを出さずに無視されます。見た目が崩れている場合は名前を確認してください。</li>
+<li>Tailwind は使用されたクラスのみを static/app.css に書き出すため、新しいクラスを追加した後は再ビルドが必要です。</li>
+<li>まずスマホ幅から作り、次に広い画面に対応させます。独自の例外的なルールは指定された1箇所のみに記述し、ビルドされる static/app.css を直接編集してはいけません。</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

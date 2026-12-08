@@ -49,82 +49,82 @@
         </div>
       </nav>
       <h1 id="w05-pages-html-in-templates"><a class="heading-anchor" href="#w05-pages-html-in-templates">W05: Pages: HTML in Templates</a></h1>
-<p class="lesson-intro">A wedding invitation printer does not design every card from scratch. They have one beautiful card with blanks: <em>Dear <strong><em>_</em>_, you are invited on </strong>____</em>. For each guest they fill in the blanks. A <strong>template</strong> is that card for web pages. The HTML is written once; Python fills in the blanks for each visitor. The stack uses <strong>Jinja</strong> for this, and every page in your app is a Jinja template.</p>
-<h2 id="html-first"><a class="heading-anchor" href="#html-first">HTML First</a></h2>
-<p>Templates are HTML with a few extras. If tags like <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;form&gt;</code> and <code>&lt;button&gt;</code> are new to you, read <a href="t05.html">T05: HTML Tags</a> and <a href="t06.html">T06: HTML Forms &amp; Blocks</a> first. Everything there applies. The browser never sees Jinja: it only ever receives the finished HTML.</p>
-<h2 id="the-three-jinja-shapes"><a class="heading-anchor" href="#the-three-jinja-shapes">The Three Jinja Shapes</a></h2>
-<p>Jinja adds three things to HTML:</p>
+<p class="lesson-intro">Um impressor de convites de casamento não cria cada cartão do zero. Ele tem um cartão bonito com espaços em branco: <em>Querido <strong><em>_</em>_, você está convidado para </strong>____</em>. Para cada convidado, ele preenche os espaços em branco. Um <strong>template</strong> é esse cartão para páginas web. O HTML é escrito uma vez; o Python preenche os espaços em branco para cada visitante. A pilha usa o <strong>Jinja</strong> para isso, e cada página do seu aplicativo é um template do Jinja.</p>
+<h2 id="html-primeiro"><a class="heading-anchor" href="#html-primeiro">HTML Primeiro</a></h2>
+<p>Templates são HTML com alguns extras. Se tags como <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;form&gt;</code> e <code>&lt;button&gt;</code> forem novidades para você, leia <a href="t05.html">T05: HTML Tags</a> e <a href="t06.html">T06: HTML Forms &amp; Blocks</a> primeiro. Tudo o que está lá se aplica. O navegador nunca vê o Jinja: ele recebe apenas o HTML finalizado.</p>
+<h2 id="as-tr-s-formas-do-jinja"><a class="heading-anchor" href="#as-tr-s-formas-do-jinja">As Três Formas do Jinja</a></h2>
+<p>O Jinja adiciona três coisas ao HTML:</p>
 <table>
 <thead>
 <tr>
-<th>Shape</th>
-<th>Means</th>
-<th>Example</th>
+<th>Forma</th>
+<th>Significa</th>
+<th>Exemplo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>{{ ... }}</code></td>
-<td>print a value here</td>
+<td>imprime um valor aqui</td>
 <td><code>{{ note.title }}</code></td>
 </tr>
 <tr>
 <td><code>{% ... %}</code></td>
-<td>do something: a loop, a choice, include a file</td>
+<td>faz algo: um loop, uma escolha, inclui um arquivo</td>
 <td><code>{% for note in notes %}</code></td>
 </tr>
 <tr>
 <td><code>{# ... #}</code></td>
-<td>a comment, never sent</td>
+<td>um comentário, nunca enviado</td>
 <td><code>{# TODO: dates #}</code></td>
 </tr>
 </tbody>
 </table>
-<p>Here is the starter's list of notes, from <code>app/templates/pages/index.html</code>:</p>
+<p>Aqui está a lista inicial de notas, de <code>app/templates/pages/index.html</code>:</p>
 <pre><code>&lt;ul id=&quot;notes&quot; class=&quot;peer grid gap-2&quot;&gt;
   {% for note in notes %}{% include &quot;fragments/note_item.html&quot; %}{% endfor %}
 &lt;/ul&gt;
 </code></pre>
-<p>For each note, Jinja pastes in the <code>note_item.html</code> fragment, with <code>note</code> filled in.</p>
-<p><strong>Safety for free:</strong> <code>{{ note.title }}</code> is <strong>escaped</strong>. If someone types <code>&lt;script&gt;</code> as a note title, the page shows the text <code>&lt;script&gt;</code>, it does not run it. Never turn this off.</p>
-<h2 id="the-frame-base-html"><a class="heading-anchor" href="#the-frame-base-html">The Frame: base.html</a></h2>
-<p>Every page shares the same <code>&lt;head&gt;</code>, the same scripts and the same outer box. That frame lives once, in <code>app/templates/base.html</code>, with a hole in the middle:</p>
+<p>Para cada nota, o Jinja cola o fragmento <code>note_item.html</code>, com <code>note</code> preenchido.</p>
+<p><strong>Segurança de graça:</strong> <code>{{ note.title }}</code> é <strong>escapado</strong>. Se alguém digitar <code>&lt;script&gt;</code> como o título de uma nota, a página exibe o texto <code>&lt;script&gt;</code>, ela não o executa. Nunca desative isso.</p>
+<h2 id="a-estrutura-base-html"><a class="heading-anchor" href="#a-estrutura-base-html">A Estrutura: base.html</a></h2>
+<p>Cada página compartilha o mesmo <code>&lt;head&gt;</code>, os mesmos scripts e a mesma caixa externa. Essa estrutura existe uma única vez, em <code>app/templates/base.html</code>, com um buraco no meio:</p>
 <pre><code>&lt;main class=&quot;mx-auto max-w-2xl p-4 grid gap-6&quot;&gt;
 {% block content %}{% endblock %}
 &lt;/main&gt;
 </code></pre>
-<p>A page says "use the frame, and here is my middle part":</p>
+<p>Uma página diz "use a estrutura, e aqui está a minha parte do meio":</p>
 <pre><code>{% extends &quot;base.html&quot; %}
 {% block content %}
   &lt;h1&gt;...&lt;/h1&gt;
 {% endblock %}
 </code></pre>
-<p>Change the frame once, and every page changes. That is the point.</p>
-<h2 id="pages-and-fragments"><a class="heading-anchor" href="#pages-and-fragments">Pages and Fragments</a></h2>
-<p>The stack has one rule about templates: <strong>a route returns a page or a fragment, never both.</strong></p>
+<p>Altere a estrutura uma vez, e todas as páginas mudam. Esse é o objetivo.</p>
+<h2 id="p-ginas-e-fragmentos"><a class="heading-anchor" href="#p-ginas-e-fragmentos">Páginas e Fragmentos</a></h2>
+<p>A pilha tem uma regra sobre templates: <strong>uma rota retorna uma página ou um fragmento, nunca ambos.</strong></p>
 <ul>
-<li>A <strong>page</strong> (in <code>templates/pages/</code>) is a whole document: it extends <code>base.html</code>. You get one when you type an address.</li>
-<li>A <strong>fragment</strong> (in <code>templates/fragments/</code>) is a piece: one note, the form. htmx asks for fragments and swaps them into the page (<a href="w07.html">W07</a>).</li>
+<li>Uma <strong>página</strong> (em <code>templates/pages/</code>) é um documento completo: ela estende <code>base.html</code>. Você obtém uma quando digita um endereço.</li>
+<li>Um <strong>fragmento</strong> (em <code>templates/fragments/</code>) é um pedaço: uma nota, o formulário. O htmx solicita fragmentos e os substitui na página (<a href="w07.html">W07</a>).</li>
 </ul>
-<p>A page <strong>includes</strong> its fragments, so the same piece of HTML is written once and used in both places. The note you see when the page loads and the note htmx adds after you click are the same file.</p>
-<h2 id="where-the-blanks-come-from"><a class="heading-anchor" href="#where-the-blanks-come-from">Where the Blanks Come From</a></h2>
-<p>In <code>app/main.py</code>, a route chooses a template and passes the values:</p>
+<p>Uma página <strong>inclui</strong> seus fragmentos, de modo que o mesmo trecho de HTML é escrito uma vez e usado em ambos os lugares. A nota que você vê quando a página carrega e a nota que o htmx adiciona após você clicar são o mesmo arquivo.</p>
+<h2 id="de-onde-v-m-os-espa-os-em-branco"><a class="heading-anchor" href="#de-onde-v-m-os-espa-os-em-branco">De Onde Vêm os Espaços em Branco</a></h2>
+<p>Em <code>app/main.py</code>, uma rota escolhe um template e passa os valores:</p>
 <pre><code>@app.get(&quot;/&quot;, response_class=HTMLResponse)
 def index(request: Request) -&gt; HTMLResponse:
     return render(request, &quot;pages/index.html&quot;, notes=db.notes(connection), title=&quot;&quot;, problems=[])
 </code></pre>
-<p><code>render</code> is a small helper in the starter. It works out the language, gives the template the <code>t()</code> function for words (<a href="w10.html">W10</a>), and sends back the HTML. Every name you pass, like <code>notes=</code>, becomes a blank you can fill with <code>{{ notes }}</code>.</p>
-<h2 id="add-a-page"><a class="heading-anchor" href="#add-a-page">Add a Page</a></h2>
-<p>Say you want an <strong>About</strong> page at <code>/about</code>. It takes three pieces, each in its home:</p>
+<p><code>render</code> é um pequeno auxiliar no código inicial. Ele determina o idioma, fornece ao template a função <code>t()</code> para palavras (<a href="w10.html">W10</a>) e envia de volta o HTML. Cada nome que você passa, como <code>notes=</code>, torna-se um espaço em branco que você pode preencher com <code>{{ notes }}</code>.</p>
+<h2 id="adicionar-uma-p-gina"><a class="heading-anchor" href="#adicionar-uma-p-gina">Adicionar uma Página</a></h2>
+<p>Digamos que você queira uma página <strong>Sobre</strong> em <code>/about</code>. Ela precisa de três partes, cada uma em seu lugar de origem:</p>
 <ol>
-<li><strong>The route</strong>, in <code>app/main.py</code>, inside <code>create_app</code> beside the others:</li>
+<li><strong>A rota</strong>, em <code>app/main.py</code>, dentro de <code>create_app</code> junto com as outras:</li>
 </ol>
 <pre><code>@app.get(&quot;/about&quot;, response_class=HTMLResponse)
 def about(request: Request) -&gt; HTMLResponse:
     return render(request, &quot;pages/about.html&quot;)
 </code></pre>
 <ol>
-<li><strong>The page</strong>, <code>app/templates/pages/about.html</code>:</li>
+<li><strong>A página</strong>, <code>app/templates/pages/about.html</code>:</li>
 </ol>
 <pre><code>{% extends &quot;base.html&quot; %}
 {% block content %}
@@ -133,34 +133,34 @@ def about(request: Request) -&gt; HTMLResponse:
 {% endblock %}
 </code></pre>
 <ol>
-<li><strong>The words</strong>, in both <code>messages/en.json</code> and <code>messages/ja.json</code>, with the keys <code>about.title</code> and <code>about.body</code>.</li>
+<li><strong>As palavras</strong>, tanto em <code>messages/en.json</code> quanto em <code>messages/ja.json</code>, com as chaves <code>about.title</code> e <code>about.body</code>.</li>
 </ol>
-<p>And a test, in <code>tests/test_app.py</code>, that asks for <code>/about</code> and checks the title is there.</p>
-<p>You do not have to type any of this. Ask Pi:</p>
-<p><em>"Add an About page at /about with a title and one paragraph saying what this app is for, in English and Japanese. Link to it from the home page header."</em></p>
-<p>Then read what came back: the route, the page, the two message files, the test. Each is where this lesson said it would be. If Pi put words straight into the HTML, or wrote a whole <code>&lt;html&gt;</code> page without <code>extends</code>, ask it to follow the stack's rules.</p>
-<h2 id="good-html-habits"><a class="heading-anchor" href="#good-html-habits">Good HTML Habits</a></h2>
+<p>E um teste, em <code>tests/test_app.py</code>, que solicita <code>/about</code> e verifica se o título está lá.</p>
+<p>Você não precisa digitar nada disso. Peça ao Pi:</p>
+<p><em>"Adicione uma página Sobre em /about com um título e um parágrafo dizendo para que serve este aplicativo, em inglês e japonês. Crie um link para ela no cabeçalho da página inicial."</em></p>
+<p>Em seguida, leia o que foi retornado: a rota, a página, os dois arquivos de mensagens, o teste. Cada um está onde esta lição disse que estaria. Se o Pi colocou palavras diretamente no HTML ou escreveu uma página <code>&lt;html&gt;</code> inteira sem <code>extends</code>, peça para ele seguir as regras da pilha.</p>
+<h2 id="bons-h-bitos-de-html"><a class="heading-anchor" href="#bons-h-bitos-de-html">Bons Hábitos de HTML</a></h2>
 <ul>
-<li>One <code>&lt;h1&gt;</code> per page, then <code>&lt;h2&gt;</code> for sections.</li>
-<li>Every <code>&lt;input&gt;</code> has a <code>&lt;label for="..."&gt;</code> (the starter's form does).</li>
-<li>Use real buttons for actions and real links for going somewhere.</li>
-<li>Check the page on a narrow window too. Every page should work at phone width.</li>
+<li>Um <code>&lt;h1&gt;</code> por página, depois <code>&lt;h2&gt;</code> para seções.</li>
+<li>Cada <code>&lt;input&gt;</code> tem um <code>&lt;label for="..."&gt;</code> (o formulário inicial tem).</li>
+<li>Use botões reais para ações e links reais para ir a algum lugar.</li>
+<li>Verifique a página em uma janela estreita também. Cada página deve funcionar na largura de um telefone.</li>
 </ul>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<h2 id="exerc-cio-desta-semana"><a class="heading-anchor" href="#exerc-cio-desta-semana">Exercício desta Semana</a></h2>
 <ol>
-<li>Open <code>base.html</code>, <code>pages/index.html</code> and <code>fragments/note_item.html</code>. Find each <code>{{ }}</code> and <code>{% %}</code> and say what it does.</li>
-<li>Ask Pi for the About page. Read the route, the template and the test it wrote.</li>
-<li>Try the escaping: add a note titled <code>&lt;b&gt;hello&lt;/b&gt;</code>. What appears on the page?</li>
-<li>Make your browser window very narrow. Does the About page still read well?</li>
+<li>Abra <code>base.html</code>, <code>pages/index.html</code> e <code>fragments/note_item.html</code>. Encontre cada <code>{{ }}</code> e <code>{% %}</code> e diga o que ele faz.</li>
+<li>Peça ao Pi a página Sobre. Leia a rota, o template e o teste que ele escreveu.</li>
+<li>Teste o escape: adicione uma nota intitulada <code>&lt;b&gt;hello&lt;/b&gt;</code>. O que aparece na página?</li>
+<li>Torne a janela do seu navegador muito estreita. A página Sobre ainda continua legível?</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="principais-aprendizados"><a class="heading-anchor" href="#principais-aprendizados">Principais Aprendizados</a></h2>
 <ul>
-<li>A template is HTML with blanks: {{ }} prints, {% %} loops and includes, {# #} is a comment</li>
-<li>Values are escaped automatically, so typed text is shown, never run</li>
-<li>base.html is the shared frame; a page extends it and fills its content block</li>
-<li>A route returns a page or a fragment, never both; pages include their fragments</li>
-<li>A new page is a route in main.py, a template in pages/, its words in both message files, and a test</li>
+<li>Um template é HTML com espaços em branco: {{ }} imprime, {% %} faz loops e inclusões, {# #} é um comentário</li>
+<li>Os valores são escapados automaticamente, então o texto digitado é exibido, nunca executado</li>
+<li>base.html é a estrutura compartilhada; uma página a estende e preenche seu bloco de conteúdo</li>
+<li>Uma rota retorna uma página ou um fragmento, nunca ambos; páginas incluem seus fragmentos</li>
+<li>Uma nova página é uma rota em main.py, um template em pages/, suas palavras em ambos os arquivos de mensagens e um teste</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

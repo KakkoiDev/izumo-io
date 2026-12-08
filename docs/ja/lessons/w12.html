@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>GitHub: Account, Connect, First Repository - KakkoiSchool</title>
+  <title>GitHub: アカウント、接続、最初のリポジトリ - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,99 +48,99 @@
           <a href="w13.html">次へ</a>
         </div>
       </nav>
-      <h1 id="w12-github-account-connect-first-repository"><a class="heading-anchor" href="#w12-github-account-connect-first-repository">W12: GitHub: Account, Connect, First Repository</a></h1>
-<p class="lesson-intro">Your git history is a diary kept on your desk. It works without the internet, and it is yours. But a desk can burn, a laptop can be stolen, and a friend cannot read a diary that never leaves your room. <strong>GitHub</strong> is a library across town that keeps a copy of your diary safe, and can share it with anyone you choose. This lesson gets you a library card, connects your computer to the library, and puts your notes app on the shelf.</p>
-<h2 id="git-and-github"><a class="heading-anchor" href="#git-and-github">Git and GitHub</a></h2>
-<p><strong>Git</strong> runs on your computer and records history (<a href="w11.html">W11</a>). <strong>GitHub</strong> is a website that stores git repositories online. Three new lessons in this school walk through every click; this one strings them together for your Pi Workbench project:</p>
+      <h1 id="w12-github-アカウント-接続-最初のリポジトリ"><a class="heading-anchor" href="#w12-github-アカウント-接続-最初のリポジトリ">W12: GitHub: アカウント、接続、最初のリポジトリ</a></h1>
+<p class="lesson-intro">Gitの履歴は、机の上に置いた日記のようなものです。インターネットなしで動作し、あなただけのものです。しかし、机が燃えたり、ノートパソコンが盗まれたりするかもしれませんし、部屋の外に出ない日記を友人が読むことはできません。<strong>GitHub</strong>は、街の図書館のような場所で、日記のコピーを安全に保管し、あなたが選んだ誰とでも共有できるようにしてくれます。このレッスンでは、図書館のカードを作り、パソコンをその図書館に接続し、ノートアプリの本棚への登録を行います。</p>
+<h2 id="gitとgithub"><a class="heading-anchor" href="#gitとgithub">GitとGitHub</a></h2>
+<p><strong>Git</strong>はお使いのパソコン上で動作し、履歴を記録します（<a href="w11.html">W11</a>）。<strong>GitHub</strong>は、Gitリポジトリをオンラインで保存するウェブサイトです。このスクールの3つの新しいレッスンで、すべてのクリック操作を順番に説明します。ここでは、それらをPi Workbenchプロジェクト用に繋ぎ合わせます：</p>
 <ol>
-<li><a href="t41.html">T41: Your GitHub Account</a>: sign up, choose a username, turn on two-factor.</li>
-<li><a href="t42.html">T42: Connect Your Computer to GitHub</a>: the <code>gh</code> tool and your name in git.</li>
-<li><a href="t43.html">T43: Your First Repository</a>: <code>.gitignore</code> first, one command to publish, secrets kept out.</li>
+<li><a href="t41.html">T41: あなたのGitHubアカウント</a>：サインアップ、ユーザー名の選択、二要素認証の有効化。</li>
+<li><a href="t42.html">T42: パソコンとGitHubの接続</a>：<code>gh</code>ツールとGitでのユーザー名設定。</li>
+<li><a href="t43.html">T43: 最初のリポジトリ</a>：まずは<code>.gitignore</code>の設定、公開のための1つのコマンド、シークレット情報の除外。</li>
 </ol>
-<h2 id="step-1-an-account"><a class="heading-anchor" href="#step-1-an-account">Step 1: An Account</a></h2>
-<p>Follow <a href="t41.html">T41</a>. Two things matter most:</p>
+<h2 id="ステップ1-アカウントの作成"><a class="heading-anchor" href="#ステップ1-アカウントの作成">ステップ1：アカウントの作成</a></h2>
+<p><a href="t41.html">T41</a>に従ってください。重要なポイントは次の2点です：</p>
 <ul>
-<li><strong>A username you will be happy with in five years.</strong> It appears in every link to your work.</li>
-<li><strong>Two-factor authentication.</strong> Turn it on now. Your account will hold your code; protect it like your email.</li>
+<li><strong>5年後でも満足できるユーザー名。</strong> これはあなたの作品へのすべてのリンクに表示されます。</li>
+<li><strong>二要素認証。</strong> 今すぐ有効にしてください。あなたのアカウントにはコードが保存されるため、メールアドレスと同じように保護しましょう。</li>
 </ul>
-<p>The free plan is enough for everything in this course, including private repositories.</p>
-<h2 id="step-2-connect-this-computer"><a class="heading-anchor" href="#step-2-connect-this-computer">Step 2: Connect This Computer</a></h2>
-<p>GitHub has to know that your computer is allowed to push to your account. Follow <a href="t42.html">T42</a>'s recommended path. In short:</p>
+<p>無料プランで、プライベートリポジトリも含め、このコースのすべての要件に対応できます。</p>
+<h2 id="ステップ2-このパソコンの接続"><a class="heading-anchor" href="#ステップ2-このパソコンの接続">ステップ2：このパソコンの接続</a></h2>
+<p>GitHubに対して、あなたのパソコンからアカウントへのプッシュが許可されていることを知らせる必要があります。<a href="t42.html">T42</a>の推奨手順に従ってください。要約は以下の通りです：</p>
 <pre><code>gh auth login        # GitHub.com, HTTPS, Yes, Login with a web browser
-gh auth status       # check: &quot;Logged in to github.com account ...&quot;
+gh auth status       # 確認: &quot;Logged in to github.com account ...&quot;
 </code></pre>
-<p><code>gh</code> opens your browser, you sign in and paste a one-time code. The key is stored in your computer's keychain, never in your project. You type your password only into GitHub's own page, never into a chat with Pi.</p>
-<h2 id="step-3-publish-your-project"><a class="heading-anchor" href="#step-3-publish-your-project">Step 3: Publish Your Project</a></h2>
-<p>Your notes project is already a git repository with commits. One command creates the repository on GitHub, connects it, and pushes everything:</p>
+<p><code>gh</code>がブラウザを開くので、サインインしてワンタイムコードを貼り付けます。キーはプロジェクト内ではなく、パソコンのキーチェーンに保存されます。パスワードはGitHub自身のページにのみ入力し、Piとのチャットに入力することはありません。</p>
+<h2 id="ステップ3-プロジェクトの公開"><a class="heading-anchor" href="#ステップ3-プロジェクトの公開">ステップ3：プロジェクトの公開</a></h2>
+<p>あなたのノートプロジェクトは、すでにコミットを含むGitリポジトリになっています。1つのコマンドでGitHub上にリポジトリを作成し、接続して、すべてをプッシュします：</p>
 <pre><code>gh repo create notes --private --source=. --push
 </code></pre>
 <ul>
-<li><code>notes</code> is the name on GitHub.</li>
-<li><code>--private</code> means only you (and people you invite) can see it. <code>--public</code> means everyone in the world can.</li>
-<li><code>--source=.</code> uses the repository in this folder. Run it from the project folder.</li>
-<li><code>--push</code> sends your commits up straight away.</li>
+<li><code>notes</code>はGitHub上の名前です。</li>
+<li><code>--private</code>は、あなた（とあなたが招待した人）だけが見られることを意味します。 <code>--public</code>は世界中の誰もが見られることを意味します。</li>
+<li><code>--source=.</code>はこのフォルダ内のリポジトリを使用します。プロジェクトフォルダから実行してください。</li>
+<li><code>--push</code>はコミットをすぐにアップロードします。</li>
 </ul>
-<p>Open it in the browser with <code>gh repo view --web</code>. You will see your files, and in the commit history, each verified request with its task number, signed by "Pi Workbench".</p>
-<h2 id="public-or-private"><a class="heading-anchor" href="#public-or-private">Public or Private?</a></h2>
+<p><code>gh repo view --web</code>でブラウザを開いて確認できます。ファイルや、コミット履歴の中でタスク番号が記載された各検証済みリクエストを確認でき、「Pi Workbench」によって署名されていることがわかります。</p>
+<h2 id="パブリックかプライベートか"><a class="heading-anchor" href="#パブリックかプライベートか">パブリックかプライベートか？</a></h2>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>Private</th>
-<th>Public</th>
+<th>プライベート (Private)</th>
+<th>パブリック (Public)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Who can see the code</td>
-<td>You and people you invite</td>
-<td>Everyone</td>
+<td>コードを見られる人</td>
+<td>あなたとあなたが招待した人</td>
+<td>全員</td>
 </tr>
 <tr>
-<td>Good for</td>
-<td>Personal apps, anything unfinished</td>
-<td>Sharing, portfolios, open source</td>
+<td>適した用途</td>
+<td>個人用アプリ、未完成のもの</td>
+<td>共有、ポートフォリオ、オープンソース</td>
 </tr>
 <tr>
-<td>Free GitHub Pages</td>
-<td>Not on the free plan</td>
-<td>Yes (<a href="w14.html">W14</a>)</td>
+<td>無料のGitHub Pages</td>
+<td>無料プランでは利用不可</td>
+<td>利用可能 (<a href="w14.html">W14</a>)</td>
 </tr>
 <tr>
-<td>Releases (downloads)</td>
-<td>Need a GitHub login</td>
-<td>Anyone can download (<a href="w15.html">W15</a>)</td>
+<td>リリース（ダウンロード）</td>
+<td>GitHubへのログインが必要</td>
+<td>誰でもダウンロード可能 (<a href="w15.html">W15</a>)</td>
 </tr>
 </tbody>
 </table>
-<p>Start private. Making a repository public later is one setting. Making a public one private again does not un-publish what people already copied.</p>
-<p><strong>Before anything goes public</strong>, read <a href="t43.html">T43</a>'s "Keeping Secrets Out". The rule is simple: no passwords, keys or personal data in any file, ever, because git remembers old versions too. Your <code>data.sqlite3</code> is already in <code>.gitignore</code>, so your notes stay on your computer.</p>
-<h2 id="the-daily-loop"><a class="heading-anchor" href="#the-daily-loop">The Daily Loop</a></h2>
-<p>The harness commits verified work on your computer. It <strong>never pushes</strong>. Sending your history to GitHub is always your decision:</p>
+<p>まずはプライベートから始めましょう。後からリポジトリをパブリックに変更するのは設定1つで行えます。一度パブリックにしたものを再びプライベートにしても、他の人がすでにコピーしたものを非公開にすることはできません。</p>
+<p><strong>公開する前に</strong>、<a href="t43.html">T43</a>の「シークレット情報を漏らさないために（Keeping Secrets Out）」を読んでください。ルールはシンプルです：いかなるファイルにもパスワード、キー、個人データを絶対に含めないこと。なぜなら、Gitは古いバージョンも記憶しているからです。あなたの<code>data.sqlite3</code>はすでに<code>.gitignore</code>に含まれているため、ノートはパソコン内に留まります。</p>
+<h2 id="日常のループ"><a class="heading-anchor" href="#日常のループ">日常のループ</a></h2>
+<p>ハーネスはパソコン上で検証済みの作業をコミットします。<strong>自動でプッシュすることはありません</strong>。履歴をGitHubに送信するかどうかは、常にあなたが決定します：</p>
 <pre><code>git push
 </code></pre>
-<p>A good habit: push at the end of each working session. Then GitHub always has a copy of today's work. If your laptop dies, <code>gh repo clone notes</code> on a new computer brings everything back, minus the data file (which you back up separately, see <a href="w08.html">W08</a>).</p>
-<p>Pi Workbench will do this step for you soon: a recipe that creates the repository and pushes, asking for your yes before anything leaves your computer.</p>
-<h2 id="working-with-others"><a class="heading-anchor" href="#working-with-others">Working with Others</a></h2>
-<p>GitHub is where people work on the same project: branches, <strong>pull requests</strong> (a proposed change others can read and comment on before it joins <code>main</code>), and reviews. <a href="t20.html">T20: GitHub &amp; Collaboration</a> teaches that flow. You will not need it alone, but the moment a friend wants to help with your app, it is the way.</p>
-<p>The same applies to Pi Workbench itself: it is on GitHub too (<a href="https://github.com/KakkoiDev/pi-local-harness" target="_blank" rel="noopener">KakkoiDev/pi-local-harness</a>). If something in it does not work for you, opening an issue there is how you tell the people who build it.</p>
-<h2 id="when-push-fails"><a class="heading-anchor" href="#when-push-fails">When Push Fails</a></h2>
-<p>"Permission denied" or "Authentication failed" almost always means step 2 did not finish. Run <code>gh auth status</code>, and if it is not logged in, run <code>gh auth login</code> again. <a href="t42.html">T42</a>'s last section lists the other causes.</p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>良い習慣：各作業セッションの終わりにプッシュしましょう。そうすれば、GitHubには常に今日の作業のコピーが保存されます。ノートパソコンが故障しても、新しいパソコンで <code>gh repo clone notes</code> を実行すれば、データファイル（<a href="w08.html">W08</a>を参照して別途バックアップしたもの）を除いてすべてが元通りになります。</p>
+<p>Pi Workbenchは、まもなくこのステップを自動で行うようになります。リポジトリを作成してプッシュするレシピを実行し、パソコンからデータが外部に出る前にあなたの承認を求めます。</p>
+<h2 id="他の人との共同作業"><a class="heading-anchor" href="#他の人との共同作業">他の人との共同作業</a></h2>
+<p>GitHubは、複数の人が同じプロジェクトで作業を行う場所です。ブランチ、<strong>プルリクエスト</strong>（<code>main</code>に統合する前に他の人が読んでコメントできる変更案）、およびレビューなどが行われます。<a href="t20.html">T20: GitHubと共同作業</a>でそのフローを学びます。1人で作業しているうちは必要ありませんが、友人があなたのアプリの制作を手伝いたいと思った時に、これがその手段となります。</p>
+<p>これはPi Workbench自体にも当てはまります。これもGitHubにあります（<a href="https://github.com/KakkoiDev/pi-local-harness" target="_blank" rel="noopener">KakkoiDev/pi-local-harness</a>）。もし動作しない点があれば、そこでIssue（問題報告）を開くことが、開発者に伝える方法となります。</p>
+<h2 id="プッシュが失敗する場合"><a class="heading-anchor" href="#プッシュが失敗する場合">プッシュが失敗する場合</a></h2>
+<p>「Permission denied（許可が拒否されました）」や「Authentication failed（認証に失敗しました）」というエラーが出る場合、ほとんどはステップ2が完了していないことを意味します。<code>gh auth status</code>を実行し、ログインしていない場合は再度<code>gh auth login</code>を実行してください。<a href="t42.html">T42</a>の最後のセクションに、その他の原因がリストされています。</p>
+<h2 id="今週の演習"><a class="heading-anchor" href="#今週の演習">今週の演習</a></h2>
 <ol>
-<li>Make your GitHub account with two-factor (<a href="t41.html">T41</a>).</li>
-<li>Run <code>gh auth login</code>, then <code>gh auth status</code> (<a href="t42.html">T42</a>).</li>
-<li>Publish your notes project as a private repository with <code>gh repo create</code>.</li>
-<li>Ask Pi for one small change. When it is verified, run <code>git push</code> and find the new commit on GitHub.</li>
+<li>二要素認証を設定してGitHubアカウントを作成する（<a href="t41.html">T41</a>）。</li>
+<li><code>gh auth login</code>を実行し、続いて<code>gh auth status</code>を実行する（<a href="t42.html">T42</a>）。</li>
+<li><code>gh repo create</code>を使用して、ノートプロジェクトをプライベートリポジトリとして公開する。</li>
+<li>Piに小さな変更を1つ依頼する。検証されたら、<code>git push</code>を実行し、GitHub上で新しいコミットを確認する。</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="重要なポイント"><a class="heading-anchor" href="#重要なポイント">重要なポイント</a></h2>
 <ul>
-<li>Git keeps history on your computer; GitHub keeps a copy online and shares it</li>
-<li>Make an account with two-factor (T41), connect with gh auth login (T42), publish with gh repo create (T43)</li>
-<li>Start private; public means everyone, forever, so keep secrets out of every file</li>
-<li>The harness commits but never pushes: git push is always your decision</li>
-<li>Pull requests are how people work together on a project (T20)</li>
+<li>Gitはパソコン上に履歴を保持し、GitHubはオンラインにコピーを保存して共有します</li>
+<li>二要素認証付きのアカウントを作成し（T41）、gh auth loginで接続し（T42）、gh repo createで公開します（T43）</li>
+<li>最初はプライベートから始めましょう。パブリックは「誰でも・永遠に」見られることを意味するため、どのファイルにもシークレット情報を入れないでください</li>
+<li>ハーネスはコミットを行いますがプッシュは行いません。git pushを実行するかどうかは常にあなたが決めます</li>
+<li>プルリクエストは、プロジェクトで他の人と共同作業を行うための仕組みです（T20）</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

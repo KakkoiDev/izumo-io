@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Rules as Small Typed, Tested Functions - KakkoiSchool</title>
+  <title>Regras como Funções Pequenas, Tipadas e Testadas - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,15 +48,15 @@
           <a href="w10.html">Próxima</a>
         </div>
       </nav>
-      <h1 id="w09-rules-as-small-typed-tested-functions"><a class="heading-anchor" href="#w09-rules-as-small-typed-tested-functions">W09: Rules as Small Typed, Tested Functions</a></h1>
-<p class="lesson-intro">A good recipe card says: <em>200 g flour, 2 eggs, mix, bake 20 minutes at 180 °C.</em> It does not say "use whatever is in the fridge" or "bake until it feels right". Give the same card to anyone, with the same ingredients, and they get the same cake. Your app's <strong>rules</strong> should be written like that: a function takes some data in and gives an answer out, the same every time. Those functions live in <code>app/logic/</code>. Types are the labels on the ingredients, and a checker called <strong>pyright</strong> reads every label for you.</p>
-<h2 id="core-and-shell"><a class="heading-anchor" href="#core-and-shell">Core and Shell</a></h2>
-<p>The stack splits every app into two parts:</p>
+      <h1 id="w09-regras-como-fun-es-pequenas-tipadas-e-testadas"><a class="heading-anchor" href="#w09-regras-como-fun-es-pequenas-tipadas-e-testadas">W09: Regras como Funções Pequenas, Tipadas e Testadas</a></h1>
+<p class="lesson-intro">Um bom cartão de receita diz: <em>200 g de farinha, 2 ovos, misture, ase por 20 minutos a 180 °C.</em> Ele não diz "use o que estiver na geladeira" ou "asse até parecer bom". Dê o mesmo cartão para qualquer pessoa, com os mesmos ingredientes, e elas obtêm o mesmo bolo. As <strong>regras</strong> do seu app devem ser escritas assim: uma função recebe alguns dados e devolve uma resposta, exatamente igual todas as vezes. Essas funções moram em <code>app/logic/</code>. Tipos são as etiquetas nos ingredientes, e um verificador chamado <strong>pyright</strong> lê cada etiqueta para você.</p>
+<h2 id="n-cleo-e-casca-core-and-shell"><a class="heading-anchor" href="#n-cleo-e-casca-core-and-shell">Núcleo e Casca (Core and Shell)</a></h2>
+<p>A stack divide cada app em duas partes:</p>
 <ul>
-<li><strong>The core</strong> (<code>app/logic/</code>): the rules, as <strong>pure functions</strong>. Data in, data out. No database, no files, no network, no clock, no randomness.</li>
-<li><strong>The shell</strong> (<code>app/main.py</code>, <code>app/db.py</code>): the thin part that talks to the outside world. It reads the request and the database, calls the core, and renders the answer.</li>
+<li><strong>O núcleo</strong> (<code>app/logic/</code>): as regras, como <strong>funções puras</strong>. Dados entram, dados saem. Sem banco de dados, sem arquivos, sem rede, sem relógio, sem aleatoriedade.</li>
+<li><strong>A casca</strong> (<code>app/main.py</code>, <code>app/db.py</code>): a parte fina que conversa com o mundo exterior. Ela lê a requisição e o banco de dados, chama o núcleo e renderiza a resposta.</li>
 </ul>
-<p>The starter's only rule is in <code>app/logic/notes.py</code>:</p>
+<p>A única regra do template está em <code>app/logic/notes.py</code>:</p>
 <pre><code>MAX_TITLE = 120
 
 
@@ -75,61 +75,61 @@ def check_title(title: str) -&gt; tuple[str, list[Problem]]:
         return clean, [Problem(&quot;title&quot;, &quot;error.title_long&quot;)]
     return clean, []
 </code></pre>
-<p>It tidies the spaces, then checks: empty? too long? It does not know about web pages, the database or Japanese. It returns a message <strong>key</strong>, and the page translates it (<a href="w10.html">W10</a>). The route in <code>main.py</code> just calls it and acts on the answer.</p>
-<h2 id="why-pure-functions"><a class="heading-anchor" href="#why-pure-functions">Why Pure Functions?</a></h2>
+<p>Ela arruma os espaços e depois verifica: vazio? longo demais? Ela não sabe sobre páginas web, banco de dados ou japonês. Ela retorna uma <strong>chave</strong> de mensagem, e a página a traduz (<a href="w10.html">W10</a>). A rota em <code>main.py</code> apenas a chama e age com base na resposta.</p>
+<h2 id="por-que-fun-es-puras"><a class="heading-anchor" href="#por-que-fun-es-puras">Por que Funções Puras?</a></h2>
 <ul>
-<li><strong>Easy to test completely.</strong> No database to set up, no server to start. Give an input, check the output.</li>
-<li><strong>Easy to trust.</strong> Same input, same output, every time. Nothing hidden changes the result.</li>
-<li><strong>What small models write best.</strong> A short function with a clear job is the easiest thing for Pi to get right, and the easiest thing for you to read.</li>
+<li><strong>Fáceis de testar completamente.</strong> Sem banco de dados para configurar, sem servidor para iniciar. Forneça uma entrada, verifique a saída.</li>
+<li><strong>Fáceis de confiar.</strong> Mesma entrada, mesma saída, sempre. Nada oculto altera o resultado.</li>
+<li><strong>O que modelos pequenos escrevem melhor.</strong> Uma função curta com uma tarefa clara é a coisa mais fácil para o Pi acertar e a coisa mais fácil para você ler.</li>
 </ul>
-<p>When a rule needs today's date, the shell reads the clock and passes the date in as a parameter. The function stays pure, and the test can pass any date it likes.</p>
-<h2 id="tests-for-rules"><a class="heading-anchor" href="#tests-for-rules">Tests for Rules</a></h2>
-<p>The test for <code>check_title</code> is three lines, in <code>tests/test_logic.py</code>:</p>
+<p>Quando uma regra precisa da data de hoje, a casca lê o relógio e passa a data como parâmetro. A função continua pura, e o teste pode passar qualquer data que quiser.</p>
+<h2 id="testes-para-regras"><a class="heading-anchor" href="#testes-para-regras">Testes para Regras</a></h2>
+<p>O teste para <code>check_title</code> tem três linhas, em <code>tests/test_logic.py</code>:</p>
 <pre><code>def test_a_title_is_trimmed_and_must_say_something() -&gt; None:
     assert check_title(&quot;  buy   milk &quot;) == (&quot;buy milk&quot;, [])
     assert check_title(&quot;   &quot;) == (&quot;&quot;, [Problem(&quot;title&quot;, &quot;error.title_empty&quot;)])
     assert check_title(&quot;x&quot; * (MAX_TITLE + 1))[1] == [Problem(&quot;title&quot;, &quot;error.title_long&quot;)]
 </code></pre>
-<p>Each <code>assert</code> is one example. Good examples cover the normal case, the empty case and the edge (exactly at the limit, one past it). Run them with <code>uv run pytest</code>. This is where the harness's Red and Green come from (<a href="w03.html">W03</a>).</p>
-<h2 id="types-labels-on-everything"><a class="heading-anchor" href="#types-labels-on-everything">Types: Labels on Everything</a></h2>
-<p>A <strong>type</strong> says what kind of value something is: <code>str</code> (text), <code>int</code> (whole number), <code>bool</code> (yes or no), <code>list[Problem]</code> (a list of problems). In the stack, every function's parameters and its result have types. That is a rule, not a suggestion.</p>
-<p>Python itself does not check types when the code runs. <strong>pyright</strong> does, before anything runs. The starter turns on its strictest mode, in <code>pyproject.toml</code>:</p>
+<p>Cada <code>assert</code> é um exemplo. Bons exemplos cobrem o caso normal, o caso vazio e o limite (exatamente no limite, um a mais). Execute-os com <code>uv run pytest</code>. É daqui que vêm o Vermelho e o Verde do harness (<a href="w03.html">W03</a>).</p>
+<h2 id="tipos-etiquetas-em-tudo"><a class="heading-anchor" href="#tipos-etiquetas-em-tudo">Tipos: Etiquetas em Tudo</a></h2>
+<p>Um <strong>tipo</strong> diz que tipo de valor algo é: <code>str</code> (texto), <code>int</code> (número inteiro), <code>bool</code> (sim ou não), <code>list[Problem]</code> (uma lista de problemas). Na stack, os parâmetros de cada função e seu resultado possuem tipos. Isso é uma regra, não uma sugestão.</p>
+<p>O próprio Python não verifica os tipos quando o código roda. O <strong>pyright</strong> faz isso, antes que qualquer coisa seja executada. O template ativa seu modo mais estrito em <code>pyproject.toml</code>:</p>
 <pre><code>[tool.pyright]
 typeCheckingMode = &quot;strict&quot;
 </code></pre>
-<p>Run it:</p>
+<p>Execute-o:</p>
 <pre><code>uv run pyright
 </code></pre>
-<p>Here is the kind of mistake it catches. Someone writes:</p>
+<p>Aqui está o tipo de erro que ele pega. Alguém escreve:</p>
 <pre><code>clean, problems = check_title(title)
 if problems &gt; 0:
     ...
 </code></pre>
-<p><code>problems</code> is a list, not a number, and pyright says so straight away (in its own words, something like "Operator '&gt;' not supported"). Without types, this bug waits until a real person submits the form. <a href="t30.html">T30: TypeScript</a> shows the same idea in JavaScript; <a href="r08.html">R08: Code Quality</a> explains why "easy to change" is the level that matters most, and types are a big part of it.</p>
-<h2 id="data-has-a-shape"><a class="heading-anchor" href="#data-has-a-shape">Data Has a Shape</a></h2>
-<p>Notice <code>Problem</code> and the <code>Note</code> from <a href="w08.html">W08</a>. They are <strong>dataclasses</strong>: small records with named, typed fields. The stack avoids passing loose dictionaries between files, because a dictionary can hold anything and pyright cannot help. With a dataclass, a typo like <code>note.titel</code> is caught before the app runs.</p>
-<p><code>frozen=True</code> means the record cannot be changed after it is made. Fewer surprises.</p>
-<h2 id="what-the-harness-does-today-and-soon"><a class="heading-anchor" href="#what-the-harness-does-today-and-soon">What the Harness Does Today, and Soon</a></h2>
-<p>Today: tests count for Red and Green, and you or Pi run <code>uv run pyright</code> by hand. Ask for it in your request: <em>"... and make sure uv run pyright passes."</em></p>
-<p>Pi Workbench will do this step for you soon: pyright after every edit, with its errors sent straight back to Pi; a check that sends back any <code>app/logic/</code> file that imports the database, files, the network, the clock or randomness; and a catalogue of ready, tested blocks (paginate, group by, date ranges, money formatting…) that Pi composes instead of writing logic from scratch.</p>
-<h2 id="asking-pi-for-a-rule"><a class="heading-anchor" href="#asking-pi-for-a-rule">Asking Pi for a Rule</a></h2>
-<p>Describe the rule with examples. Examples become tests:</p>
+<p><code>problems</code> é uma lista, não um número, e o pyright avisa imediatamente (com suas próprias palavras, algo como "Operator '&gt;' not supported"). Sem tipos, este bug fica à espera até que uma pessoa real envie o formulário. <a href="t30.html">T30: TypeScript</a> mostra a mesma ideia em JavaScript; <a href="r08.html">R08: Qualidade de Código</a> explica por que "fácil de mudar" é o nível que mais importa, e os tipos são uma grande parte disso.</p>
+<h2 id="os-dados-t-m-um-formato"><a class="heading-anchor" href="#os-dados-t-m-um-formato">Os Dados Têm um Formato</a></h2>
+<p>Note <code>Problem</code> e o <code>Note</code> de <a href="w08.html">W08</a>. Eles são <strong>dataclasses</strong>: pequenos registros com campos nomeados e tipados. A stack evita passar dicionários soltos entre arquivos, porque um dicionário pode conter qualquer coisa e o pyright não consegue ajudar. Com uma dataclass, um erro de digitação como <code>note.titel</code> é detectado antes que o app rode.</p>
+<p><code>frozen=True</code> significa que o registro não pode ser alterado depois de criado. Menos surpresas.</p>
+<h2 id="o-que-o-harness-faz-hoje-e-em-breve"><a class="heading-anchor" href="#o-que-o-harness-faz-hoje-e-em-breve">O que o Harness Faz Hoje e em Breve</a></h2>
+<p>Hoje: os testes contam para o Vermelho e o Verde, e você ou o Pi executam <code>uv run pyright</code> manualmente. Peça isso na sua solicitação: <em>"... and make sure uv run pyright passes."</em></p>
+<p>O Pi Workbench fará esta etapa para você em breve: pyright após cada edição, com seus erros enviados de volta diretamente ao Pi; uma verificação que recusa qualquer arquivo em <code>app/logic/</code> que importe o banco de dados, arquivos, a rede, o relógio ou aleatoriedade; e um catálogo de blocos prontos e testados (paginação, agrupamento, intervalos de datas, formatação de dinheiro...) que o Pi compõe em vez de escrever a lógica do zero.</p>
+<h2 id="pedindo-uma-regra-ao-pi"><a class="heading-anchor" href="#pedindo-uma-regra-ao-pi">Pedindo uma Regra ao Pi</a></h2>
+<p>Descreva a regra com exemplos. Exemplos se tornam testes:</p>
 <p><em>"A note title cannot contain only numbers. '2026' is refused with the message 'Use some words.'; '2026 plans' is fine. Put the rule in app/logic/notes.py with tests."</em></p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<h2 id="exerc-cio-desta-semana"><a class="heading-anchor" href="#exerc-cio-desta-semana">Exercício desta Semana</a></h2>
 <ol>
-<li>Read <code>app/logic/notes.py</code> and <code>tests/test_logic.py</code>. Work out, on paper, what <code>check_title("a" * 120)</code> returns: exactly at the limit.</li>
-<li>Ask Pi for the "only numbers" rule above. Check the rule is in <code>app/logic/</code>, and the test has your examples.</li>
-<li>Run <code>uv run pyright</code>. Then, in a copy, write <code>if problems &gt; 0:</code> somewhere and run it again. Read the error.</li>
-<li>Read <a href="r08.html">R08</a> and write down which of its three levels types help with.</li>
+<li>Leia <code>app/logic/notes.py</code> e <code>tests/test_logic.py</code>. Calcule, no papel, o que <code>check_title("a" * 120)</code> retorna: exatamente no limite.</li>
+<li>Peça ao Pi a regra de "apenas números" acima. Verifique se a regra está em <code>app/logic/</code> e se o teste possui os seus exemplos.</li>
+<li>Execute <code>uv run pyright</code>. Em seguida, em uma cópia, escreva <code>if problems &gt; 0:</code> em algum lugar e execute novamente. Leia o erro.</li>
+<li>Leia <a href="r08.html">R08</a> e anote com quais dos três níveis os tipos ajudam.</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="conquistas-principais"><a class="heading-anchor" href="#conquistas-principais">Conquistas Principais</a></h2>
 <ul>
-<li>Rules live in app/logic/ as pure functions: data in, data out, no database, files, network, clock or randomness</li>
-<li>The shell (main.py, db.py) reads the world, calls the core and renders</li>
-<li>Pure functions are easy to test completely with a few examples: normal, empty, edge</li>
-<li>Every parameter and result has a type; pyright in strict mode finds type mistakes before anything runs</li>
-<li>Data crosses files as typed dataclasses, not loose dictionaries</li>
+<li>As regras moram em app/logic/ como funções puras: dados entram, dados saem, sem banco de dados, arquivos, rede, relógio ou aleatoriedade</li>
+<li>A casca (main.py, db.py) lê o mundo, chama o núcleo e renderiza</li>
+<li>Funções puras são fáceis de testar completamente com alguns exemplos: normal, vazio, limite</li>
+<li>Cada parâmetro e resultado possui um tipo; o pyright no modo estrito encontra erros de tipo antes que qualquer coisa rode</li>
+<li>Os dados cruzam arquivos como dataclasses tipadas, não dicionários soltos</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

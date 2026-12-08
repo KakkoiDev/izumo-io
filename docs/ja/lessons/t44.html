@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Putting a Server Online - KakkoiSchool</title>
+  <title>サーバーをオンラインにする - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,129 +48,129 @@
           <a href="t45.html">次へ</a>
         </div>
       </nav>
-      <h1 id="t44-putting-a-server-online"><a class="heading-anchor" href="#t44-putting-a-server-online">T44: Putting a Server Online</a></h1>
-<p class="lesson-intro">A website made of HTML, CSS and JavaScript is like a printed menu: you hand out copies and nobody needs to be in the kitchen. A server app is a restaurant. Someone has to be there, cooking, every time a customer walks in. GitHub Pages can hand out menus for free. To run a restaurant, you need a building that stays open. This lesson compares three kinds of building.</p>
-<h2 id="files-vs-a-server"><a class="heading-anchor" href="#files-vs-a-server">Files vs a Server</a></h2>
-<p><strong>GitHub Pages</strong> serves files. It takes a folder and gives each file a web address. That is perfect for plain HTML, CSS and JavaScript sites, like the game in <a href="a18.html">A18</a> or the Next.js static export in <a href="t40.html">T40</a>.</p>
-<p>It cannot run your code on the server side. If your app has any of these, it needs a real computer that is always on:</p>
+      <h1 id="t44-サーバーをオンラインにする"><a class="heading-anchor" href="#t44-サーバーをオンラインにする">T44: サーバーをオンラインにする</a></h1>
+<p class="lesson-intro">HTML、CSS、JavaScriptで作られたウェブサイトは、印刷されたメニューのようなものです。コピーを配れば、誰もキッチンにいる必要はありません。一方、サーバーアプリはレストランです。お客様が店に入るたびに、誰かがそこにいて料理を作らなければなりません。GitHub Pagesはメニューを無料で配ることができますが、レストランを営業するには、開け続けるための「建物」が必要です。このレッスンでは、3種類の建物について比較します。</p>
+<h2 id="ファイル-vs-サーバー"><a class="heading-anchor" href="#ファイル-vs-サーバー">ファイル vs サーバー</a></h2>
+<p><strong>GitHub Pages</strong>はファイルを配信します。フォルダを受け取り、各ファイルにウェブアドレスを割り当てます。これは、<a href="a18.html">A18</a>のゲームや<a href="t40.html">T40</a>のNext.jsの静的エクスポートのような、プレーンなHTML、CSS、JavaScriptのサイトに最適です。</p>
+<p>しかし、サーバー側でコードを実行することはできません。アプリに以下のいずれかの要素が含まれている場合、常に起動している本物のコンピューターが必要になります：</p>
 <ul>
-<li>A server written in Python (<a href="t45.html">T45</a>) or Node.js (<a href="t21.html">T21</a>)</li>
-<li>A database, even a SQLite file (<a href="t24.html">T24</a>)</li>
-<li>Login, sessions, or anything that must stay secret from the browser</li>
+<li>Python (<a href="t45.html">T45</a>) や Node.js (<a href="t21.html">T21</a>) で書かれたサーバー</li>
+<li>データベース（SQLiteファイルであっても） (<a href="t24.html">T24</a>)</li>
+<li>ログイン、セッション、またはブラウザから隠さなければならないあらゆる機密情報</li>
 </ul>
 <div class="mermaid">
 flowchart LR
-    B[Browser] -->|asks for a file| P[GitHub Pages<br/>files only]
-    B -->|asks a question| S[Your server<br/>always on]
-    S --> D[(Database)]
+    B[ブラウザ] -->|ファイルを要求| P[GitHub Pages<br/>ファイルのみ]
+    B -->|質問を送信| S[あなたのサーバー<br/>常時稼働]
+    S --> D[(データベース)]
 
 </div>
-<p>There is no single right answer for where that computer lives. Here are three honest options. <strong>Prices and free limits change often</strong>, so check each provider's pricing page before you choose.</p>
-<h2 id="option-1-your-own-machine-with-tailscale-funnel"><a class="heading-anchor" href="#option-1-your-own-machine-with-tailscale-funnel">Option 1: Your Own Machine with Tailscale Funnel</a></h2>
-<p>Run the server on a computer you own (an old laptop, a mini PC, a Raspberry Pi) and let <strong>Tailscale Funnel</strong> give it a public HTTPS address.</p>
-<pre><code># after installing Tailscale and signing in
-# your app is running on port 8000
+<p>そのコンピューターをどこに置くべきかという単一の正しい答えはありません。ここでは3つの現実的な選択肢を紹介します。<strong>価格や無料枠は頻繁に変更される</strong>ため、選択する前に各プロバイダーの料金ページを確認してください。</p>
+<h2 id="選択肢1-tailscale-funnelを使った自分のマシン"><a class="heading-anchor" href="#選択肢1-tailscale-funnelを使った自分のマシン">選択肢1: Tailscale Funnelを使った自分のマシン</a></h2>
+<p>自分の所有するコンピューター（古いノートPC、ミニPC、Raspberry Pi）でサーバーを実行し、<strong>Tailscale Funnel</strong>を使って公開HTTPSアドレスを割り当てます。</p>
+<pre><code># Tailscaleのインストールとログイン後
+# アプリがポート8000で実行されている場合
 tailscale funnel 8000
 </code></pre>
-<p>Tailscale prints an address like <code>https://my-laptop.your-tailnet.ts.net</code> that anyone can open, with HTTPS handled for you. The first time, it may ask you to enable HTTPS and Funnel in the browser.</p>
+<p>Tailscaleは、誰でもアクセスできる <code>https://my-laptop.your-tailnet.ts.net</code> のようなアドレスを出力し、HTTPSも自動で処理してくれます。初回は、ブラウザでHTTPSとFunnelを有効にするよう求められることがあります。</p>
 <ul>
-<li><strong>Cost:</strong> free for personal use. You pay for electricity.</li>
-<li><strong>Good:</strong> nothing to rent, and your data stays at home.</li>
-<li><strong>Bad:</strong> the machine must stay on and awake. If it sleeps, loses power, or your home internet drops, the site is down. Funnel has bandwidth limits, so it suits demos and small projects, not a busy site.</li>
+<li><strong>コスト：</strong> 個人利用は無料。電気代がかかります。</li>
+<li><strong>メリット：</strong> レンタル料がかからず、データが手元に残る。</li>
+<li><strong>デメリット：</strong> マシンを常時起動し、スリープさせないでおく必要がある。スリープしたり、電源が落ちたり、自宅のインターネットが切れたりすると、サイトは停止します。Funnelには帯域幅の制限があるため、アクセスが集中するサイトには向かず、デモや小規模プロジェクトに適しています。</li>
 </ul>
-<h2 id="option-2-a-small-vps-with-caddy"><a class="heading-anchor" href="#option-2-a-small-vps-with-caddy">Option 2: A Small VPS with Caddy</a></h2>
-<p>A <strong>VPS</strong> (virtual private server) is a computer in a data centre that you rent by the month, from Hetzner, DigitalOcean, Vultr and many others. The smallest size is enough for a learning project.</p>
-<p>You get a fresh Linux machine. You install your app, keep it running with <code>systemd</code>, and put <strong>Caddy</strong> in front: a web server that gets and renews HTTPS certificates by itself. Point a domain name at the server's IP address, and the whole Caddy config can be this short:</p>
+<h2 id="選択肢2-caddyを入れた小さなvps"><a class="heading-anchor" href="#選択肢2-caddyを入れた小さなvps">選択肢2: Caddyを入れた小さなVPS</a></h2>
+<p><strong>VPS</strong>（仮想プライベートサーバー）とは、Hetzner、DigitalOcean、Vultrなど多数のプロバイダーから月額制で借りる、データセンター内のコンピューターです。学習プロジェクトであれば、一番小さなサイズで十分です。</p>
+<p>クリーンなLinuxマシンが手に入ります。アプリをインストールし、<code>systemd</code>を使って常時稼働させ、手前に<strong>Caddy</strong>を配置します。Caddyは、自分でHTTPS証明書を取得・更新してくれるウェブサーバーです。サーバーのIPアドレスにドメイン名を向ければ、Caddyの設定はこれだけ短く済みます：</p>
 <pre><code># /etc/caddy/Caddyfile
 myapp.example.com {
     reverse_proxy localhost:8000
 }
 </code></pre>
-<p>Caddy receives visitors on HTTPS and passes each request to your app on port 8000.</p>
+<p>CaddyがHTTPSで訪問者を受け付け、各リクエストをポート8000のアプリに転送します。</p>
 <ul>
-<li><strong>Cost:</strong> a few dollars a month, plus a domain name (about 10 to 15 dollars a year).</li>
-<li><strong>Good:</strong> always on, predictable price, and you learn how servers really work.</li>
-<li><strong>Bad:</strong> you are the maintainer. Security updates, firewall, backups, restarting things at 2 a.m.: all yours.</li>
+<li><strong>コスト：</strong> 月額数ドル、プラスドメイン名（年間約10〜15ドル）。</li>
+<li><strong>メリット：</strong> 常時稼働、予測可能な料金、そしてサーバーの本当の仕組みが学べる。</li>
+<li><strong>デメリット：</strong> すべて自分で管理する必要がある。セキュリティアップデート、ファイアウォール、バックアップ、深夜2時の再起動など、すべてが自分次第。</li>
 </ul>
-<h2 id="option-3-a-platform-fly-io-render-railway"><a class="heading-anchor" href="#option-3-a-platform-fly-io-render-railway">Option 3: A Platform (Fly.io, Render, Railway)</a></h2>
-<p>A <strong>platform</strong> runs your app for you. Connect a GitHub repository or run one command, and it builds your app, gives it an HTTPS address, and restarts it if it crashes.</p>
+<h2 id="選択肢3-プラットフォーム-fly-io-render-railway"><a class="heading-anchor" href="#選択肢3-プラットフォーム-fly-io-render-railway">選択肢3: プラットフォーム（Fly.io、Render、Railway）</a></h2>
+<p><strong>プラットフォーム</strong>は、あなたの代わりにアプリを実行してくれます。GitHubリポジトリを連携させるか、1つのコマンドを実行するだけで、アプリをビルドし、HTTPSアドレスを付与し、クラッシュした場合には再起動してくれます。</p>
 <ul>
-<li><strong>Cost:</strong> paid by usage or by plan. Free tiers, where they exist, often sleep when idle (the first visitor waits several seconds).</li>
-<li><strong>Good:</strong> the easiest path. No server to patch. Deploy by pushing to GitHub.</li>
-<li><strong>Bad:</strong> least control, and limits and prices change. Many platforms wipe the disk on every deploy, so a SQLite file needs a <strong>persistent volume</strong>. Check before you store real data.</li>
+<li><strong>コスト：</strong> 使用量またはプランに応じた支払い。無料枠がある場合でも、アイドル時にスリープするものが多い（最初の訪問者は数秒待たされる）。</li>
+<li><strong>メリット：</strong> 最も簡単な方法。サーバーのパッチ適用が不要。GitHubにプッシュするだけでデプロイできる。</li>
+<li><strong>デメリット：</strong> コントロールが最も少なく、制限や価格が変更される。多くのプラットフォームではデプロイごとにディスクが消去されるため、SQLiteファイルには<strong>永続ボリューム（Persistent Volume）</strong>が必要となる。実際のデータを保存する前に必ず確認すること。</li>
 </ul>
-<h2 id="comparing-the-three"><a class="heading-anchor" href="#comparing-the-three">Comparing the Three</a></h2>
+<h2 id="3つの比較"><a class="heading-anchor" href="#3つの比較">3つの比較</a></h2>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>Own machine + Funnel</th>
+<th>自分のマシン + Funnel</th>
 <th>VPS + Caddy</th>
-<th>Platform</th>
+<th>プラットフォーム</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Money</td>
-<td>Free</td>
-<td>A few $/month</td>
-<td>Varies, often more</td>
+<td>費用</td>
+<td>無料</td>
+<td>月額数ドル</td>
+<td>変動（高めが多い）</td>
 </tr>
 <tr>
-<td>Effort to start</td>
-<td>Low</td>
-<td>Medium to high</td>
-<td>Lowest</td>
+<td>開始の手間</td>
+<td>低</td>
+<td>中〜高</td>
+<td>最低</td>
 </tr>
 <tr>
-<td>Effort to maintain</td>
-<td>Keep it on</td>
-<td>Updates, backups, security</td>
-<td>Little</td>
+<td>維持の手間</td>
+<td>マシンを維持する</td>
+<td>アップデート、バックアップ、セキュリティ</td>
+<td>少ない</td>
 </tr>
 <tr>
-<td>Always on</td>
-<td>Only if your machine is</td>
-<td>Yes</td>
-<td>Yes (paid plans)</td>
+<td>常時稼働</td>
+<td>マシンが起動している場合のみ</td>
+<td>はい</td>
+<td>はい（有料プラン）</td>
 </tr>
 <tr>
-<td>What you learn</td>
-<td>Networking basics</td>
-<td>How servers work</td>
-<td>How deploys work</td>
+<td>学べること</td>
+<td>ネットワークの基礎</td>
+<td>サーバーの仕組み</td>
+<td>デプロイの仕組み</td>
 </tr>
 </tbody>
 </table>
-<h2 id="what-changes-in-production"><a class="heading-anchor" href="#what-changes-in-production">What Changes in Production</a></h2>
-<p>"Production" means the real, public copy that other people use. Four things change compared with your laptop.</p>
-<h3 id="secrets-become-environment-variables"><a class="heading-anchor" href="#secrets-become-environment-variables">Secrets become environment variables</a></h3>
-<p>Never put keys in the code (<a href="t43.html">T43</a>). On a VPS, keep them in an environment file only the app can read. On a platform, use its <strong>secrets</strong> page. The code reads them the same way everywhere:</p>
+<h2 id="本番環境で何が変わるか"><a class="heading-anchor" href="#本番環境で何が変わるか">本番環境で何が変わるか</a></h2>
+<p>「本番環境（プロダクション）」とは、他の人が使用する実際の公開コピーを意味します。自分のノートパソコンと比べると、4つのことが変わります。</p>
+<h3 id="機密情報は環境変数にする"><a class="heading-anchor" href="#機密情報は環境変数にする">機密情報は環境変数にする</a></h3>
+<p>コードにキーをハードコーディングしてはいけません（<a href="t43.html">T43</a>）。VPSでは、アプリだけが読み取れる環境変数ファイルに保存します。プラットフォームでは、<strong>Secrets（シークレット）</strong>ページを使用します。コード側はどこでも同じ方法で読み込みます：</p>
 <pre><code>import os
 api_key = os.environ[&quot;OPENAI_API_KEY&quot;]
 </code></pre>
-<h3 id="https-everywhere"><a class="heading-anchor" href="#https-everywhere">HTTPS everywhere</a></h3>
-<p>Logins and forms must travel encrypted. All three options give you HTTPS automatically. Never send passwords over plain <code>http://</code>.</p>
-<h3 id="the-database-has-a-home-and-backups"><a class="heading-anchor" href="#the-database-has-a-home-and-backups">The database has a home, and backups</a></h3>
-<p>Decide where the data lives: a SQLite file on the same machine, or a managed database. Then ask: <strong>if this disk dies tonight, what do I lose?</strong> For SQLite, a daily copy made with its own backup command (safe even while the app is writing) is a good start:</p>
+<h3 id="すべてをhttpsに"><a class="heading-anchor" href="#すべてをhttpsに">すべてをHTTPSに</a></h3>
+<p>ログインやフォームは暗号化して通信しなければなりません。3つのオプションすべてが自動的にHTTPSを提供します。暗号化されていないプレーンな <code>http://</code> でパスワードを送信してはなりません。</p>
+<h3 id="データベースの保存場所とバックアップ"><a class="heading-anchor" href="#データベースの保存場所とバックアップ">データベースの保存場所とバックアップ</a></h3>
+<p>データの保存場所を決めます（同じマシン上のSQLiteファイル、またはマネージドデータベース）。そして自問します：<strong>もし今夜このディスクが壊れたら、何を失うか？</strong> SQLiteの場合、独自のバックアップコマンドで毎日作成するコピー（アプリが書き込み中でも安全）が良い出発点です：</p>
 <pre><code>sqlite3 app.db &quot;.backup 'backup-2026-10-15.db'&quot;
 </code></pre>
-<p>Keep copies on another machine or in cloud storage: a backup on the same disk is not a backup. Restore one once, to know it works.</p>
-<h3 id="logs-are-your-eyes"><a class="heading-anchor" href="#logs-are-your-eyes">Logs are your eyes</a></h3>
-<p>On your laptop you watch the terminal. In production nobody is watching, so your app prints what happens and the host keeps it:</p>
+<p>別のマシンやクラウドストレージにコピーを保存してください。同じディスク上のバックアップはバックアップではありません。機能することを確認するために、一度復元テストを行ってください。</p>
+<h3 id="ログはあなたの目"><a class="heading-anchor" href="#ログはあなたの目">ログはあなたの目</a></h3>
+<p>ノートパソコンではターミナルを監視していますが、本番環境では誰も監視していません。そのため、アプリが何が起きたかをログに出力し、ホストがそれを保持します：</p>
 <ul>
-<li>VPS with systemd: <code>journalctl -u myapp -f</code> shows the live log.</li>
-<li>Platforms: a <strong>Logs</strong> tab in the dashboard, or a CLI command.</li>
+<li>systemdを使用したVPS：<code>journalctl -u myapp -f</code> でライブログを表示。</li>
+<li>プラットフォーム：ダッシュボードの<strong>Logs</strong>タブ、またはCLIコマンド。</li>
 </ul>
-<p>When a user says "it broke", the logs tell you what happened.</p>
+<p>ユーザーから「壊れた」と言われたとき、ログが何が起きたのかを教えてくれます。</p>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="主なポイント"><a class="heading-anchor" href="#主なポイント">主なポイント</a></h2>
 <ul>
-<li>GitHub Pages serves files only. A server, a database or a login needs a computer that is always on</li>
-<li>Own machine with Tailscale Funnel: free, but the machine must stay on, and bandwidth is limited</li>
-<li>Small VPS with Caddy: a few dollars a month and automatic HTTPS, but you maintain everything</li>
-<li>A platform like Fly.io, Render or Railway: easiest, paid, and its limits and prices change</li>
-<li>In production: secrets in environment variables, HTTPS always, a known home for the database with tested backups, and logs you can read</li>
+<li>GitHub Pagesはファイル配信のみ。サーバー、データベース、またはログイン機能が必要な場合は、常時起動しているコンピューターが必要</li>
+<li>Tailscale Funnelを使った自分のマシン：無料だがマシンを起動し続ける必要があり、帯域幅に制限がある</li>
+<li>Caddyを入れた小さなVPS：月額数ドルで自動HTTPSが使えるが、すべて自分で管理する</li>
+<li>Fly.io、Render、Railwayなどのプラットフォーム：最も簡単で有料だが、制限や価格が変更される</li>
+<li>本番環境では：機密情報は環境変数に、常にHTTPSを使用し、テスト済みのバックアップを備えたデータベースの定位置を確保し、読めるログを用意する</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

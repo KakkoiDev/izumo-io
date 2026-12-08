@@ -11,7 +11,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>Connect Your Computer to GitHub - KakkoiSchool</title>
+  <title>パソコンとGitHubを接続する - KakkoiSchool</title>
   <link rel="icon" href="../../static/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../static/style.css">
 </head>
@@ -48,45 +48,45 @@
           <a href="t43.html">次へ</a>
         </div>
       </nav>
-      <h1 id="t42-connect-your-computer-to-github"><a class="heading-anchor" href="#t42-connect-your-computer-to-github">T42: Connect Your Computer to GitHub</a></h1>
-<p class="lesson-intro">You have a GitHub account (<a href="t41.html">T41</a>) and git on your computer (<a href="t19.html">T19</a>). Right now they are strangers. When your computer tries to push code, GitHub asks "who are you?", and your computer has no good answer. This lesson gives your computer a key to the door. Think of it like a hotel: your password got you checked in at the front desk, but you still need a key card to open your room, and that key card lives on your computer.</p>
-<h2 id="why-a-push-fails-without-it"><a class="heading-anchor" href="#why-a-push-fails-without-it">Why a Push Fails Without It</a></h2>
-<p>In the early days you could type your GitHub password when git asked. Since 2021, GitHub no longer accepts account passwords for git. If you try, you will see something like:</p>
+      <h1 id="t42-パソコンとgithubを接続する"><a class="heading-anchor" href="#t42-パソコンとgithubを接続する">T42: パソコンとGitHubを接続する</a></h1>
+<p class="lesson-intro">GitHubのアカウント（<a href="t41.html">T41</a>）と、パソコン上のgit（<a href="t19.html">T19</a>）の準備ができました。しかし、現時点ではこの2つは他人同士です。パソコンがコードをプッシュしようとすると、GitHubは「あなたは誰ですか？」と尋ねますが、パソコンはうまく答えることができません。このレッスンでは、パソコンにドアの鍵を渡します。ホテルに例えてみましょう。パスワードでフロントのチェックインは済ませましたが、部屋を開けるにはキーカードが必要です。そのキーカードはあなたのパソコンの中にあります。</p>
+<h2 id="プッシュが失敗する理由"><a class="heading-anchor" href="#プッシュが失敗する理由">プッシュが失敗する理由</a></h2>
+<p>昔は、gitに求められたときにGitHubのパスワードを入力することができました。しかし2021年以降、GitHubはgitの認証にアカウントのパスワードを受け付けなくなりました。入力しようとすると、次のようなエラーが表示されます。</p>
 <pre><code>remote: Support for password authentication was removed on August 13, 2021.
 fatal: Authentication failed for 'https://github.com/you/my-project.git/'
 </code></pre>
-<p>Instead, git needs a <strong>token</strong> (a long secret string GitHub gives you) or an <strong>SSH key</strong> (a pair of files that prove who you are). You do not need to make or copy a token by hand. The GitHub CLI does it for you.</p>
-<h2 id="the-recommended-path-the-github-cli"><a class="heading-anchor" href="#the-recommended-path-the-github-cli">The Recommended Path: the GitHub CLI</a></h2>
-<p>The <strong>GitHub CLI</strong> is a program called <code>gh</code>. It signs you in through your web browser, stores the key safely, and tells git to use it.</p>
-<h3 id="1-install-gh"><a class="heading-anchor" href="#1-install-gh">1. Install gh</a></h3>
-<pre><code># macOS (with Homebrew)
+<p>その代わりに、gitには<strong>トークン</strong>（GitHubが発行する長い秘密の文字列）または<strong>SSHキー</strong>（本人確認を行う一対のファイル）が必要です。トークンを手動で作成したりコピーしたりする必要はありません。GitHub CLIが自動で行ってくれます。</p>
+<h2 id="推奨される方法-github-cli"><a class="heading-anchor" href="#推奨される方法-github-cli">推奨される方法：GitHub CLI</a></h2>
+<p><strong>GitHub CLI</strong>は、<code>gh</code>と呼ばれるプログラムです。Webブラウザ経由でサインインし、キーを安全に保存し、gitにそれを使用するよう伝えてくれます。</p>
+<h3 id="1-ghのインストール"><a class="heading-anchor" href="#1-ghのインストール">1. ghのインストール</a></h3>
+<pre><code># macOS (Homebrewを使用)
 brew install gh
 
-# Windows (in PowerShell or Terminal)
+# Windows (PowerShellまたはターミナル)
 winget install --id GitHub.cli
 </code></pre>
-<p>On Linux, follow the instructions for your distribution at <a href="https://cli.github.com" target="_blank" rel="noopener">cli.github.com</a>. Close and reopen your terminal after installing, then check it worked:</p>
+<p>Linuxの場合は、<a href="https://cli.github.com" target="_blank" rel="noopener">cli.github.com</a>にあるお使いのディストリビューション向けの指示に従ってください。インストールが終わったらターミナルを一度閉じてもう一度開き、正しく動作しているか確認します。</p>
 <pre><code>gh --version
 </code></pre>
-<h3 id="2-sign-in"><a class="heading-anchor" href="#2-sign-in">2. Sign in</a></h3>
+<h3 id="2-サインイン"><a class="heading-anchor" href="#2-サインイン">2. サインイン</a></h3>
 <pre><code>gh auth login
 </code></pre>
-<p>It asks a few questions. Use the arrow keys and Enter:</p>
+<p>いくつかの質問が表示されます。矢印キーとEnterキーを使用してください。</p>
 <ol>
-<li><strong>Where do you use GitHub?</strong> Choose <strong>GitHub.com</strong>.</li>
-<li><strong>What is your preferred protocol for Git operations?</strong> Choose <strong>HTTPS</strong>.</li>
-<li><strong>Authenticate Git with your GitHub credentials?</strong> Answer <strong>Yes</strong>.</li>
-<li><strong>How would you like to authenticate GitHub CLI?</strong> Choose <strong>Login with a web browser</strong>.</li>
+<li><strong>Where do you use GitHub?</strong>（GitHubをどこで使いますか？） <strong>GitHub.com</strong> を選択します。</li>
+<li><strong>What is your preferred protocol for Git operations?</strong>（Git操作の優先プロトコルは何ですか？） <strong>HTTPS</strong> を選択します。</li>
+<li><strong>Authenticate Git with your GitHub credentials?</strong>（GitHubの認証情報でGitを認証しますか？） <strong>Yes</strong> と答えます。</li>
+<li><strong>How would you like to authenticate GitHub CLI?</strong>（GitHub CLIをどのように認証しますか？） <strong>Login with a web browser</strong> を選択します。</li>
 </ol>
-<p><code>gh</code> shows a one-time code like <code>ABCD-1234</code> and asks you to press Enter. Your browser opens on GitHub. Sign in if needed (with your two-factor code), paste the code, and click <strong>Authorize</strong>. Back in the terminal you should see a line saying you are logged in.</p>
-<h3 id="3-tell-git-to-use-gh"><a class="heading-anchor" href="#3-tell-git-to-use-gh">3. Tell git to use gh</a></h3>
+<p><code>gh</code>が <code>ABCD-1234</code> のような1回限りのコードを表示し、Enterキーを押すよう促します。ブラウザでGitHubが開きます。必要に応じてサインインし（二要素認証コードを入力）、コードを貼り付けて <strong>Authorize</strong> をクリックします。ターミナルに戻ると、ログイン完了を示す行が表示されます。</p>
+<h3 id="3-gitにghを使うよう指示する"><a class="heading-anchor" href="#3-gitにghを使うよう指示する">3. gitにghを使うよう指示する</a></h3>
 <pre><code>gh auth setup-git
 </code></pre>
-<p>This makes git ask <code>gh</code> for the key every time it talks to GitHub. If you answered Yes in step 3 above, it is already done, and running it again is harmless.</p>
-<h3 id="4-check"><a class="heading-anchor" href="#4-check">4. Check</a></h3>
+<p>これにより、gitがGitHubと通信するたびに、<code>gh</code>にキーを要求するようになります。上のステップ3でYesと答えている場合はすでに完了しているため、もう一度実行しても問題ありません。</p>
+<h3 id="4-確認"><a class="heading-anchor" href="#4-確認">4. 確認</a></h3>
 <pre><code>gh auth status
 </code></pre>
-<p>You should see <code>Logged in to github.com account your-username</code> and <code>Git operations protocol: https</code>. That is it. <code>git push</code> will now work.</p>
+<p><code>Logged in to github.com account your-username</code> と <code>Git operations protocol: https</code> が表示されるはずです。これで完了です。これ以降は <code>git push</code> が機能します。</p>
 <div class="mermaid">
 sequenceDiagram
     participant You as Terminal
@@ -102,66 +102,66 @@ sequenceDiagram
     G->>You: accepted
 
 </div>
-<h2 id="tell-git-your-name-and-email"><a class="heading-anchor" href="#tell-git-your-name-and-email">Tell Git Your Name and Email</a></h2>
-<p>Every commit is signed with a name and an email. Git asks for them once per computer:</p>
+<h2 id="gitに名前とメールアドレスを教える"><a class="heading-anchor" href="#gitに名前とメールアドレスを教える">Gitに名前とメールアドレスを教える</a></h2>
+<p>すべてのコミットには名前とメールアドレスが署名されます。Gitはパソコンごとにこれらを1回だけ尋ねます。</p>
 <pre><code>git config --global user.name &quot;Aiko Tanaka&quot;
 git config --global user.email &quot;you@example.com&quot;
 </code></pre>
-<p>The email matters: GitHub uses it to link each commit to your account and show your picture next to it. Use an email that is on your GitHub account.</p>
-<h3 id="keep-your-email-private"><a class="heading-anchor" href="#keep-your-email-private">Keep your email private</a></h3>
-<p>Commits in a public repository are public, and so is the email inside them. Bots collect these for spam. GitHub gives you a private <strong>noreply</strong> address instead:</p>
+<p>メールアドレスは重要です。GitHubはこのアドレスを使用して各コミットをあなたのアカウントに紐付け、その隣にあなたの画像を表示します。GitHubアカウントに登録されているメールアドレスを使用してください。</p>
+<h3 id="メールアドレスを非公開にする"><a class="heading-anchor" href="#メールアドレスを非公開にする">メールアドレスを非公開にする</a></h3>
+<p>公開リポジトリのコミットは公開され、その中のメールアドレスも公開されます。ボットはこれらを収集してスパムに利用します。そのため、GitHubでは代わりに非公開の <strong>noreply</strong> アドレスが用意されています。</p>
 <ol>
-<li>On GitHub: profile picture &gt; <strong>Settings</strong> &gt; <strong>Emails</strong>.</li>
-<li>Tick <strong>Keep my email addresses private</strong>.</li>
-<li>GitHub shows your noreply address. It looks like <code>12345678+your-username@users.noreply.github.com</code>.</li>
-<li>Use that address in git:</li>
+<li>GitHubにて：プロフィール写真 &gt; <strong>Settings</strong> &gt; <strong>Emails</strong> の順にクリックします。</li>
+<li><strong>Keep my email addresses private</strong> にチェックを入れます。</li>
+<li>GitHubにnoreplyアドレスが表示されます。<code>12345678+your-username@users.noreply.github.com</code> のような形をしています。</li>
+<li>そのアドレスをgitに設定します。</li>
 </ol>
 <pre><code>git config --global user.email &quot;12345678+your-username@users.noreply.github.com&quot;
 </code></pre>
-<p>Copy the exact address from the page: the number at the start is your account ID, and it is different for everyone.</p>
-<p>Check what git will use:</p>
+<p>ページから正確なアドレスをコピーしてください。先頭の数字はあなたのアカウントIDであり、人によって異なります。</p>
+<p>gitが使用する設定を確認します。</p>
 <pre><code>git config --global --list
 </code></pre>
-<h2 id="alternative-ssh-keys"><a class="heading-anchor" href="#alternative-ssh-keys">Alternative: SSH Keys</a></h2>
-<p>SSH is another way to prove who you are. It uses a <strong>key pair</strong>: a private key that never leaves your computer, and a public key you give to GitHub. It is like a padlock (public, you can hand out copies) and the only key that opens it (private, you keep it).</p>
-<p>HTTPS with <code>gh</code> is simpler, so you do not need this. Use SSH if a course, a job, or a server setup asks for it.</p>
-<pre><code># Make a key pair (press Enter to accept the default file;
-# choosing a passphrase is a good idea)
+<h2 id="代替手段-sshキー"><a class="heading-anchor" href="#代替手段-sshキー">代替手段：SSHキー</a></h2>
+<p>SSHは、本人確認を行うもう1つの方法です。<strong>キーペア</strong>（鍵のペア）を使用します。パソコンから決して出ない「秘密鍵」と、GitHubに渡す「公開鍵」があります。南京錠（公開鍵。複製を配ることができる）と、それを開けられる唯一の鍵（秘密鍵。あなたが手元に持っておく）のような関係です。</p>
+<p><code>gh</code>を使ったHTTPSの方がシンプルであるため、通常はこれを行う必要はありません。授業、職場、またはサーバーの設定で指示された場合のみ、SSHを使用してください。</p>
+<pre><code># キーペアを作成する（デフォルトのファイルをそのまま使うにはEnterを押す。
+# パスフレーズを設定することを推奨します）
 ssh-keygen -t ed25519 -C &quot;you@example.com&quot;
 
-# gh needs one extra permission to upload keys
+# ghがキーをアップロードするためには、もう1つ追加の権限が必要です
 gh auth refresh -h github.com -s admin:public_key
 
-# Upload the public half (the .pub file, never the other one)
+# 公開鍵の半分（.pubファイル。もう片方は絶対にダメ）をアップロードする
 gh ssh-key add ~/.ssh/id_ed25519.pub --title &quot;My laptop&quot;
 
-# Test it
+# テストする
 ssh -T git@github.com
 </code></pre>
-<p>The test says <code>Hi your-username! You've successfully authenticated</code>. With SSH, repository addresses look like <code>git@github.com:you/my-project.git</code> instead of <code>https://github.com/...</code>.</p>
-<p><strong>Never share or upload the file without <code>.pub</code>.</strong> That one is the private key.</p>
-<h2 id="when-it-says-permission-denied-or-authentication-failed"><a class="heading-anchor" href="#when-it-says-permission-denied-or-authentication-failed">When It Says "Permission denied" or "Authentication failed"</a></h2>
-<p>Read the error, then check these in order:</p>
+<p>テストが成功すると <code>Hi your-username! You've successfully authenticated</code> と表示されます。SSHを使用する場合、リポジトリのアドレスは <code>https://github.com/...</code> ではなく <code>git@github.com:you/my-project.git</code> のようになります。</p>
+<p><strong><code>.pub</code> がつかないファイルを絶対に共有したりアップロードしたりしないでください。</strong> そちらが秘密鍵です。</p>
+<h2 id="permission-denied-や-authentication-failed-と表示されたとき"><a class="heading-anchor" href="#permission-denied-や-authentication-failed-と表示されたとき">「Permission denied」や「Authentication failed」と表示されたとき</a></h2>
+<p>エラー文を読み、次の順番で確認してください。</p>
 <ol>
-<li><strong>Are you logged in?</strong> Run <code>gh auth status</code>. If it says you are not logged in, or that the token is invalid, run <code>gh auth login</code> again.</li>
-<li><strong>Is git using gh?</strong> Run <code>gh auth setup-git</code> again.</li>
-<li><strong>Is it the right account?</strong> <code>gh auth status</code> shows which account is active. If you have two accounts, switch with <code>gh auth switch</code>.</li>
-<li><strong>Do you have access to that repository?</strong> You can only push to your own repositories, or ones where the owner added you as a collaborator. Check the address with <code>git remote -v</code>. A typo in the username gives the same error.</li>
-<li><strong>HTTPS or SSH?</strong> If <code>git remote -v</code> shows <code>git@github.com:...</code> but you set up HTTPS, either set up SSH, or switch the address:</li>
+<li><strong>ログインしていますか？</strong> <code>gh auth status</code> を実行します。ログインしていない、またはトークンが無効であると表示された場合は、再度 <code>gh auth login</code> を実行します。</li>
+<li><strong>gitはghを使用していますか？</strong> もう一度 <code>gh auth setup-git</code> を実行します。</li>
+<li><strong>正しいアカウントですか？</strong> <code>gh auth status</code> でどのアカウントがアクティブか確認できます。アカウントを2つ持っている場合は、<code>gh auth switch</code> で切り替えます。</li>
+<li><strong>そのリポジトリへのアクセス権がありますか？</strong> プッシュできるのは自分のリポジトリ、または所有者からコラボレーターとして追加されたリポジトリのみです。<code>git remote -v</code> でアドレスを確認してください。ユーザー名にタイポ（入力ミス）がある場合も同じエラーが発生します。</li>
+<li><strong>HTTPSですか、それともSSHですか？</strong> <code>git remote -v</code> に <code>git@github.com:...</code> と表示されているにもかかわらずHTTPSを設定している場合は、SSHを設定するか、アドレスを切り替えてください。</li>
 </ol>
 <pre><code>git remote set-url origin https://github.com/your-username/my-project.git
 </code></pre>
 <ol>
-<li><strong>SSH says "Permission denied (publickey)"?</strong> Your key is not on GitHub, or the agent is not using it. Run <code>ssh -T git@github.com</code> and check your keys at <strong>Settings &gt; SSH and GPG keys</strong>.</li>
+<li><strong>SSHで「Permission denied (publickey)」と表示される場合</strong> キーがGitHubに登録されていないか、エージェントが使用していません。<code>ssh -T git@github.com</code> を実行し、<strong>Settings &gt; SSH and GPG keys</strong> でキーを確認してください。</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="重要ポイント"><a class="heading-anchor" href="#重要ポイント">重要ポイント</a></h2>
 <ul>
-<li>GitHub no longer accepts your password for git. Your computer needs a token or an SSH key</li>
-<li>The GitHub CLI does it for you: gh auth login, choose HTTPS and the web browser, then gh auth setup-git</li>
-<li>gh auth status tells you who you are logged in as. Run it first whenever a push fails</li>
-<li>Set user.name and user.email once per computer. The noreply address keeps your real email out of public history</li>
-<li>SSH keys are an alternative. Only ever share the .pub file</li>
+<li>GitHubはgitのパスワードを受け付けなくなりました。パソコンにはトークンまたはSSHキーが必要です</li>
+<li>GitHub CLIがすべて代行してくれます：<code>gh auth login</code> を実行し、HTTPSとWebブラウザを選択してから、<code>gh auth setup-git</code> を実行します</li>
+<li><code>gh auth status</code> でログイン中のアカウントを確認できます。プッシュが失敗したときは、まずこれを実行してください</li>
+<li><code>user.name</code> と <code>user.email</code> はパソコンごとに1回設定します。noreplyアドレスを使用することで、公開履歴に実際のメールアドレスが表示されるのを防げます</li>
+<li>SSHキーは代替手段です。共有してよいのは <code>.pub</code> ファイルだけです</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">

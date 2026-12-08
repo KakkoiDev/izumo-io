@@ -48,64 +48,64 @@
           <a href="w05.html">次へ</a>
         </div>
       </nav>
-      <h1 id="w04-your-first-app-from-the-starter"><a class="heading-anchor" href="#w04-your-first-app-from-the-starter">W04: Your First App from the Starter</a></h1>
-<p class="lesson-intro">New cooks do not invent a kitchen. They walk into one that already works: the stove is lit, the knives are in the drawer, the fridge is labelled. Their first job is to cook one dish in it and learn where everything lives. The <strong>starter</strong> is that kitchen. It is a small notes app that already runs, already has tests that pass, and already follows every rule of the stack. You and Pi change it, piece by piece, into your app.</p>
-<h2 id="make-your-copy"><a class="heading-anchor" href="#make-your-copy">Make Your Copy</a></h2>
-<p>The starter lives in the Pi Workbench project, in <code>kit/starter/</code>. A small script copies it into a new folder and adds the pinned libraries (htmx and Basecoat) beside it. In a terminal, from the folder where you downloaded pi-local-harness:</p>
+      <h1 id="w04-スターターからの初めてのアプリ"><a class="heading-anchor" href="#w04-スターターからの初めてのアプリ">W04: スターターからの初めてのアプリ</a></h1>
+<p class="lesson-intro">料理を始めたばかりの人は、何もないところからキッチンを発明したりはしません。すでに機能しているキッチンに入っていきます。コンロに火がつき、引き出しに包丁があり、冷蔵庫にはラベルが貼られています。最初の仕事は、そこでひとつの料理を作り、どこに何があるのかを覚えることです。<strong>スターター</strong>はそのキッチンです。すでに動き、テストがすべてパスし、スタックのルールをすべて満たしている小さなメモアプリです。あなたとPiは、これをひとつずつ変更して、あなたのアプリへと変えていきます。</p>
+<h2 id="コピーを作成する"><a class="heading-anchor" href="#コピーを作成する">コピーを作成する</a></h2>
+<p>スターターは Pi Workbench プロジェクト内の <code>kit/starter/</code> にあります。小さなスクリプトによって、これが新しいフォルダにコピーされ、ピン留めされたライブラリ（htmx と Basecoat）がその隣に追加されます。<code>pi-local-harness</code> をダウンロードしたフォルダから、ターミナルで以下を実行します：</p>
 <pre><code>python3 kit/new_project.py ~/Projects/notes
 </code></pre>
-<p>The folder must be new or empty. Then go into it and install what it needs, once:</p>
+<p>フォルダは新規であるか、空である必要があります。次に、そのフォルダに移動して、必要なものを一度だけインストールします：</p>
 <pre><code>cd ~/Projects/notes
 uv sync
 </code></pre>
-<p><code>uv</code> reads <code>pyproject.toml</code>, the list of what the project needs, and installs it into a private <code>.venv</code> folder (<a href="t45.html">T45</a> explains uv).</p>
-<h2 id="run-it"><a class="heading-anchor" href="#run-it">Run It</a></h2>
-<p>Two commands: one builds the styles, one starts the server.</p>
+<p><code>uv</code> はプロジェクトが必要とするもののリストである <code>pyproject.toml</code> を読み込み、プライベートな <code>.venv</code> フォルダにインストールします（<a href="t45.html">T45</a> で uv について説明しています）。</p>
+<h2 id="実行する"><a class="heading-anchor" href="#実行する">実行する</a></h2>
+<p>2つのコマンドを実行します。1つはスタイルをビルドし、もう1つはサーバーを起動します。</p>
 <pre><code>TAILWINDCSS_VERSION=v4.3.3 uv run tailwindcss -i styles/input.css -o static/app.css --minify
 uv run uvicorn app.main:app --reload
 </code></pre>
-<p>Open <a href="http://127.0.0.1:8000" target="_blank" rel="noopener">http://127.0.0.1:8000</a>. Add a note. Delete it. Click 日本語 and the page switches to Japanese. Stop the server with Ctrl+C.</p>
-<p>Now run the checks:</p>
+<p><a href="http://127.0.0.1:8000" target="_blank" rel="noopener">http://127.0.0.1:8000</a> を開きます。メモを追加し、削除します。「日本語」をクリックすると、ページが日本語に切り替わります。Ctrl+C でサーバーを停止します。</p>
+<p>次に、チェックを実行します：</p>
 <pre><code>uv run pytest
 uv run pyright
 </code></pre>
-<p><code>pytest</code> runs the tests. <code>pyright</code> checks the types (<a href="w09.html">W09</a>). Both should pass before you change anything. That is your baseline.</p>
-<h2 id="give-it-to-pi"><a class="heading-anchor" href="#give-it-to-pi">Give It to Pi</a></h2>
-<p>In the workbench, choose <strong>Add Existing Folder…</strong> and pick <code>~/Projects/notes</code>. Open it. In the Plan section you will see "No roadmap or tasks in this folder" and a <strong>Create Roadmap</strong> button. Click it: it adds <code>ROADMAP.md</code> and <code>tasks/001-first-task.md</code>, nothing else. The harness needs those two to keep its paperwork.</p>
-<p>The folder is already a git repository: <code>kit/new_project.py</code> made it and saved a first commit, "Start from the Pi Workbench starter", so the harness can commit verified work from the very first request (<a href="w11.html">W11</a> explains this). Check with <code>git log --oneline</code>.</p>
-<p>Pi Workbench will do this step for you soon: <strong>New Project…</strong> will offer a "Web app" kind that makes all of this in one click, and a <strong>Preview</strong> beside the chat will run the app and the styles for you, so you can watch each change appear.</p>
-<h2 id="a-walk-through-the-folders"><a class="heading-anchor" href="#a-walk-through-the-folders">A Walk Through the Folders</a></h2>
+<p><code>pytest</code> はテストを実行します。<code>pyright</code> は型をチェックします（<a href="w09.html">W09</a>）。何も変更する前に、両方がパスする必要があります。それがあなたのベースラインです。</p>
+<h2 id="pi-に渡す"><a class="heading-anchor" href="#pi-に渡す">Pi に渡す</a></h2>
+<p>ワークベンチで <strong>Add Existing Folder…</strong> を選択し、<code>~/Projects/notes</code> を選択して開きます。「Plan」セクションに "No roadmap or tasks in this folder" と <strong>Create Roadmap</strong> ボタンが表示されます。それをクリックすると、<code>ROADMAP.md</code> と <code>tasks/001-first-task.md</code> のみが追加されます。ハーネスは、事務作業を維持するためにこの2つを必要とします。</p>
+<p>このフォルダはすでに git リポジトリになっています。<code>kit/new_project.py</code> が作成し、最初のコミット "Start from the Pi Workbench starter" を保存したため、ハーネスは最初のリクエストから検証済みの作業をコミットできます（<a href="w11.html">W11</a> でこれについて説明しています）。<code>git log --oneline</code> で確認してください。</p>
+<p>Pi Workbench はまもなくこの手順を自動化します。<strong>New Project…</strong> から「Web app」タイプを選択できるようになり、これらすべてを1クリックで作成できるようになります。また、チャットの横にある <strong>Preview</strong> によってアプリとスタイルが実行されるため、変更が反映される様子を確認できます。</p>
+<h2 id="フォルダの構成"><a class="heading-anchor" href="#フォルダの構成">フォルダの構成</a></h2>
 <pre><code>notes/
   app/
-    main.py          the routes: which address shows what
-    db.py            the data: open the database, one function per question
-    i18n.py          the two languages: t(&quot;key&quot;)
+    main.py          ルーティング：どのURLに何を表示するか
+    db.py            データ：データベースを開く、質問ごとに1つの関数
+    i18n.py          2つの言語：t(&quot;key&quot;)
     logic/
-      notes.py       the rules, as pure functions
+      notes.py       純粋関数としてのルール
     templates/
-      base.html      the frame every page shares
-      pages/         whole pages
-      fragments/     pieces htmx swaps into a page
+      base.html      すべてのページが共有するフレーム
+      pages/         ページ全体
+      fragments/     htmx がページ内にスワップする断片
   migrations/
-    001-notes.sql    the database's shape, one numbered step at a time
+    001-notes.sql    データベースの形状、一度に1つの番号付きステップ
   messages/
-    en.json          every visible word, in English
-    ja.json          the same keys, in Japanese
-  static/            files sent as they are: htmx, the built CSS, the icon, the PWA files
-  styles/input.css   the Tailwind and Basecoat entry point
+    en.json          表示されるすべての単語（英語）
+    ja.json          同じキー（日本語）
+  static/            そのまま送信されるファイル：htmx、ビルドされたCSS、アイコン、PWAファイル
+  styles/input.css   Tailwind と Basecoat のエントリーポイント
   tests/             test_app.py, test_logic.py, test_i18n.py
-  pyproject.toml     what the project needs
+  pyproject.toml     プロジェクトに必要なもの
 </code></pre>
-<p>The big idea is that <strong>each kind of thing has one home</strong>:</p>
+<p>重要な考え方は、<strong>それぞれのものがそれぞれの定位置を持っている</strong>ということです：</p>
 <ul>
-<li>A new address? <code>app/main.py</code>.</li>
-<li>A rule, like "a title cannot be empty"? <code>app/logic/</code>.</li>
-<li>A new kind of data? A new file in <code>migrations/</code> and functions in <code>app/db.py</code>.</li>
-<li>A new word on the page? <code>messages/en.json</code> and <code>messages/ja.json</code>.</li>
+<li>新しいURLが必要なとき：<code>app/main.py</code></li>
+<li>「タイトルを空にすることはできない」のようなルール：<code>app/logic/</code></li>
+<li>新しい種類のデータが必要なとき：<code>migrations/</code> 内の新しいファイルと <code>app/db.py</code> 内の関数</li>
+<li>ページ上の新しい単語：<code>messages/en.json</code> と <code>messages/ja.json</code></li>
 </ul>
-<p>This is why the app stays maintainable. You, Pi, or another person can open it in a year and know where to look.</p>
-<h2 id="follow-one-note"><a class="heading-anchor" href="#follow-one-note">Follow One Note</a></h2>
-<p>Here is what happens when you type "buy milk" and click <strong>Add Note</strong>:</p>
+<p>これこそが、アプリの保守性を維持できる理由です。あなた、Pi、あるいは他の誰かが1年後にこのコードを開いたとしても、どこを見るべきかがすぐにわかります。</p>
+<h2 id="1つのメモの動きを追う"><a class="heading-anchor" href="#1つのメモの動きを追う">1つのメモの動きを追う</a></h2>
+<p>「buy milk」と入力して <strong>Add Note</strong> をクリックしたとき、何が起きるかを以下に示します：</p>
 <div class="mermaid">
 sequenceDiagram
     participant B as Browser + htmx
@@ -120,26 +120,26 @@ sequenceDiagram
     M->>B: the form again + the new note (a fragment)
 
 </div>
-<p>The route in <code>main.py</code> is short on purpose. It asks the logic whether the title is fine, asks the database to save it, and renders a fragment. Each piece does one thing. The next lessons open each piece in turn.</p>
-<h2 id="your-first-request"><a class="heading-anchor" href="#your-first-request">Your First Request</a></h2>
-<p>Back in the workbench chat, try a small, safe change:</p>
+<p><code>main.py</code> 内のルートは意図的に短く作られています。ロジックにタイトルが問題ないか問い合せ、データベースに保存を依頼し、フラグメントをレンダリングします。それぞれのパーツは1つのことだけを行います。次のレッスンでは、それぞれのパーツを順番に見ていきます。</p>
+<h2 id="初めてのリクエスト"><a class="heading-anchor" href="#初めてのリクエスト">初めてのリクエスト</a></h2>
+<p>ワークベンチのチャットに戻り、小さくて安全な変更を試してみましょう：</p>
 <p><em>"Change the app's name from Notes to My Notes, in English and Japanese (マイメモ)."</em></p>
-<p>Watch the "Pi sees:" line, wait for the answer, then open the task file (<a href="w03.html">W03</a>). Restart the server and reload the page to see it. If it says "Not verified", read why. Here the likely reason is that the tests pass without the change too: nothing tests the name yet. The fix is a follow-up request: <em>"Add a test that checks the page title says My Notes."</em></p>
-<h2 id="this-week-s-exercise"><a class="heading-anchor" href="#this-week-s-exercise">This Week's Exercise</a></h2>
+<p>"Pi sees:" の行を監視し、回答を待ってから、タスクファイルを開きます（<a href="w03.html">W03</a>）。サーバーを再起動してページを再読み込みし、変更を確認します。「Not verified」と表示された場合は、その理由を確認してください。ここでの主な理由は、変更をしなくてもテストがパスしてしまうこと（まだタイトルをテストする項目がないため）です。修正のための追加リクエストは以下のようになります：<em>"Add a test that checks the page title says My Notes."</em></p>
+<h2 id="今週の演習"><a class="heading-anchor" href="#今週の演習">今週の演習</a></h2>
 <ol>
-<li>Make your copy of the starter, run it, and run <code>uv run pytest</code> and <code>uv run pyright</code>.</li>
-<li>Add the folder to the workbench, click <strong>Create Roadmap</strong>, and look at the first commit with <code>git log --oneline</code>.</li>
-<li>Open each file in <code>app/</code> once. For each, write one sentence: what is it for?</li>
-<li>Send the "My Notes" request, then read its task file and its commit with <code>git log --oneline</code>.</li>
+<li>スターターのコピーを作成して実行し、<code>uv run pytest</code> と <code>uv run pyright</code> を実行する。</li>
+<li>フォルダをワークベンチに追加し、<strong>Create Roadmap</strong> をクリックし、<code>git log --oneline</code> で最初のコミットを確認する。</li>
+<li><code>app/</code> 内のファイルをそれぞれ1回ずつ開き、ファイルごとに「何のためのものか」を1文で書き出す。</li>
+<li>「My Notes」のリクエストを送信し、その後タスクファイルと <code>git log --oneline</code> によるコミットを確認する。</li>
 </ol>
 <div class="takeaways">
-<h2 id="key-takeaways"><a class="heading-anchor" href="#key-takeaways">Key Takeaways</a></h2>
+<h2 id="主なポイント"><a class="heading-anchor" href="#主なポイント">主なポイント</a></h2>
 <ul>
-<li>Pi never starts from nothing: kit/new_project.py copies the starter, a working notes app with tests</li>
-<li>uv sync installs; Tailwind builds the CSS; uv run uvicorn app.main:app --reload runs it on port 8000</li>
-<li>uv run pytest and uv run pyright must pass before you change anything</li>
-<li>In the workbench: Add Existing Folder…, then Create Roadmap; the repository and its first commit come with the starter</li>
-<li>Each kind of thing has one home: routes in main.py, rules in logic/, data in db.py and migrations/, words in messages/</li>
+<li>Pi は何もないところから始めない：kit/new_project.py がテスト付きの動作するメモアプリであるスターターをコピーする</li>
+<li>uv sync でインストールし、Tailwind で CSS をビルドし、uv run uvicorn app.main:app --reload でポート 8000 で実行する</li>
+<li>何かを変更する前に、uv run pytest と uv run pyright がパスしなければならない</li>
+<li>ワークベンチでの操作：Add Existing Folder… から Create Roadmap をクリックする。リポジトリと最初のコミットはスターターに含まれている</li>
+<li>それぞれのものがそれぞれの定位置を持っている：ルートは main.py に、ルールは logic/ に、データは db.py と migrations/ に、単語は messages/ に配置する</li>
 </ul>
 </div>
       <nav class="lesson-breadcrumb lesson-breadcrumb-bottom">
